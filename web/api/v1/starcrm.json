@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "70e2a3c294d8924be184a0378fd9692e0765e5f0a5befee83c86fedbe010108c",
+  "catalogVersion": "37818c5732233cca57f93898641b5344998b267381d383099e2fa1694a5c536b",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 750
+    "items": 763
   },
   "items": [
     {
@@ -28904,6 +28904,63 @@
       }
     },
     {
+      "id": "earshot-code-sfx",
+      "title": "Earshot — звуковые эффекты кодом для агентов и роликов",
+      "url": "https://github.com/Leonxlnx/earshot",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Синтезирует звуковые эффекты на процессоре по описанию словами: «мягкий звук успеха», щелчок, свист. Звуковой модели нет, звук считается кодом по каталогу из 922 готовых дизайнов. Есть CLI, MCP-сервер и плагин для Claude Code.",
+      "useCases": [
+        "Звук на каждое событие в ролике на Remotion или Motion Canvas",
+        "Звуки интерфейса: уведомление, успех, ошибка"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI",
+        "MCP"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/Leonxlnx/earshot"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Leonxlnx/earshot"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "fastai-course-fast-ai",
       "title": "FastAI",
       "url": "https://course.fast.ai/",
@@ -29020,6 +29077,125 @@
       }
     },
     {
+      "id": "lemo-opuscar-film-styles",
+      "title": "Lemo Opuscar — 99 стилей роликов кодом для Claude Code",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Плагин для Claude Code: каталог из 99 визуальных стилей, у каждого промпт и демо-ролик, отрендеренный кодом (canvas, WebGL, Three.js, Blender, ffmpeg) без видеомодели. Галерея стилей открывается в браузере.",
+      "useCases": [
+        "Выбрать визуальный стиль ролика до работы",
+        "Учебные примеры анимации кодом"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "Код MIT. Промпты стилей и markdown под CC BY-NC 4.0: продавать их или встраивать в коммерческий продукт без отдельной лицензии нельзя. Свои ролики, сделанные по стилю, использовать можно.",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий и лицензии",
+            "url": "https://github.com/lemomo-ai/lemo-opuscar"
+          },
+          {
+            "kind": "docs",
+            "label": "Галерея стилей",
+            "url": "https://lemomo-ai.github.io/lemo-opuscar/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/lemomo-ai/lemo-opuscar"
+        },
+        {
+          "kind": "docs",
+          "label": "Галерея стилей",
+          "url": "https://lemomo-ai.github.io/lemo-opuscar/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "hallmark-sloplint",
+      "title": "Hallmark и sloplint — редизайн без потери содержимого",
+      "url": "https://github.com/Nutlope/hallmark",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Скилл редизайна от Together AI с проверкой sloplint: после переделки страницы она не пропускает результат, если пропали ссылки, поля форм или заголовки. Полезен как страховка, когда агент «улучшает» дизайн и теряет содержимое.",
+      "useCases": [
+        "Редизайн старой страницы без потери ссылок и форм",
+        "Проверка после вёрстки агентом"
+      ],
+      "platforms": [
+        "CLI"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/Nutlope/hallmark"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Nutlope/hallmark"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "hugging-face-learn-huggingface-co",
       "title": "Hugging Face Learn",
       "url": "https://huggingface.co/learn",
@@ -29074,6 +29250,70 @@
           "kind": "license",
           "label": "Hugging Face LLM Course reuse notice",
           "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "motion-canvas",
+      "title": "Motion Canvas — анимация и видео кодом на TypeScript",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Библиотека для объясняющих анимаций и видео кодом: сцены, твины, текст, графика, предпросмотр в браузере и экспорт. Хорошо подходит для мультяшной «физики» и подписей; агенту удобно писать сцены на TypeScript.",
+      "useCases": [
+        "Объясняющий ролик с анимированными схемами",
+        "Мультяшные анимации с пружинами и всплывающими надписями"
+      ],
+      "platforms": [
+        "Web",
+        "CLI"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/motion-canvas/motion-canvas"
+          },
+          {
+            "kind": "docs",
+            "label": "Документация",
+            "url": "https://motion-canvas.io"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/motion-canvas/motion-canvas"
+        },
+        {
+          "kind": "docs",
+          "label": "Документация",
+          "url": "https://motion-canvas.io"
         }
       ],
       "actions": {
@@ -29141,6 +29381,60 @@
       }
     },
     {
+      "id": "obsidianui-components",
+      "title": "Obsidian UI — анимированные React-компоненты, открытый код",
+      "url": "https://obsidianui.dev",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Набор анимированных React-компонентов, которые копируются прямо в проект. Открытый код под MIT.",
+      "useCases": [
+        "Готовый анимированный блок для лендинга",
+        "Образец аккуратной анимации компонента"
+      ],
+      "platforms": [
+        "Web",
+        "React"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Сайт",
+            "url": "https://obsidianui.dev"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://obsidianui.dev"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "tryhackme-tryhackme-com",
       "title": "TryHackMe",
       "url": "https://tryhackme.com",
@@ -29185,6 +29479,61 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://tryhackme.com"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "aceternity-ui-free",
+      "title": "Aceternity UI — более 100 бесплатных анимированных компонентов",
+      "url": "https://ui.aceternity.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Библиотека анимированных компонентов для React и Tailwind. Больше 100 компонентов и MCP бесплатно, для личных и коммерческих проектов. Платные шаблоны и наборы есть отдельно.",
+      "useCases": [
+        "Анимированные секции лендинга",
+        "Референсы эффектов для агента"
+      ],
+      "platforms": [
+        "Web",
+        "React",
+        "MCP"
+      ],
+      "license": {
+        "label": "Бесплатные компоненты можно использовать в личных и коммерческих проектах; перепродавать исходники нельзя.",
+        "original": "Бесплатные компоненты можно использовать в личных и коммерческих проектах; перепродавать исходники нельзя.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Сайт и условия",
+            "url": "https://ui.aceternity.com"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "optional",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://ui.aceternity.com"
         }
       ],
       "actions": {
@@ -29341,6 +29690,60 @@
       }
     },
     {
+      "id": "uizze-anti-ui-slop-skill",
+      "title": "Uizze — бесплатный скилл против шаблонного ИИ-интерфейса",
+      "url": "https://uizze.com",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Сайт с референсами интерфейсов и бесплатными скиллами для агентов, среди них anti-ui-slop. Скиллы ставятся без аккаунта. MCP с базой референсов — платный, его в карточку как бесплатное не включаем.",
+      "useCases": [
+        "Проверка вёрстки агента на шаблонность",
+        "Референсы реальных экранов перед заданием"
+      ],
+      "platforms": [
+        "Web",
+        "CLI"
+      ],
+      "license": {
+        "label": "Скиллы MIT, встроенные playbook-и Apache-2.0.",
+        "original": "Скиллы MIT, встроенные playbook-и Apache-2.0.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Сайт",
+            "url": "https://uizze.com"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "caution",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://uizze.com"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "everything-ai-ml-github-com",
       "title": "everything-ai-ml",
       "url": "https://github.com/viveknaskar/everything-ai-ml",
@@ -29390,6 +29793,340 @@
           "kind": "license",
           "label": "MIT license",
           "url": "https://api.github.com/repos/viveknaskar/everything-ai-ml/license"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "liquid-glass-js",
+      "title": "liquid-glass-js — эффект «жидкого стекла» с настоящим преломлением",
+      "url": "https://github.com/eamonliu/liquid-glass-js",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Небольшая библиотека без зависимостей (около 13 кБ): превращает обычные HTML-кнопки, панели и карточки в «стекло» с преломлением через SVG-фильтр, а не простым размытием. Подключается одним тегом script.",
+      "useCases": [
+        "Стеклянная панель навигации на лендинге",
+        "Эффектная карточка поверх фото"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/eamonliu/liquid-glass-js"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/eamonliu/liquid-glass-js"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "local-frame-lab",
+      "title": "Local Frame Lab — 98 бесплатных локальных инструментов для картинок и видео",
+      "url": "https://local-frame-lab.pages.dev",
+      "type": "reference",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Каталог из 98 инструментов, которые работают на своём компьютере: 39 приложений и 59 открытых моделей для картинок и видео, плюс апскейл и удаление фона. Ссылки ведут на официальные сайты, GitHub и Hugging Face.",
+      "useCases": [
+        "Найти локальную замену облачному генератору",
+        "Подобрать апскейлер или удаление фона без подписки"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Каталог; у каждого инструмента своя лицензия.",
+        "original": "Каталог; у каждого инструмента своя лицензия.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Сайт",
+            "url": "https://local-frame-lab.pages.dev"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://local-frame-lab.pages.dev"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "same-task-four-stacks-format",
+      "title": "Формат ролика «одна задача, четыре способа»",
+      "url": "https://www.threads.com/@kevin.le128/post/DgR4j7WhL5T",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Разбор ролика: одна и та же сцена, сделанная по одной задаче четырьмя способами (Python, Motion Canvas, Three.js, Blender), показана рядом в одном кадре. Зритель сам сравнивает результат. Около 373 тыс. просмотров на 02.12.2026 — больше, чем у остальных постов подборки.",
+      "useCases": [
+        "Ролик-сравнение инструментов без долгих объяснений",
+        "Честная проверка, какой способ лучше подходит под задачу"
+      ],
+      "platforms": [
+        "Threads",
+        "Instagram",
+        "YouTube Shorts"
+      ],
+      "license": {
+        "label": "Формат не охраняется; чужой ролик не копируем.",
+        "original": "Формат не охраняется; чужой ролик не копируем.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Пост kevin.le128 в Threads, 29.11.2026",
+            "url": "https://www.threads.com/@kevin.le128/post/DgR4j7WhL5T"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.threads.com/@kevin.le128/post/DgR4j7WhL5T"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "director-framework-video-prompt",
+      "title": "Промпт «режиссёр»: 11 шагов от идеи ролика до заданий для генератора",
+      "url": "https://www.instagram.com/p/DgJ7PnuiGuu/",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Строение длинного промпта, который превращает языковую модель в планировщика ИИ-ролика: понять задачу, выбрать подход, построить структуру, разобрать звук, задать визуальный язык, описать ассеты, поставить действие и камеру, спланировать монтаж, перевести план в задания для генераторов, собрать итог и проверить его. Описано своими словами, текст автора не копируем.",
+      "useCases": [
+        "Планирование ИИ-ролика до генерации",
+        "Чек-лист своего сценарного промпта"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Пересказ своими словами.",
+        "original": "Пересказ своими словами.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Пост lenivins, 25.11.2026",
+            "url": "https://www.instagram.com/p/DgJ7PnuiGuu/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.instagram.com/p/DgJ7PnuiGuu/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "but-therefore-story-skeleton",
+      "title": "Сценарий через «но» и «поэтому» и скелет короткого ролика",
+      "url": "https://www.instagram.com/p/Df8CQhxoaWZ/",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Правило, которое приписывают авторам «Южного парка»: между событиями сюжета должно стоять «но» или «поэтому», а не «и потом». Вместе с ним скелет короткого ролика из той же подборки: хук, зона удержания, первый блок с одной мыслью, повторный хук, второй блок, необязательный третий, концовка с одним призывом.",
+      "useCases": [
+        "Проверка сценария на скуку",
+        "Шаблон короткого ролика под любую нишу"
+      ],
+      "platforms": [
+        "Instagram",
+        "YouTube Shorts",
+        "TikTok"
+      ],
+      "license": {
+        "label": "Пересказ своими словами.",
+        "original": "Пересказ своими словами.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Ролик potapovfx, 19.11.2026",
+            "url": "https://www.instagram.com/p/Df8CQhxoaWZ/"
+          },
+          {
+            "kind": "source",
+            "label": "Карусель potapovfx со скелетом, 19.11.2026",
+            "url": "https://www.instagram.com/p/Df7zgmsiM4N/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.instagram.com/p/Df8CQhxoaWZ/"
+        },
+        {
+          "kind": "source",
+          "label": "Карусель potapovfx со скелетом, 19.11.2026",
+          "url": "https://www.instagram.com/p/Df7zgmsiM4N/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "three-hook-formulas",
+      "title": "Три формулы хука: «X не значит Y», «не нужен X», «изменить X за Y»",
+      "url": "https://www.instagram.com/p/DgA6nPUiAF1/",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-02",
+      "description": "Три шаблона первой фразы ролика из карусели: «X не значит, что ты Y» ломает привычную логику; «тебе не нужен X, чтобы получить Y» обещает лёгкий путь; «ты можешь изменить X за Y» даёт конкретный срок. В каждой формуле нужен свой пример под тему.",
+      "useCases": [
+        "Варианты первой фразы для короткого ролика",
+        "Проверка, цепляет ли хук"
+      ],
+      "platforms": [
+        "Instagram",
+        "YouTube Shorts",
+        "TikTok"
+      ],
+      "license": {
+        "label": "Пересказ своими словами.",
+        "original": "Пересказ своими словами.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Карусель potapovfx, 21.11.2026",
+            "url": "https://www.instagram.com/p/DgA6nPUiAF1/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.instagram.com/p/DgA6nPUiAF1/"
         }
       ],
       "actions": {
