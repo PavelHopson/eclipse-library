@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "b05eb66b10192d7610a7f70a01c957a7f7030abac9e3a319f84cfe7b9354d02a",
+  "sourceHash": "70e2a3c294d8924be184a0378fd9692e0765e5f0a5befee83c86fedbe010108c",
   "policy": {
     "directInstallForbidden": true
   },
   "totals": {
-    "all": 843,
-    "verified": 474,
-    "inferred": 369,
+    "all": 855,
+    "verified": 488,
+    "inferred": 367,
     "licenseReviewRequired": 219,
-    "agentSafe": 738,
+    "agentSafe": 750,
     "agentExcluded": 105,
     "grey": 90,
-    "withAddedAt": 564
+    "withAddedAt": 576
   },
   "items": [
     {
@@ -22407,20 +22407,22 @@
         "runtime": "cloud"
       },
       "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
+      "trustReason": "01.12.2026 прочитаны README и npm-пакет 4.12.1; разовый запуск проверки detect на своей странице: 2 срабатывания, оба ложные. Скилл и хуки не ставились.",
       "projects": [],
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
+        "Телеметрия включена по умолчанию; отключается DO_NOT_TRACK=1.",
+        "Ежедневная проверка обновлений и запросы к impeccable.style.",
+        "Live-режим запускает агента с вашими правами; для проверки достаточно команды detect."
       ],
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-02",
       "quickStart": [
         "Откройте официальный источник и проверьте владельца, лицензию и дату обновления.",
         "Не передавайте secrets или рабочие данные; начните с пустого тестового проекта.",
         "Сравните результат с текущим способом работы и только потом решайте об интеграции."
       ],
-      "reviewStatus": "inferred",
+      "reviewStatus": "verified",
       "source": {
         "file": "catalog/resources.json",
         "key": "impeccable-pbakaus-github-com",
@@ -23232,21 +23234,24 @@
         "signup": "unknown",
         "runtime": "cloud"
       },
-      "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
+      "trust": "caution",
+      "trustReason": "01.12.2026 прочитаны README и документация: хуки на 9 событий, фоновый HTTP-сервис, MCP, база SQLite и Chroma. Не устанавливали.",
       "projects": [],
       "decision": "reference",
-      "riskLevel": "medium",
+      "riskLevel": "high",
       "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
+        "Записывает чтения файлов, правки и команды: в базу могут попасть секреты и данные клиентов.",
+        "Телеметрия по README включена, в документации названа опциональной: расхождение.",
+        "Установщик меняет PATH и ставит Bun и uv; README предлагает агенту самому запустить установку.",
+        "В версиях 1.0.0–12.3.2 была уязвимость авторизации фонового сервиса (по данным поиска; исправлено в 12.3.3)."
       ],
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-02",
       "quickStart": [
         "Откройте официальный источник и проверьте владельца, лицензию и дату обновления.",
         "Не передавайте secrets или рабочие данные; начните с пустого тестового проекта.",
         "Сравните результат с текущим способом работы и только потом решайте об интеграции."
       ],
-      "reviewStatus": "inferred",
+      "reviewStatus": "verified",
       "source": {
         "file": "catalog/resources.json",
         "key": "claude-mem-github-com",
@@ -45457,9 +45462,14 @@
         "original": "Apache-2.0",
         "spdx": "Apache-2.0",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "Apache-2.0 license",
+            "url": "https://api.github.com/repos/nexu-io/openmotion/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -45472,6 +45482,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/nexu-io/openmotion"
+        },
+        {
+          "kind": "license",
+          "label": "Apache-2.0 license",
+          "url": "https://api.github.com/repos/nexu-io/openmotion/license"
         }
       ],
       "agentEligibility": {
@@ -45540,9 +45555,14 @@
         "original": "Apache-2.0",
         "spdx": "Apache-2.0",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "Apache-2.0 license",
+            "url": "https://api.github.com/repos/inworld-ai/voice-isolator/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -45555,6 +45575,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/inworld-ai/voice-isolator"
+        },
+        {
+          "kind": "license",
+          "label": "Apache-2.0 license",
+          "url": "https://api.github.com/repos/inworld-ai/voice-isolator/license"
         }
       ],
       "agentEligibility": {
@@ -45625,9 +45650,14 @@
         "original": "MIT",
         "spdx": "MIT",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "MIT license",
+            "url": "https://api.github.com/repos/seo-skills/seo-audit-skill/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -45640,6 +45670,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/seo-skills/seo-audit-skill"
+        },
+        {
+          "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/seo-skills/seo-audit-skill/license"
         }
       ],
       "agentEligibility": {
@@ -45708,9 +45743,14 @@
         "original": "MIT",
         "spdx": "MIT",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "MIT license",
+            "url": "https://api.github.com/repos/localixai/tokendoctor/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -45723,6 +45763,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/localixai/tokendoctor"
+        },
+        {
+          "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/localixai/tokendoctor/license"
         }
       ],
       "agentEligibility": {
@@ -45788,11 +45833,16 @@
       "licenseInfo": {
         "label": "CC-BY-SA-4.0",
         "original": "CC-BY-SA-4.0",
-        "spdx": null,
-        "kind": "custom",
-        "status": "editor-reviewed",
+        "spdx": "CC-BY-SA-4.0",
+        "kind": "open-source",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "CC-BY-SA-4.0 license",
+            "url": "https://api.github.com/repos/florianbruniaux/claude-code-ultimate-guide/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -45805,6 +45855,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide"
+        },
+        {
+          "kind": "license",
+          "label": "CC-BY-SA-4.0 license",
+          "url": "https://api.github.com/repos/florianbruniaux/claude-code-ultimate-guide/license"
         }
       ],
       "agentEligibility": {
@@ -46271,9 +46326,14 @@
         "original": "MIT",
         "spdx": "MIT",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "MIT license",
+            "url": "https://api.github.com/repos/pingdotgg/t3code/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -46286,6 +46346,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/pingdotgg/t3code"
+        },
+        {
+          "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/pingdotgg/t3code/license"
         }
       ],
       "agentEligibility": {
@@ -46517,9 +46582,14 @@
         "original": "AGPL-3.0",
         "spdx": "AGPL-3.0",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "AGPL-3.0 license",
+            "url": "https://api.github.com/repos/baarai/artex/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -46532,6 +46602,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/BaaRai/ARTEX"
+        },
+        {
+          "kind": "license",
+          "label": "AGPL-3.0 license",
+          "url": "https://api.github.com/repos/baarai/artex/license"
         }
       ],
       "agentEligibility": {
@@ -46843,9 +46918,14 @@
         "original": "Apache-2.0",
         "spdx": "Apache-2.0",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "Apache-2.0 license",
+            "url": "https://api.github.com/repos/alibaba/open-code-review/license"
+          },
           {
             "kind": "source",
             "label": "GitHub",
@@ -46858,6 +46938,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/alibaba/open-code-review"
+        },
+        {
+          "kind": "license",
+          "label": "Apache-2.0 license",
+          "url": "https://api.github.com/repos/alibaba/open-code-review/license"
         }
       ],
       "agentEligibility": {
@@ -47024,9 +47109,14 @@
         "original": "MIT для кода проекта. Автор сообщает, что движок воспроизводит поведение платной программы Vector Magic и юридическая очистка не проводилась.",
         "spdx": "MIT",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "MIT license",
+            "url": "https://api.github.com/repos/microck/openvector/license"
+          },
           {
             "kind": "license",
             "label": "Лицензия MIT",
@@ -47049,6 +47139,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/Microck/openvector"
+        },
+        {
+          "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/microck/openvector/license"
         },
         {
           "kind": "license",
@@ -47282,6 +47377,11 @@
         "evidence": [
           {
             "kind": "license",
+            "label": "MIT license",
+            "url": "https://api.github.com/repos/petergyang/video-explainer/license"
+          },
+          {
+            "kind": "license",
             "label": "Лицензия MIT",
             "url": "https://github.com/petergyang/video-explainer/blob/main/LICENSE"
           },
@@ -47297,6 +47397,11 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/petergyang/video-explainer"
+        },
+        {
+          "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/petergyang/video-explainer/license"
         },
         {
           "kind": "license",
@@ -47383,9 +47488,14 @@
         "original": "MIT. В поставку для Windows входит сторонний драйвер Wintun со своей лицензией.",
         "spdx": "MIT",
         "kind": "open-source",
-        "status": "editor-reviewed",
+        "status": "source-declared",
         "requiresReview": false,
         "evidence": [
+          {
+            "kind": "license",
+            "label": "MIT license",
+            "url": "https://api.github.com/repos/net-merge/net-merge/license"
+          },
           {
             "kind": "license",
             "label": "Лицензия MIT",
@@ -47406,6 +47516,11 @@
         },
         {
           "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/net-merge/net-merge/license"
+        },
+        {
+          "kind": "license",
           "label": "Лицензия MIT",
           "url": "https://github.com/net-merge/net-merge/blob/main/LICENSE"
         }
@@ -47416,6 +47531,488 @@
           "grey-resource",
           "editorial-decision-no"
         ],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "awesome-design-stack",
+      "url": "https://github.com/fluyeporlaweb/awesome-design-stack",
+      "title": "Awesome Design Stack — 427 ссылок на дизайн-ресурсы",
+      "type": "reference",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Список ссылок для дизайнера и разработчика: шрифты, иконки, цвета, мокапы, галереи сайтов, инструменты прототипирования. Кода нет, только каталог. Удобно как стартовая точка, когда агенту нужен референс или бесплатный ассет.",
+      "useCases": [
+        "Найти бесплатный шрифт, иконки или мокап под проект",
+        "Собрать подборку референсов перед заданием агенту на вёрстку"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "CC0 (общественное достояние) для самого списка. У каждого ресурса в списке своя лицензия.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий и лицензия",
+          "url": "https://github.com/fluyeporlaweb/awesome-design-stack"
+        }
+      ],
+      "pricing": "Список бесплатный. Ресурсы внутри бывают и платными.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитаны README и лицензия: 427 ссылок, около 55 звёзд, обновлялся 01.12.2026. Список ведёт дизайн-агентство Fluye, часть ссылок продвигает его самого.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Ссылки ведут на сторонние сайты: условия каждого ресурса проверять отдельно."
+      ],
+      "quickStart": [
+        "Открыть раздел под задачу (шрифты, иконки, референсы).",
+        "Перед использованием ассета открыть его лицензию.",
+        "В коммерческий проект брать только то, что разрешено для коммерции."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "awesome-design-stack",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "awesome-design-stack",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 844,
+      "licenseInfo": {
+        "label": "CC0 (общественное достояние) для самого списка. У каждого ресурса в списке своя лицензия.",
+        "original": "CC0 (общественное достояние) для самого списка. У каждого ресурса в списке своя лицензия.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий и лицензия",
+            "url": "https://github.com/fluyeporlaweb/awesome-design-stack"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/fluyeporlaweb/awesome-design-stack"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "stickman-skill-kokoro",
+      "url": "https://github.com/krishnagoswami52/stickman-skill",
+      "title": "stickman-skill — ролик с человечками кодом и бесплатной озвучкой",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Скилл для Claude Code: по сценарию собирает ролик с рисованными человечками и выгружает MP4. Анимация делается кодом и рендерится на своём компьютере, озвучка идёт через локальную модель Kokoro-82M, без ключей и подписок. Похожие пересказы называют его «Stickman Skill».",
+      "useCases": [
+        "Объясняющий ролик без съёмки и видеомоделей",
+        "Черновик раскадровки, чтобы проверить сценарий до дорогого монтажа"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI"
+      ],
+      "license": "MIT. Голосовая модель Kokoro-82M распространяется по Apache-2.0.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий",
+          "url": "https://github.com/krishnagoswami52/stickman-skill"
+        }
+      ],
+      "pricing": "Бесплатно, работает локально.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитан README: около 75 звёзд, последний коммит 10.11.2026, один автор. Есть одноимённый репозиторий другого автора (michxlai); это разные проекты. Сам скилл не запускали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "При первом запуске сам ставит pip-пакеты, Chromium и модель около 350 МБ.",
+        "Русский голос в описании не заявлен (английский, хинди); можно подать свою озвучку MP3."
+      ],
+      "quickStart": [
+        "Ставить в отдельную папку или виртуальное окружение Python.",
+        "Первый ролик сделать коротким, на 20–30 секунд.",
+        "Для русского текста подготовить свой MP3 и подать его вместо встроенного голоса."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "stickman-skill-kokoro",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "stickman-skill-kokoro",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 845,
+      "licenseInfo": {
+        "label": "MIT. Голосовая модель Kokoro-82M распространяется по Apache-2.0.",
+        "original": "MIT. Голосовая модель Kokoro-82M распространяется по Apache-2.0.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/krishnagoswami52/stickman-skill"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/krishnagoswami52/stickman-skill"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "claude-animated-shorts",
+      "url": "https://github.com/mromidev/claude-animated-shorts",
+      "title": "Claude Animated Shorts — короткие 3D-ролики на three.js и Remotion",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Скилл для Claude Code, который собирает вертикальный ролик на 55–70 секунд: плоские персонажи в трёхмерной сцене, three.js для сцены и Remotion для монтажа. Рендер идёт на своём компьютере, видеомодели и кредиты не нужны.",
+      "useCases": [
+        "Короткие объясняющие ролики для соцсетей",
+        "Учебный пример связки three.js и Remotion"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий",
+          "url": "https://github.com/mromidev/claude-animated-shorts"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия Remotion",
+          "url": "https://www.remotion.dev/license"
+        }
+      ],
+      "pricing": "Бесплатно; голос подключается свой.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитан README: около 5,8 тыс. звёзд, последний коммит 01.11.2026. Сборку не запускали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Каждая сборка оставляет около 1,3 ГБ временных файлов; автор сообщал о 60+ ГБ. Временную папку задать заранее (REMOTION_TMP) и чистить.",
+        "В репозитории лежат кадры чужих роликов для изучения стиля: их не публиковать и не использовать в своих видео.",
+        "Remotion бесплатен для частных лиц и небольших команд; компании проверяют условия лицензии."
+      ],
+      "quickStart": [
+        "Клонировать в отдельную папку на диске с запасом места.",
+        "Задать отдельную временную папку для Remotion.",
+        "Сделать один ролик со своим голосом и проверить, сколько места ушло."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "claude-animated-shorts",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "claude-animated-shorts",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 846,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT. Для Remotion у компаний отдельные условия, их проверять на сайте Remotion.",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/mromidev/claude-animated-shorts"
+          },
+          {
+            "kind": "license",
+            "label": "Лицензия Remotion",
+            "url": "https://www.remotion.dev/license"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/mromidev/claude-animated-shorts"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия Remotion",
+          "url": "https://www.remotion.dev/license"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "blender-ai-autopilot",
+      "url": "https://github.com/noclipepe/blender-ai-autopilot",
+      "title": "blender-ai-autopilot — агент строит 3D-модель в Blender по одной фразе",
+      "type": "agent",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Шаблон папки для Claude Code, Codex и других агентов. Агент пишет Python-скрипт для Blender, Blender выполняет его в фоне, после каждого этапа делается снимок, агент смотрит на него и исправляет. На выходе файл .blend, снимки и видео с вращением модели. Главное в нём — правило «снимок, проверка, правка» после каждого шага.",
+      "useCases": [
+        "Простой 3D-предмет для превью или ролика без навыков Blender",
+        "Образец цикла самопроверки агента по картинкам"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий и правила CLAUDE.md",
+          "url": "https://github.com/noclipepe/blender-ai-autopilot"
+        },
+        {
+          "kind": "docs",
+          "label": "Blender: запуск из командной строки",
+          "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html"
+        }
+      ],
+      "pricing": "Бесплатно; расход только на подписку агента, которую вы уже используете.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "caution",
+      "trustReason": "01.12.2026 прочитаны README и CLAUDE.md: около 10 звёзд, проекту несколько дней, один автор. Сравнение моделей в посте автора — один прогон, независимой проверки нет. Сами не запускали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "high",
+      "risks": [
+        "Агент выполняет произвольный Python с правами пользователя; песочницы нет, а README советует отключить подтверждения.",
+        "Сложные формы и персонажи получаются грубо; это быстрые черновые модели."
+      ],
+      "quickStart": [
+        "Запускать в отдельной папке или виртуальной машине, подтверждения команд не отключать.",
+        "Начать с простого предмета, не с персонажа.",
+        "Готовый .blend открыть и проверить вручную перед использованием."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "blender-ai-autopilot",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "blender-ai-autopilot",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 847,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT. Blender бесплатен (GPL).",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий и правила CLAUDE.md",
+            "url": "https://github.com/noclipepe/blender-ai-autopilot"
+          },
+          {
+            "kind": "docs",
+            "label": "Blender: запуск из командной строки",
+            "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/noclipepe/blender-ai-autopilot"
+        },
+        {
+          "kind": "docs",
+          "label": "Blender: запуск из командной строки",
+          "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "chatbotx-self-host",
+      "url": "https://github.com/ChatbotXIO/ChatbotX",
+      "title": "ChatbotX — открытый конструктор чат-ботов, аналог ManyChat",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Открытый конструктор ботов со своим сервером: сценарии, рассылки, ответ в личку на комментарий, мини-CRM, подключение к ИИ. Instagram подключается через официальный API Meta, есть Telegram. VK и MAX в списке интеграций нет.",
+      "useCases": [
+        "Автоответ в личку на кодовое слово под постом",
+        "Бот в Telegram с выдачей файла и сбором заявок"
+      ],
+      "platforms": [
+        "Web",
+        "Docker",
+        "Self-host"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий",
+          "url": "https://github.com/ChatbotXIO/ChatbotX"
+        },
+        {
+          "kind": "docs",
+          "label": "Список интеграций",
+          "url": "https://github.com/ChatbotXIO/ChatbotX/tree/HEAD/integrations"
+        }
+      ],
+      "pricing": "Бесплатная версия для своего сервера; облако и enterprise платные.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "self-host"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитаны README, docker-compose и код интеграции Instagram: около 1,3 тыс. звёзд, коммит 01.12.2026. Не разворачивали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Для Instagram нужно своё приложение Meta с проверкой и публичный HTTPS-адрес.",
+        "В docker-compose есть служебные панели (Adminer, MailHog, RedisInsight) и пароли по умолчанию: наружу не открывать, пароли сменить.",
+        "Интеграция zalo-personal похожа на неофициальную."
+      ],
+      "quickStart": [
+        "Развернуть на тестовом сервере за HTTPS, служебные порты закрыть.",
+        "Сменить все пароли по умолчанию.",
+        "Начать с Telegram-бота, Instagram подключать после проверки приложения в Meta."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "chatbotx-self-host",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "chatbotx-self-host",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 848,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT для основной части; папка enterprise под коммерческой лицензией.",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/ChatbotXIO/ChatbotX"
+          },
+          {
+            "kind": "docs",
+            "label": "Список интеграций",
+            "url": "https://github.com/ChatbotXIO/ChatbotX/tree/HEAD/integrations"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/ChatbotXIO/ChatbotX"
+        },
+        {
+          "kind": "docs",
+          "label": "Список интеграций",
+          "url": "https://github.com/ChatbotXIO/ChatbotX/tree/HEAD/integrations"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
         "installAllowed": false
       }
     },
@@ -47521,6 +48118,178 @@
           "kind": "source",
           "label": "Official English tutorial repository",
           "url": "https://github.com/javascript-tutorial/en.javascript.info"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "mattpocock-skills",
+      "url": "https://github.com/mattpocock/skills",
+      "title": "Matt Pocock skills — набор рабочих скиллов для Claude Code",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Набор инструкций для Claude Code от Мэтта Покока: разбор задачи вопросами, словарь проекта, записи архитектурных решений, реализация и ревью. Самое полезное — сессия вопросов перед работой, после которой остаются глоссарий и записи решений.",
+      "useCases": [
+        "Уточнить задачу вопросами до написания кода",
+        "Вести словарь терминов и записи решений в проекте"
+      ],
+      "platforms": [
+        "CLI"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий",
+          "url": "https://github.com/mattpocock/skills"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитан README: около 337 тыс. звёзд, коммит 30.11.2026, есть в официальном каталоге плагинов. Скиллы не запускали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Как плагин обновляется сам; для стабильности копировать нужные скиллы с фиксированной версии.",
+        "Скилл implement сам делает коммиты: если у вас коммиты только по разрешению, это правило нужно убрать."
+      ],
+      "quickStart": [
+        "Взять один скилл (сессию вопросов) и прочитать его целиком.",
+        "Скопировать его в свои скиллы с указанием версии.",
+        "Не ставить весь набор сразу."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "mattpocock-skills",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "mattpocock-skills",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 849,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/mattpocock/skills"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/mattpocock/skills"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "graphify-code-graph",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "title": "Graphify — граф кода и документов для ответов агента",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Строит граф связей по коду примерно на 40 языках и по документам, чтобы агент отвечал на вопросы по проекту с опорой на связи, а не на поиск по словам. Работает локально или через свой MCP-сервер.",
+      "useCases": [
+        "Вопросы по большому чужому проекту",
+        "Поиск, что затронет изменение в коде"
+      ],
+      "platforms": [
+        "CLI",
+        "MCP"
+      ],
+      "license": "Apache-2.0 и MIT",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий",
+          "url": "https://github.com/Graphify-Labs/graphify"
+        }
+      ],
+      "pricing": "Бесплатно; при облачном ИИ-бэкенде расход по тарифу провайдера.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "caution",
+      "trustReason": "01.12.2026 прочитаны README и описание хуков: около 156 тыс. звёзд, коммит 30.11.2026. Не устанавливали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Хуки перед чтением и поиском файлов; строгий режим может запрещать агенту обычное чтение.",
+        "Документы, PDF и картинки по умолчанию уходят во внешний ИИ (в том числе Kimi). Отключается GRAPHIFY_BACKEND=none.",
+        "Правильный пакет PyPI называется graphifyy; одноимённые пакеты чужие."
+      ],
+      "quickStart": [
+        "Поставить в отдельном проекте без секретов.",
+        "Сразу выставить GRAPHIFY_BACKEND=none.",
+        "Хуки и git-хуки не включать до проверки."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "graphify-code-graph",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "graphify-code-graph",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 850,
+      "licenseInfo": {
+        "label": "Apache-2.0 и MIT",
+        "original": "Apache-2.0 и MIT",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/Graphify-Labs/graphify"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Graphify-Labs/graphify"
         }
       ],
       "agentEligibility": {
@@ -47684,6 +48453,92 @@
       }
     },
     {
+      "id": "virtual-try-on-prompt-structure",
+      "url": "https://www.instagram.com/p/DgU8BKyCBYN/",
+      "title": "Примерка одежды по двум фото: как держать лицо и всё остальное",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Приём для редактора изображений, который принимает два фото: первое задаёт человека, второе только одежду. В запросе по пунктам: роль каждого фото, что перенести с одежды (крой, посадка, ткань, рисунок, швы), полный список того, что менять нельзя (лицо, тело, волосы, фон, свет, ракурс, кадр), и последней строкой «меняй только одежду». Автор поста показывал это на Nano Banana 2.1.",
+      "useCases": [
+        "Примерить вещь на уже удачный кадр",
+        "Показать товар на модели без новой съёмки"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Приём описан своими словами; текст промпта автора не копируем.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Пост lenivins, 29.11.2026",
+          "url": "https://www.instagram.com/p/DgU8BKyCBYN/"
+        }
+      ],
+      "pricing": "Бесплатно как приём; генератор у каждого свой.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "trustReason": "01.12.2026 просмотрены все 10 слайдов. Автор показывает три удачных примера, сходство лица не измерял; в третьем примере, похоже, поменялась и обувь. В комментариях пишут о потере качества от правки к правке.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Модель иногда меняет не только одежду: сравнивать результат с исходником по деталям.",
+        "Каждую правку делать от исходного фото, а не от прошлого результата.",
+        "Фото чужих моделей и съёмок брендов брать нельзя; для товара вещь должна совпадать с реальной."
+      ],
+      "quickStart": [
+        "Взять своё фото человека и своё фото вещи.",
+        "Расписать роли фото и список «не менять».",
+        "Сравнить результат с исходником: лицо, руки, фон, обувь, аксессуары."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "virtual-try-on-prompt-structure",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "virtual-try-on-prompt-structure",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 851,
+      "licenseInfo": {
+        "label": "Приём описан своими словами; текст промпта автора не копируем.",
+        "original": "Приём описан своими словами; текст промпта автора не копируем.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Пост lenivins, 29.11.2026",
+            "url": "https://www.instagram.com/p/DgU8BKyCBYN/"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.instagram.com/p/DgU8BKyCBYN/"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
       "id": "elements-of-ai-elementsofai-com",
       "url": "https://elementsofai.com",
       "title": "Elements of AI",
@@ -47785,6 +48640,180 @@
           "kind": "privacy",
           "label": "Elements of AI Privacy Policy",
           "url": "https://community.elementsofai.com/privacy"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "reels-percent-scale-format",
+      "url": "https://www.instagram.com/p/DgGqywZIhbc/",
+      "title": "Формат «шкала процентов» для рилс: зритель считает свой результат",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Разбор формата: сверху тема («мой плейлист перед Новым годом»), сбоку шкала от 10% до 300%, на каждом новом треке ставится галочка, а зритель считает, на сколько процентов совпал. Один фон и один свет, меняются эмоции, руки и план. У разобранного ролика 2:41, 12 треков, около 15 тыс. лайков и 305 комментариев без просьбы «напиши слово».",
+      "useCases": [
+        "Сезонный ролик под ностальгию или праздник",
+        "Вовлечение без розыгрышей: зритель сам пишет свой процент"
+      ],
+      "platforms": [
+        "Instagram",
+        "TikTok",
+        "YouTube Shorts"
+      ],
+      "license": "Формат не охраняется; песни и чужой ролик не копируем.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Ролик gypsyfoxy, конец ноября 2026",
+          "url": "https://www.instagram.com/p/DgGqywZIhbc/"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 ролик просмотрен по кадрам, считаны заголовок, шкала и 12 названий треков. Число просмотров площадка не показывает.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Музыку добавлять только из библиотеки площадки при публикации, не вшивать в файл.",
+        "Для своего формата нужна своя тема и свои треки, а не копия."
+      ],
+      "quickStart": [
+        "Выбрать тему, где у зрителя есть свой ответ.",
+        "Сделать 6–8 ступеней по 4–6 секунд.",
+        "Каждой ступени дать свою эмоцию или план, чтобы картинка менялась."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "reels-percent-scale-format",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "reels-percent-scale-format",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 852,
+      "licenseInfo": {
+        "label": "Формат не охраняется; песни и чужой ролик не копируем.",
+        "original": "Формат не охраняется; песни и чужой ролик не копируем.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Ролик gypsyfoxy, конец ноября 2026",
+            "url": "https://www.instagram.com/p/DgGqywZIhbc/"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.instagram.com/p/DgGqywZIhbc/"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "lead-post-prompt-in-caption",
+      "url": "https://www.instagram.com/p/Df7MkRNKLmb/",
+      "title": "Пост «полезное целиком в подписи»: почему он собирает комментарии",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Разбор поста-воронки: на фото фраза боли от первого лица, в подписи рабочий промпт целиком, и только после пользы — просьба написать кодовое слово за гайд. У разобранного поста около 4,7 тыс. лайков и 10,6 тыс. комментариев, почти все — кодовое слово.",
+      "useCases": [
+        "Пост под свой бесплатный чек-лист или гайд",
+        "Проверка: даёт ли пост пользу без перехода в личку"
+      ],
+      "platforms": [
+        "Instagram",
+        "Telegram",
+        "VK"
+      ],
+      "license": "Формат не охраняется; текст автора не копируем.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Пост alievy_family_, 19.11.2026",
+          "url": "https://www.instagram.com/p/Df7MkRNKLmb/"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитаны подпись и первые комментарии. Заявленные автором 500 тыс. подписчиков и доходы не проверялись.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Обещания дохода без доказательств вредят доверию и могут нарушать правила рекламы.",
+        "Ответы на кодовое слово вручную или через официальный API площадки; рассылки без согласия не делать."
+      ],
+      "quickStart": [
+        "На картинку — одна понятная боль вашей аудитории.",
+        "В подпись — полезное целиком, без «остальное в личке».",
+        "Кодовое слово просить в конце и отвечать каждому."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "lead-post-prompt-in-caption",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "lead-post-prompt-in-caption",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 853,
+      "licenseInfo": {
+        "label": "Формат не охраняется; текст автора не копируем.",
+        "original": "Формат не охраняется; текст автора не копируем.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Пост alievy_family_, 19.11.2026",
+            "url": "https://www.instagram.com/p/Df7MkRNKLmb/"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.instagram.com/p/Df7MkRNKLmb/"
         }
       ],
       "agentEligibility": {
@@ -47948,6 +48977,91 @@
       }
     },
     {
+      "id": "storyboard-first-video-prompt",
+      "url": "https://www.threads.com/@glov_media/post/DgRnPH3CM0z",
+      "title": "Рекламный ролик через раскадровку: 24 кадра, два цвета, перекраска касанием",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Приём для видеогенераторов: сначала раскадровка на 24 кадра, потом промпт по секундам. Весь мир в двух цветах (у автора изумрудный и розовый), каждое касание героя перекрашивает предмет в цвет товара, крупные планы товара и надписи по 2–3 слова. В конце отдельный кадр с товаром.",
+      "useCases": [
+        "Короткая реклама товара на 8–10 секунд",
+        "Проверка идеи ролика на раскадровке до дорогой генерации"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Приём описан своими словами; промпт автора не копируем.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Пост glov_media в Threads, 28.11.2026",
+          "url": "https://www.threads.com/@glov_media/post/DgRnPH3CM0z"
+        }
+      ],
+      "pricing": "Бесплатно как приём; генератор у каждого свой.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитан промпт и просмотрен ролик по кадрам. Каким генератором сделан ролик, автор не указал.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Брендовые надписи и чужие товары в кадр не ставить.",
+        "Для реального товара цвет и форма в ролике должны совпадать с настоящими."
+      ],
+      "quickStart": [
+        "Выбрать два цвета: фон и цвет товара.",
+        "Расписать 24 кадра, в каждом одно действие.",
+        "Собрать промпт по секундам и сравнить ролик с раскадровкой."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "storyboard-first-video-prompt",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "storyboard-first-video-prompt",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 854,
+      "licenseInfo": {
+        "label": "Приём описан своими словами; промпт автора не копируем.",
+        "original": "Приём описан своими словами; промпт автора не копируем.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Пост glov_media в Threads, 28.11.2026",
+            "url": "https://www.threads.com/@glov_media/post/DgRnPH3CM0z"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.threads.com/@glov_media/post/DgRnPH3CM0z"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
       "id": "ai-agents-for-beginners-github-com",
       "url": "https://github.com/microsoft/ai-agents-for-beginners",
       "title": "AI Agents for Beginners",
@@ -48021,6 +49135,90 @@
           "kind": "license",
           "label": "MIT license",
           "url": "https://api.github.com/repos/microsoft/ai-agents-for-beginners/license"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "production-app-layers-rollback",
+      "url": "https://www.threads.com/@socialtypro/post/DgQqklkgd-T",
+      "title": "Слои рабочего приложения и пропущенный слой: откат",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Разбор поста про «слои» приложения в проде: код, хостинг и база, платежи, мониторинг ошибок, связь с пользователями, поиск. Самое ценное нашлось в комментариях: в списке нет отката — сколько займёт вернуть прошлую версию, если миграция базы уже прошла. С тезисом автора «сначала запуск, остальное потом» не согласны: резервные копии и мониторинг нужны до первых денег.",
+      "useCases": [
+        "Чек-лист готовности небольшого сервиса к запуску",
+        "Вопрос подрядчику: как и за сколько вы откатите релиз"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Пересказ своими словами.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Пост socialtypro в Threads, 28.11.2026",
+          "url": "https://www.threads.com/@socialtypro/post/DgQqklkgd-T"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "01.12.2026 прочитаны пост и комментарии. Перечисленные автором сервисы не сравнивались и в карточку как рекомендация не входят.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Сервисы из поста западные; в России часть из них недоступна или требует отдельной оплаты."
+      ],
+      "quickStart": [
+        "Записать, как вернуть прошлую версию кода и базы.",
+        "Один раз прогнать откат на тестовой копии и засечь время.",
+        "Проверить, что резервная копия реально восстанавливается."
+      ],
+      "verifiedAt": "2026-12-02",
+      "addedAt": "2026-12-02",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "production-app-layers-rollback",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "production-app-layers-rollback",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 855,
+      "licenseInfo": {
+        "label": "Пересказ своими словами.",
+        "original": "Пересказ своими словами.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Пост socialtypro в Threads, 28.11.2026",
+            "url": "https://www.threads.com/@socialtypro/post/DgQqklkgd-T"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.threads.com/@socialtypro/post/DgQqklkgd-T"
         }
       ],
       "agentEligibility": {
