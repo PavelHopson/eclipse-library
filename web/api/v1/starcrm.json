@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "82ec69175203964d00a8c6b4e357619f11b0aea3437b203c7ee6fe075b1c70f7",
+  "catalogVersion": "fb53a615e55981c5a56697c9d704e6a603c7eae12f6be5f25829af363a8c24fe",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 779
+    "items": 780
   },
   "items": [
     {
@@ -31048,6 +31048,70 @@
           "kind": "docs",
           "label": "MWS GPT Model Hub",
           "url": "https://mws.ru/cloud-platform/model-hub"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "title": "MiniMax M4 — MoE-модель 2,74T с рассуждением и контекстом 1M токенов",
+      "url": "https://openrouter.ai/minimax/minimax-m4",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Мультимодальная модель MiniMax с рассуждением, вышла 03.12.2026: MoE 2,74T параметров, 66B активных, контекст 1M токенов. Рассуждение всегда включено и не отключается. Доступ через API MiniMax и OpenRouter; веса производитель обещает выложить позже.",
+      "useCases": [
+        "Сравнение с другими крупными моделями на своих задачах",
+        "Длинный контекст и рассуждение по документам через API"
+      ],
+      "platforms": [
+        "API",
+        "Web"
+      ],
+      "license": {
+        "label": "Условия API MiniMax. Весов на 03.12.2026 нет, лицензия будущих весов неизвестна.",
+        "original": "Условия API MiniMax. Весов на 03.12.2026 нет, лицензия будущих весов неизвестна.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Прайс MiniMax",
+            "url": "https://platform.minimax.io/docs/pricing/overview"
+          },
+          {
+            "kind": "docs",
+            "label": "Страница модели на OpenRouter",
+            "url": "https://openrouter.ai/minimax/minimax-m4"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://openrouter.ai/minimax/minimax-m4"
+        },
+        {
+          "kind": "docs",
+          "label": "Прайс MiniMax",
+          "url": "https://platform.minimax.io/docs/pricing/overview"
         }
       ],
       "actions": {
