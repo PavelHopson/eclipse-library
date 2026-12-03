@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "37818c5732233cca57f93898641b5344998b267381d383099e2fa1694a5c536b",
+  "sourceHash": "82ec69175203964d00a8c6b4e357619f11b0aea3437b203c7ee6fe075b1c70f7",
   "policy": {
     "automaticApprovalForbidden": true,
     "directInstallForbidden": true,
     "missingLicenseMeansNoReusePermission": true
   },
   "totals": {
-    "reviewRequired": 219,
+    "reviewRequired": 220,
     "byPriority": {
       "P1": 2,
-      "P2": 180,
+      "P2": 181,
       "P3": 37
     },
     "byBucket": {
-      "content-terms": 36,
+      "content-terms": 37,
       "grey-reference": 37,
       "manual-other": 26,
       "model-or-dataset-terms": 1,
@@ -219,6 +219,27 @@
           "kind": "official-source",
           "label": "Официальный источник; точные условия ещё нужно сверить",
           "url": "https://deeplearning.ai/"
+        }
+      ]
+    },
+    {
+      "id": "designed-to-scale-system-design",
+      "title": "Designed to Scale — бесплатный интерактивный курс по System Design",
+      "type": "learn",
+      "url": "https://designed-to-scale.vercel.app/",
+      "decision": "reference",
+      "riskLevel": "low",
+      "currentLicense": "Условия сайта; лицензия материалов не указана.",
+      "reviewStatus": "verified",
+      "bucket": "content-terms",
+      "priority": "P2",
+      "reason": "Public access does not automatically permit copying, republishing or commercial reuse of content.",
+      "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
+      "evidence": [
+        {
+          "kind": "docs",
+          "label": "Сайт курса",
+          "url": "https://designed-to-scale.vercel.app/"
         }
       ]
     },

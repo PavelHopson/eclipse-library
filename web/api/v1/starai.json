@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse AI",
-  "catalogVersion": "37818c5732233cca57f93898641b5344998b267381d383099e2fa1694a5c536b",
+  "catalogVersion": "82ec69175203964d00a8c6b4e357619f11b0aea3437b203c7ee6fe075b1c70f7",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 763
+    "items": 779
   },
   "items": [
     {
@@ -30127,6 +30127,927 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://www.instagram.com/p/DgA6nPUiAF1/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "h3-ncnn-vulkan",
+      "title": "h3-ncnn-vulkan — локальная генерация видео со звуком MiniMax-H3 на Vulkan",
+      "url": "https://github.com/nihui/h3-ncnn-vulkan",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Порт видеомодели MiniMax-H3 на ncnn: генерирует видео со стереозвуком локально через Vulkan на картах NVIDIA, AMD и Intel, без CUDA и Python. Поддерживает первый и последний кадр и LoRA.",
+      "useCases": [
+        "Проверить локальную генерацию коротких роликов со звуком без облака",
+        "Сравнить скорость видеомодели на картах разных производителей"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "CLI"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий и таблица замеров автора",
+            "url": "https://github.com/nihui/h3-ncnn-vulkan"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/nihui/h3-ncnn-vulkan"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "tencent-hy3d-3-6",
+      "title": "Hy3D 3.6 (Tencent Hunyuan 3D) — 3D-модели до 2 млн граней в облаке",
+      "url": "https://3d.hunyuan.tencent.com/",
+      "type": "api",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Облачный генератор 3D-моделей Tencent по картинке или тексту. Версия 3.6 вышла 27–30.11.2026: до 2 млн граней (было 1,5 млн), текстуры 2K, 4K и 8K, PBR-материалы. Доступ через веб-версию и API.",
+      "useCases": [
+        "Черновые 3D-модели по картинке для доработки в Blender",
+        "Быстрые прототипы объектов для сцены"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "Условия сервиса Tencent; весов для локального запуска нет.",
+        "original": "Условия сервиса Tencent; весов для локального запуска нет.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Сайт Hunyuan 3D",
+            "url": "https://3d.hunyuan.tencent.com/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "unknown",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://3d.hunyuan.tencent.com/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "research-sources-rsrc",
+      "title": "research-sources (rsrc) — CLI для агентов: X, Reddit, YouTube, LinkedIn в одном JSON",
+      "url": "https://github.com/SamuelZ12/research-sources",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Утилита командной строки, которая собирает посты и материалы из X, Reddit, YouTube и LinkedIn в единый JSON для ИИ-агентов. Ключи API не нужны, большинство запросов по README выполняются быстрее секунды.",
+      "useCases": [
+        "Сбор источников по теме для агента-исследователя",
+        "Единый формат выдачи из нескольких соцсетей"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/SamuelZ12/research-sources"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "optional",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/SamuelZ12/research-sources"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "learnharness",
+      "title": "LearnHarness — ИИ-преподаватель с планом и графом знаний",
+      "url": "https://github.com/amosblomqvist/learnharness",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Приложение-репетитор: проверяет текущий уровень, строит план обучения и ведёт граф знаний между сессиями. Работает на Windows, macOS и Linux со своими моделями через провайдера или с Claude Code.",
+      "useCases": [
+        "Самостоятельное изучение новой темы по плану",
+        "Отслеживание пройденного между занятиями"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "AGPL-3.0",
+        "original": "AGPL-3.0",
+        "spdx": "AGPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/amosblomqvist/learnharness"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "optional",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/amosblomqvist/learnharness"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "designed-to-scale-system-design",
+      "title": "Designed to Scale — бесплатный интерактивный курс по System Design",
+      "url": "https://designed-to-scale.vercel.app/",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Бесплатный интерактивный курс по проектированию систем от Dilum Sanjaya: темы объясняются анимированными схемами прямо в браузере, без регистрации.",
+      "useCases": [
+        "Подготовка к собеседованию по System Design",
+        "Наглядное объяснение кэшей, очередей и масштабирования"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сайта; лицензия материалов не указана.",
+        "original": "Условия сайта; лицензия материалов не указана.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "unverified",
+        "requiresReview": true,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Сайт курса",
+            "url": "https://designed-to-scale.vercel.app/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://designed-to-scale.vercel.app/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "snyk-agent-scan-skills",
+      "title": "Snyk Agent Scan — проверка скиллов ИИ-агентов перед установкой (контекст: кампания TrojanPony)",
+      "url": "https://labs.snyk.io/experiments/skill-scan/",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Экспериментальный сканер Snyk Labs для скиллов ИИ-агентов. Актуален из-за кампании TrojanPony / MopsStealer: на 26.11.2026 найдено 487 вредных репозиториев (413 копий скиллов Claude Code, 20 угнанных репозиториев реального разработчика, фейковые ИИ-приложения и фейк GTA 6 для ПК). На Windows вредный libcurl.dll добавляет исключения в Defender и ставит стилер паролей.",
+      "useCases": [
+        "Проверить скилл или плагин агента перед установкой",
+        "Справка о признаках вредных скиллов"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса Snyk Labs.",
+        "original": "Условия сервиса Snyk Labs.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Snyk Agent Scan",
+            "url": "https://labs.snyk.io/experiments/skill-scan/"
+          },
+          {
+            "kind": "docs",
+            "label": "PC Guide о кампании",
+            "url": "https://www.pcguide.com/news/hacker-used-fake-claude-code-skills-to-spread-malware-to-more-than-480-github-repos-including-gta-6-pc-ports/"
+          },
+          {
+            "kind": "docs",
+            "label": "Notebookcheck о кампании",
+            "url": "https://notebookcheck.net/Fake-Claude-Code-skills-install-a-Windows-password-stealer.1462721.0.html"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "unknown",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://labs.snyk.io/experiments/skill-scan/"
+        },
+        {
+          "kind": "docs",
+          "label": "PC Guide о кампании",
+          "url": "https://www.pcguide.com/news/hacker-used-fake-claude-code-skills-to-spread-malware-to-more-than-480-github-repos-including-gta-6-pc-ports/"
+        },
+        {
+          "kind": "docs",
+          "label": "Notebookcheck о кампании",
+          "url": "https://notebookcheck.net/Fake-Claude-Code-skills-install-a-Windows-password-stealer.1462721.0.html"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "lingsante-3-1-flash",
+      "title": "LingSante-3.1-flash — открытая медицинская языковая модель 560B",
+      "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Медицинская языковая модель inclusionAI с открытыми весами: 560B параметров, 25B активных, контекст 1M токенов. Автор прямо пишет, что модель только для исследований и не является медицинским изделием.",
+      "useCases": [
+        "Исследования медицинских языковых моделей",
+        "Сравнение с общими моделями на медицинских тестах"
+      ],
+      "platforms": [
+        "Hugging Face",
+        "Self-host"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Карточка модели",
+            "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "self-host"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "high",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "amazon-ergo",
+      "title": "Amazon Ergo — MoE-модель 1,1T с открытыми весами и доступом через Bedrock",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Языковая модель Amazon: MoE 1,1T параметров, 55B активных, контекст 1M токенов, вывод до 128K. В Bedrock 400+ токенов в секунду и цена $1 вход, $0,03 кэш, $3 выход за 1M токенов. Веса под лицензией Amazon Ergo Open-Weights.",
+      "useCases": [
+        "Сравнение с другими крупными моделями на своих задачах",
+        "Длинный контекст в облаке через Bedrock"
+      ],
+      "platforms": [
+        "API",
+        "Self-host"
+      ],
+      "license": {
+        "label": "Amazon Ergo Open-Weights: бесплатно, коммерческое использование по правилам допустимого использования (AUP).",
+        "original": "Amazon Ergo Open-Weights: бесплатно, коммерческое использование по правилам допустимого использования (AUP).",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Страница Amazon Ergo",
+            "url": "https://www.aboutamazon.com/amazon-ergo"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "hybrid"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "openmouse",
+      "title": "OpenMouse — открытая панель настройки игровых мышей в браузере",
+      "url": "https://github.com/OpenMouse-Project/openmouse",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Открытая замена фирменным программам для игровых мышей: настройки DPI, кнопок и подсветки через WebHID прямо в браузере. Поддержка клавиатур в бете. Есть сайт openmouse.app.",
+      "useCases": [
+        "Настроить мышь без фирменного ПО производителя",
+        "Настройка на компьютере, где нельзя ставить программы"
+      ],
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "AGPL-3.0",
+        "original": "AGPL-3.0",
+        "spdx": "AGPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/OpenMouse-Project/openmouse"
+          },
+          {
+            "kind": "docs",
+            "label": "Сайт",
+            "url": "https://openmouse.app"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/OpenMouse-Project/openmouse"
+        },
+        {
+          "kind": "docs",
+          "label": "Сайт",
+          "url": "https://openmouse.app"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "unslop-anything",
+      "title": "Unslop Anything — детектор шаблонного ИИ-кода и текста без модели",
+      "url": "https://github.com/erkamyaman/unslop-anything",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Набор из 37 правил-детекторов шаблонных приёмов ИИ в коде и интерфейсах. Работает без модели и без сети: npx unslop-anything detect src/. Подключается к Claude Code, Codex, Cursor, Gemini CLI и Copilot.",
+      "useCases": [
+        "Проверить фронтенд на типичные шаблоны сгенерированного кода",
+        "Правила для агента перед ревью"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий",
+            "url": "https://github.com/erkamyaman/unslop-anything"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/erkamyaman/unslop-anything"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "baidu-unlimited-svg",
+      "title": "Baidu Unlimited-SVG — модель «картинка → редактируемый SVG»",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Модель Baidu, которая превращает растровую картинку в редактируемый векторный SVG. 3,3B параметров, MoE с примерно 0,5B активных. Есть страница проекта с примерами.",
+      "useCases": [
+        "Векторизация логотипов и иконок",
+        "Получение редактируемого SVG из растрового эскиза"
+      ],
+      "platforms": [
+        "Hugging Face",
+        "Self-host"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Карточка модели",
+            "url": "https://huggingface.co/baidu/Unlimited-SVG"
+          },
+          {
+            "kind": "docs",
+            "label": "Страница проекта",
+            "url": "https://unlimited-svg.github.io/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG"
+        },
+        {
+          "kind": "docs",
+          "label": "Страница проекта",
+          "url": "https://unlimited-svg.github.io/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "openai-svg-3d-design-guide",
+      "title": "OpenAI: гайд SVG & 3D Design через Codex",
+      "url": "https://learn.chatgpt.com/guides/svg-3d-design",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Официальный гайд OpenAI на learn.chatgpt.com о том, как делать SVG-графику и 3D-сцены кодом с помощью Codex. Добавлен как справочный материал.",
+      "useCases": [
+        "Примеры промптов для SVG и 3D кодом",
+        "Справка по работе с Codex в дизайне"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сайта OpenAI.",
+        "original": "Условия сайта OpenAI.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Гайд",
+            "url": "https://learn.chatgpt.com/guides/svg-3d-design"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://learn.chatgpt.com/guides/svg-3d-design"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "gemini-4-live-translate",
+      "title": "Gemini 4 Live и Live Translate — голосовая модель Google и синхронный перевод",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "type": "api",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Голосовая модель Google: первый звук ответа за 0,39 с (по данным Google, в 3+ раза быстрее), 2000+ голосов, 70+ языков. Live Translate переводит речь в Google Translate с любыми наушниками. Клонирование голоса доступно в Gemini API на Tier 3 с проверкой согласия.",
+      "useCases": [
+        "Голосовые ассистенты с низкой задержкой",
+        "Синхронный перевод разговора"
+      ],
+      "platforms": [
+        "API",
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "license": {
+        "label": "Условия Google и Gemini API.",
+        "original": "Условия Google и Gemini API.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Блог Google",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "ben3-background-removal",
+      "title": "BEN3 — модель для масок и вырезания фона на фото и видео",
+      "url": "https://huggingface.co/PramaLLC/BEN3",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Модель PramaLLC для сегментации: строит несколько масок (на базе DINOv3 ViT-B/16), работает с фото и видео, умеет выдавать прозрачный WebM. Открытая часть под MIT; полная модель с fusion-сетью платная.",
+      "useCases": [
+        "Вырезание фона на фото товаров и портретах",
+        "Прозрачное видео для монтажа"
+      ],
+      "platforms": [
+        "Hugging Face",
+        "Self-host"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT для открытой части; полная модель с fusion-сетью — платная, по отдельным условиям.",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Карточка модели",
+            "url": "https://huggingface.co/PramaLLC/BEN3"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/PramaLLC/BEN3"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "firecrawl-growth-teardown",
+      "title": "Firecrawl Growth Teardown — разбор роста компании для Claude и Codex",
+      "url": "https://alexandria.firecrawl.dev/go/growth-teardown",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Сценарий от Firecrawl для ИИ-агентов (Claude, Codex и др.): разбирает рост компании по трафику, поиску, рекламе и найму и предлагает 5 приёмов роста. Работает через сервис Firecrawl.",
+      "useCases": [
+        "Быстрый разбор конкурента перед запуском",
+        "Пример сценария исследовательского агента"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "Условия сервиса Firecrawl.",
+        "original": "Условия сервиса Firecrawl.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Страница сценария",
+            "url": "https://alexandria.firecrawl.dev/go/growth-teardown"
+          }
+        ]
+      },
+      "access": {
+        "cost": "unknown",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://alexandria.firecrawl.dev/go/growth-teardown"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "cloudflare-clef-decision-models",
+      "title": "Cloudflare Clef и Clef-flash — малые модели для маршрутизации запросов",
+      "url": "https://blog.cloudflare.com/clef-decision-models/",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-03",
+      "description": "Модели-«выбиралки» Cloudflare для решений в агентах и маршрутизации (вышли 01.10.2026). Clef-flash — 9B на базе Qwen, медиана 38,8 мс против 524,1 мс у Jev по замерам Cloudflare. Clef-flash также доступна в MWS GPT Model Hub как превью.",
+      "useCases": [
+        "Быстрый выбор модели или инструмента в агенте",
+        "Классификация запросов перед дорогой моделью"
+      ],
+      "platforms": [
+        "API"
+      ],
+      "license": {
+        "label": "Условия Cloudflare и MWS Model Hub.",
+        "original": "Условия Cloudflare и MWS Model Hub.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Блог Cloudflare",
+            "url": "https://blog.cloudflare.com/clef-decision-models/"
+          },
+          {
+            "kind": "docs",
+            "label": "MWS GPT Model Hub",
+            "url": "https://mws.ru/cloud-platform/model-hub"
+          }
+        ]
+      },
+      "access": {
+        "cost": "unknown",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://blog.cloudflare.com/clef-decision-models/"
+        },
+        {
+          "kind": "docs",
+          "label": "MWS GPT Model Hub",
+          "url": "https://mws.ru/cloud-platform/model-hub"
         }
       ],
       "actions": {
