@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "82ec69175203964d00a8c6b4e357619f11b0aea3437b203c7ee6fe075b1c70f7",
+  "sourceHash": "fb53a615e55981c5a56697c9d704e6a603c7eae12f6be5f25829af363a8c24fe",
   "policy": {
     "canonicalSource": "catalog/resources.json",
     "directInstallForbidden": true,
     "greyResourcesExcludedFromAgentRecommendations": true
   },
   "totals": {
-    "all": 885,
-    "verified": 518,
+    "all": 886,
+    "verified": 519,
     "inferred": 367,
     "licenseReviewRequired": 220,
-    "agentSafe": 779,
+    "agentSafe": 780,
     "agentExcluded": 106,
     "grey": 91,
-    "withAddedAt": 606
+    "withAddedAt": 607
   },
   "items": [
     {
@@ -52747,6 +52747,109 @@
           "kind": "docs",
           "label": "MWS GPT Model Hub",
           "url": "https://mws.ru/cloud-platform/model-hub"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "url": "https://openrouter.ai/minimax/minimax-m4",
+      "title": "MiniMax M4 — MoE-модель 2,74T с рассуждением и контекстом 1M токенов",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Мультимодальная модель MiniMax с рассуждением, вышла 03.12.2026: MoE 2,74T параметров, 66B активных, контекст 1M токенов. Рассуждение всегда включено и не отключается. Доступ через API MiniMax и OpenRouter; веса производитель обещает выложить позже.",
+      "useCases": [
+        "Сравнение с другими крупными моделями на своих задачах",
+        "Длинный контекст и рассуждение по документам через API"
+      ],
+      "platforms": [
+        "API",
+        "Web"
+      ],
+      "license": "Условия API MiniMax. Весов на 03.12.2026 нет, лицензия будущих весов неизвестна.",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Прайс MiniMax",
+          "url": "https://platform.minimax.io/docs/pricing/overview"
+        },
+        {
+          "kind": "docs",
+          "label": "Страница модели на OpenRouter",
+          "url": "https://openrouter.ai/minimax/minimax-m4"
+        }
+      ],
+      "pricing": "API MiniMax: $0,80 вход, $3,10 выход, $0,05 чтение кэша за 1M токенов. На OpenRouter один провайдер. Бесплатные кредиты в MiniMax Agent не проверены.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "03.12.2026 сверено с прайсом MiniMax и страницей OpenRouter. OpenRouter называет модель open-weight, но на Hugging Face у MiniMaxAI её на 03.12.2026 нет. «Уровень Fable 5.2» и «в 5–8 раз дешевле топовых» — оценки самой MiniMax; по её же бенчмаркам модель уступает Fable 5.2 и Opus 5.5 в сложном кодинге. Сами не тестировали.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Запросы уходят провайдеру в Китае напрямую или через посредника (OpenRouter).",
+        "На OpenRouter один провайдер: нет запасного при сбоях.",
+        "Цены в сравнении и бенчмарки опубликованы самой MiniMax, независимых замеров нет.",
+        "Рассуждение не отключается: ответы дольше и дороже по выходным токенам."
+      ],
+      "quickStart": [
+        "Попробовать модель в MiniMax Agent (https://agent.minimax.io/) на неконфиденциальных запросах.",
+        "Сравнить с текущей моделью на своих задачах через API.",
+        "Перед самохостингом дождаться весов и прочитать их лицензию."
+      ],
+      "verifiedAt": "2026-12-03",
+      "addedAt": "2026-12-03",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "minimax-m4",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "minimax-m4",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 886,
+      "licenseInfo": {
+        "label": "Условия API MiniMax. Весов на 03.12.2026 нет, лицензия будущих весов неизвестна.",
+        "original": "Условия API MiniMax. Весов на 03.12.2026 нет, лицензия будущих весов неизвестна.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Прайс MiniMax",
+            "url": "https://platform.minimax.io/docs/pricing/overview"
+          },
+          {
+            "kind": "docs",
+            "label": "Страница модели на OpenRouter",
+            "url": "https://openrouter.ai/minimax/minimax-m4"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://openrouter.ai/minimax/minimax-m4"
+        },
+        {
+          "kind": "docs",
+          "label": "Прайс MiniMax",
+          "url": "https://platform.minimax.io/docs/pricing/overview"
         }
       ],
       "agentEligibility": {
