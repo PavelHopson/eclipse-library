@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "fb53a615e55981c5a56697c9d704e6a603c7eae12f6be5f25829af363a8c24fe",
+  "catalogVersion": "95dcfeca20884a13dbc7902b8ee581ecfee295e04371fff2b34c84413ab83564",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 780
+    "items": 782
   },
   "items": [
     {
@@ -31112,6 +31112,140 @@
           "kind": "docs",
           "label": "Прайс MiniMax",
           "url": "https://platform.minimax.io/docs/pricing/overview"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "strata-engine",
+      "title": "Strata — движок для больших MoE-моделей на домашнем ПК (эксперты в RAM, API как у OpenAI/Anthropic)",
+      "url": "https://github.com/Niko1221/Strata",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-04",
+      "description": "Бесплатный движок локального запуска LLM, заточенный под конкретные MoE-модели: Qwen3.8-Flash-Next (125B), Qwen3.6-35B-A3B, Qwen4-35B-A3B, Tencent Hy4-Flash, Inkling-2-Mini. На видеокарту кладёт «скелет» модели (внимание, роутер, контекст), а эксперты держит в оперативной памяти и частично на SSD. Поэтому модель, которая в разы больше видеопамяти, отвечает с нормальной скоростью, а не «слайд-шоу», как при гибридном режиме Ollama/LM Studio на llama.cpp. Поднимает веб-чат и локальный API, совместимый с форматами OpenAI и Anthropic: агентам и средам разработки достаточно сменить адрес на localhost. Установка одним установщиком под Windows/Linux/macOS, сам проверяет драйверы и предлагает пакет модели под ваше железо.",
+      "useCases": [
+        "Локальная модель для агентов и автоматизаций без оплаты за токены и без отправки данных в облако",
+        "Приватная работа с документами, которые нельзя отдавать облачным сервисам",
+        "Замена Ollama/LM Studio, когда модель не помещается в видеопамять",
+        "Замер «большая модель на своей карте» для сравнения с облачными API"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия MIT",
+            "url": "https://github.com/Niko1221/Strata"
+          },
+          {
+            "kind": "docs",
+            "label": "Таблица моделей и памяти (docs/MODELS.md)",
+            "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Niko1221/Strata"
+        },
+        {
+          "kind": "docs",
+          "label": "Таблица моделей и памяти (docs/MODELS.md)",
+          "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "qwen38-flash-next-gsq",
+      "title": "Qwen3.8-Flash-Next 125B — открытая MoE-модель, сжатая ISTA-DASLab для домашнего ПК",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-04",
+      "description": "Большая открытая модель Qwen3.8-Flash-Next на 125 млрд параметров со схемой «смесь экспертов»: внутри тысячи мелких модулей, а на каждое слово роутер включает лишь малую часть. Поэтому её можно разделить: общие слои на видеокарте, эксперты в оперативной памяти. ISTA-DASLab выпустили сжатые пакеты Q2_0 (34 ГБ в RAM), IQ2_XS (35,5), IQ3_XXS (43), IQ3_S (50 ГБ, на опубликованных тестах совпадает с полной моделью) и отдельную версию Coder для программирования (по их данным 91% SWE-bench Verified и 99% LiveCodeBench от полной модели). Запускается через движок Strata.",
+      "useCases": [
+        "Локальный помощник для кода и агентов с длинным контекстом",
+        "Сравнение «своя большая модель против облачного API» по качеству и цене",
+        "Работа с конфиденциальными текстами без интернета"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0 (карточка пакетов ISTA-DASLab на Hugging Face, базовая модель Qwen/Qwen3.8-Flash-Next).",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "model-card",
+            "label": "Пакеты ISTA-DASLab на Hugging Face",
+            "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+          },
+          {
+            "kind": "docs",
+            "label": "Размеры и память в документации Strata",
+            "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+        },
+        {
+          "kind": "docs",
+          "label": "Размеры и память в документации Strata",
+          "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
         }
       ],
       "actions": {

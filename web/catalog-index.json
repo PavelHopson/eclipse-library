@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "fb53a615e55981c5a56697c9d704e6a603c7eae12f6be5f25829af363a8c24fe",
+  "sourceHash": "95dcfeca20884a13dbc7902b8ee581ecfee295e04371fff2b34c84413ab83564",
   "policy": {
     "canonicalSource": "catalog/resources.json",
     "directInstallForbidden": true,
     "greyResourcesExcludedFromAgentRecommendations": true
   },
   "totals": {
-    "all": 886,
-    "verified": 519,
+    "all": 890,
+    "verified": 523,
     "inferred": 367,
     "licenseReviewRequired": 220,
-    "agentSafe": 780,
-    "agentExcluded": 106,
-    "grey": 91,
-    "withAddedAt": 607
+    "agentSafe": 782,
+    "agentExcluded": 108,
+    "grey": 92,
+    "withAddedAt": 611
   },
   "items": [
     {
@@ -52855,6 +52855,401 @@
       "agentEligibility": {
         "eligible": true,
         "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "strata-engine",
+      "url": "https://github.com/Niko1221/Strata",
+      "title": "Strata — движок для больших MoE-моделей на домашнем ПК (эксперты в RAM, API как у OpenAI/Anthropic)",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Бесплатный движок локального запуска LLM, заточенный под конкретные MoE-модели: Qwen3.8-Flash-Next (125B), Qwen3.6-35B-A3B, Qwen4-35B-A3B, Tencent Hy4-Flash, Inkling-2-Mini. На видеокарту кладёт «скелет» модели (внимание, роутер, контекст), а эксперты держит в оперативной памяти и частично на SSD. Поэтому модель, которая в разы больше видеопамяти, отвечает с нормальной скоростью, а не «слайд-шоу», как при гибридном режиме Ollama/LM Studio на llama.cpp. Поднимает веб-чат и локальный API, совместимый с форматами OpenAI и Anthropic: агентам и средам разработки достаточно сменить адрес на localhost. Установка одним установщиком под Windows/Linux/macOS, сам проверяет драйверы и предлагает пакет модели под ваше железо.",
+      "useCases": [
+        "Локальная модель для агентов и автоматизаций без оплаты за токены и без отправки данных в облако",
+        "Приватная работа с документами, которые нельзя отдавать облачным сервисам",
+        "Замена Ollama/LM Studio, когда модель не помещается в видеопамять",
+        "Замер «большая модель на своей карте» для сравнения с облачными API"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "repo",
+          "label": "Репозиторий и лицензия MIT",
+          "url": "https://github.com/Niko1221/Strata"
+        },
+        {
+          "kind": "docs",
+          "label": "Таблица моделей и памяти (docs/MODELS.md)",
+          "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+        }
+      ],
+      "pricing": "Бесплатно. Платите только железом и электричеством; скачивание модели 66–76 ГБ для младших пакетов Qwen3.8-Flash-Next.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Проверено 04.12.2026 по GitHub: MIT, около 51 тыс. звёзд, создан 24.09.2026, релизы почти ежедневно (0.2.27 от 04.12). Требования по памяти взяты из docs/MODELS.md. Про «больше 60 токенов в секунду» и «256K без галлюцинаций» — слова автора ролика на RTX 5080 и 128 ГБ RAM, мы не замеряли. Источник находки: ролик https://www.youtube.com/watch?v=kI3mBTTDiC0 (Borodat, 19.10.2026), где ссылка на репозиторий дана только через Telegram — качать только с официального GitHub.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "risks": [
+        "Молодой проект одного основного автора; установщик и скрипты запускаются с правами пользователя — брать только из официальных релизов GitHub, не из ссылок в Telegram.",
+        "Сборки 4–8 бит (Unsloth) требуют 72–136 ГБ оперативной памяти; на ПК с 64 ГБ RAM реалистичны пакеты ISTA-DASLab Q2_0…IQ3_S (34–50 ГБ в RAM).",
+        "Узкая заточка: работает только с поддерживаемыми моделями, не универсальная замена llama.cpp.",
+        "Скорость сильно зависит от RAM и SSD: если эксперты не влезают в оперативку и читаются с диска, ответы замедляются.",
+        "Локальная модель слабее топовых облачных в сложных задачах; для ответственных решений нужна проверка."
+      ],
+      "quickStart": [
+        "Скачать установщик из https://github.com/Niko1221/Strata/releases/latest (Windows: Strata-*-windows-x64-setup.exe).",
+        "Сверить объём RAM с таблицей docs/MODELS.md: при 64 ГБ RAM подходят IQ2_XS (35,5 ГБ) или IQ3_XXS (43 ГБ); для кода есть пакет Coder (~23 ГБ RAM).",
+        "Запустить установщик, выбрать пакет модели, дождаться загрузки (66–76 ГБ + ~29 ГБ таблицы на SSD).",
+        "Открыть веб-чат или указать агенту адрес локального API в формате OpenAI/Anthropic; ключ — любое слово.",
+        "Замерить скорость и качество на своей типовой задаче до перевода на неё рабочих процессов."
+      ],
+      "verifiedAt": "2026-12-04",
+      "addedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "strata-engine",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "strata-engine",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 887,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия MIT",
+            "url": "https://github.com/Niko1221/Strata"
+          },
+          {
+            "kind": "docs",
+            "label": "Таблица моделей и памяти (docs/MODELS.md)",
+            "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Niko1221/Strata"
+        },
+        {
+          "kind": "docs",
+          "label": "Таблица моделей и памяти (docs/MODELS.md)",
+          "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "qwen38-flash-next-gsq",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "title": "Qwen3.8-Flash-Next 125B — открытая MoE-модель, сжатая ISTA-DASLab для домашнего ПК",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Большая открытая модель Qwen3.8-Flash-Next на 125 млрд параметров со схемой «смесь экспертов»: внутри тысячи мелких модулей, а на каждое слово роутер включает лишь малую часть. Поэтому её можно разделить: общие слои на видеокарте, эксперты в оперативной памяти. ISTA-DASLab выпустили сжатые пакеты Q2_0 (34 ГБ в RAM), IQ2_XS (35,5), IQ3_XXS (43), IQ3_S (50 ГБ, на опубликованных тестах совпадает с полной моделью) и отдельную версию Coder для программирования (по их данным 91% SWE-bench Verified и 99% LiveCodeBench от полной модели). Запускается через движок Strata.",
+      "useCases": [
+        "Локальный помощник для кода и агентов с длинным контекстом",
+        "Сравнение «своя большая модель против облачного API» по качеству и цене",
+        "Работа с конфиденциальными текстами без интернета"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "license": "Apache-2.0",
+      "licenseEvidence": [
+        {
+          "kind": "model-card",
+          "label": "Пакеты ISTA-DASLab на Hugging Face",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+        },
+        {
+          "kind": "docs",
+          "label": "Размеры и память в документации Strata",
+          "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+        }
+      ],
+      "pricing": "Бесплатно; нужны 48–64+ ГБ оперативной памяти, видеокарта от 8–16 ГБ и 70–100 ГБ на SSD.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Размеры пакетов и требования по памяти проверены 04.12.2026 по docs/MODELS.md репозитория Strata. Качество сжатых версий — данные ISTA-DASLab, независимо не проверяли.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "risks": [
+        "Сильное сжатие (2–3 бита) может ухудшать ответы в редких задачах; оценки качества — от авторов пакетов.",
+        "Большая загрузка и место на диске; при нехватке RAM часть экспертов читается с SSD и скорость падает.",
+        "Лицензия Apache-2.0 по карточке модели; условия базовой модели Qwen сверять перед коммерческим использованием."
+      ],
+      "quickStart": [
+        "Поставить Strata (см. карточку strata-engine).",
+        "Выбрать пакет по своей RAM: 48 ГБ — Q2_0 или IQ2_XS; 64 ГБ — до IQ3_S; для кода при 32 ГБ — Coder.",
+        "Прогнать свою типовую задачу и сравнить с облачной моделью по качеству и времени."
+      ],
+      "verifiedAt": "2026-12-04",
+      "addedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "qwen38-flash-next-gsq",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "qwen38-flash-next-gsq",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 888,
+      "licenseInfo": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0 (карточка пакетов ISTA-DASLab на Hugging Face, базовая модель Qwen/Qwen3.8-Flash-Next).",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "model-card",
+            "label": "Пакеты ISTA-DASLab на Hugging Face",
+            "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+          },
+          {
+            "kind": "docs",
+            "label": "Размеры и память в документации Strata",
+            "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+        },
+        {
+          "kind": "docs",
+          "label": "Размеры и память в документации Strata",
+          "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "heretic-abliteration",
+      "url": "https://github.com/p-e-w/heretic",
+      "title": "Heretic — снятие отказов («аблитерация») у открытых LLM без дообучения",
+      "type": "grey",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Инструмент, который меняет открытую модель без дообучения: находит внутри направление, отвечающее за отказы, и вырезает его. Также умеет снижать «ИИ-слоп» и поддакивание. Отсюда тысячи «uncensored»/«abliterated» версий моделей на Hugging Face. Работает только с открытыми весами (Qwen, DeepSeek, GLM и т. п.), к ChatGPT и Claude неприменимо. Модель без отказов не становится умнее и по-прежнему ошибается.",
+      "useCases": [
+        "Понимать, откуда берутся «модели без цензуры» на Hugging Face и чем они отличаются от исходных",
+        "Исследования поведения моделей (поддакивание, отказы) на своих открытых весах",
+        "Художественные тексты, где исходная модель излишне смягчает лексику и сцены"
+      ],
+      "platforms": [
+        "Linux",
+        "Windows",
+        "Python"
+      ],
+      "license": "AGPL-3.0",
+      "licenseEvidence": [
+        {
+          "kind": "repo",
+          "label": "Репозиторий и лицензия AGPL-3.0",
+          "url": "https://github.com/p-e-w/heretic"
+        }
+      ],
+      "pricing": "Бесплатно; нужен GPU для обработки модели.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "caution",
+      "trustReason": "Проверено 04.12.2026: около 45 тыс. звёзд, AGPL-3.0, создан 21.09.2025. Источник находки: ролик https://www.youtube.com/watch?v=-0jUS0Ab6S0 (HinkoK, 20.11.2026). Пример автора «Claude отказался искать уязвимости» с нашим опытом не совпадает: аудит собственного кода закрытые модели делают; для этого модель без отказов не обязательна.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "high",
+      "risks": [
+        "Модель без отказов выполнит и вредную для вас команду: нельзя давать ей агентский доступ к файлам и системе без подтверждений.",
+        "Готовые «uncensored» модели на Hugging Face выкладывают анонимы; веса и особенно код загрузки нужно проверять, их часто удаляют.",
+        "Ответы на острые темы не становятся достовернее, только смелее.",
+        "AGPL-3.0: при использовании в сетевом сервисе действуют требования открытия кода.",
+        "Контент, сгенерированный такими моделями, может нарушать правила площадок."
+      ],
+      "quickStart": [
+        "Использовать только на своих открытых весах и в изолированной среде.",
+        "Для приватных документов брать обычную локальную модель (без снятия отказов) — этого достаточно в большинстве задач.",
+        "Перед использованием сравнить ответы исходной и изменённой модели на своём наборе вопросов."
+      ],
+      "verifiedAt": "2026-12-04",
+      "addedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "heretic-abliteration",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "heretic-abliteration",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 889,
+      "licenseInfo": {
+        "label": "AGPL-3.0",
+        "original": "AGPL-3.0",
+        "spdx": "AGPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия AGPL-3.0",
+            "url": "https://github.com/p-e-w/heretic"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/p-e-w/heretic"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": false,
+        "reasons": [
+          "grey-resource"
+        ],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "venice-ai-uncensored-api",
+      "url": "https://venice.ai/",
+      "title": "Venice — облачный API к моделям без отказов с оплатой криптовалютой",
+      "type": "privacy",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Облачный сервис с доступом по API к открытым моделям, в том числе версиям без отказов; подключается к агентам как OpenRouter. Позиционируется как анонимный: верификация не нужна, есть оплата криптовалютой. Обещание «не храним и не смотрим данные» проверить невозможно — для конфиденциального лучше локальный запуск.",
+      "useCases": [
+        "Справочно: понимать облачную альтернативу локальным моделям без отказов",
+        "Сравнить с локальным запуском по цене и приватности"
+      ],
+      "platforms": [
+        "API",
+        "Web"
+      ],
+      "license": "Проприетарный облачный сервис; условия — на сайте сервиса.",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Сайт сервиса",
+          "url": "https://venice.ai/"
+        }
+      ],
+      "pricing": "Платный API по токенам; цены и способы оплаты меняются — смотреть на сайте в день использования.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "trustReason": "Упомянут в ролике https://www.youtube.com/watch?v=-0jUS0Ab6S0 (HinkoK, 20.11.2026) как основной способ автора; ссылка в ролике дана через Telegram-бота. Приватность — заявление сервиса, независимо не проверено.",
+      "projects": [],
+      "decision": "no",
+      "riskLevel": "high",
+      "risks": [
+        "Данные уходят на сторонний сервер; «анонимность» и отсутствие логов не проверяемы.",
+        "Оплата криптовалютой и отсутствие верификации — дополнительные юридические и финансовые риски.",
+        "Модели без отказов в агенте с доступом к системе могут выполнить разрушительную команду без вопроса."
+      ],
+      "quickStart": [
+        "Не используем для рабочих и клиентских данных.",
+        "Для приватных задач — локальная модель (см. карточку strata-engine)."
+      ],
+      "verifiedAt": "2026-12-04",
+      "addedAt": "2026-12-04",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "venice-ai-uncensored-api",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "venice-ai-uncensored-api",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 890,
+      "licenseInfo": {
+        "label": "Проприетарный облачный сервис; условия — на сайте сервиса.",
+        "original": "Проприетарный облачный сервис; условия — на сайте сервиса.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Сайт сервиса",
+            "url": "https://venice.ai/"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://venice.ai/"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": false,
+        "reasons": [
+          "editorial-decision-no"
+        ],
         "installAllowed": false
       }
     },
