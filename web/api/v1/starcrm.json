@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "e9293575a188a06f224666b3915bf8916aba6ed4ccfaa41584569e1b925ee4d2",
+  "catalogVersion": "2bebcc6923edba006261b9e6fac74794df9f4bc32dbb9cb64fd7d3c767edd3c5",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 792
+    "items": 793
   },
   "items": [
     {
@@ -31816,6 +31816,71 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://t.me/bugnotfeature"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "scroll-3d-flythrough-site-agent-mcp",
+      "title": "3D-сайт с пролётом за вечер: агент + генератор видео через MCP (Lovable + Higgsfield)",
+      "url": "https://www.youtube.com/watch?v=Y19wtrnV_xQ",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Разбор связки: конструктор сайтов на ИИ (Lovable) подключён к генератору картинок и видео (Higgsfield) через MCP, поэтому агент сам генерирует 3D-пролёты, вставляет их на страницу и монтирует прокрутку — без ручного скачивания клипов. Приёмы из ролика: промпт по сценам; непрерывность движения — последний кадр одного клипа становится первым кадром следующего, чтобы пролёт шёл без швов; сначала режим планирования, проверить план и только потом строить (меньше потраченных кредитов); для пролётов достаточно недорогой видеомодели. Продажа: сделать демо-сайт заранее и отправить бизнесу (риелторы, фитнес-клубы) готовую ссылку, а деньги брать за подключение домена и следующие сайты. Ту же схему можно собрать на других агентах и на локальной видеомодели.",
+      "useCases": [
+        "Лендинг со скролл-пролётом для недвижимости, гостевых домов, клубов",
+        "Демо-сайт для холодного предложения: показать готовое, а не описывать",
+        "Шаблон промпта «по сценам с непрерывным движением» для любой видеомодели"
+      ],
+      "platforms": [
+        "Web",
+        "MCP"
+      ],
+      "license": {
+        "label": "Видео YouTube — справка. Lovable и Higgsfield — платные сервисы со своими условиями.",
+        "original": "Видео YouTube — справка. Lovable и Higgsfield — платные сервисы со своими условиями.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Ролик-источник",
+            "url": "https://www.youtube.com/watch?v=Y19wtrnV_xQ"
+          },
+          {
+            "kind": "docs",
+            "label": "Higgsfield MCP: подключение к агентам",
+            "url": "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=Y19wtrnV_xQ"
+        },
+        {
+          "kind": "docs",
+          "label": "Higgsfield MCP: подключение к агентам",
+          "url": "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent"
         }
       ],
       "actions": {
