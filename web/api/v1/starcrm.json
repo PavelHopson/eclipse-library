@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "f0e33a47d693337c100adb56633654128fcec4bcac48d59363cc9b3b58fb00a1",
+  "catalogVersion": "76c2af0e8fc725b832bec2ffd806790eba14b250e7a8be137272ce2f78864500",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 784
+    "items": 785
   },
   "items": [
     {
@@ -31368,6 +31368,70 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://www.youtube.com/watch?v=xHna6Ke7_-I"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "amuse-ai",
+      "title": "Amuse AI — локальный «комбайн» для картинок, видео, музыки, голоса и текста на Windows",
+      "url": "https://github.com/saddam213/AmuseAI",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Программа для Windows, которая собирает в одном окне разные локальные нейросети: генерацию, редактирование и апскейл картинок; генерацию видео (в списке, например, MiniMax H3 и модели Wan); озвучку текста, распознавание речи, генерацию музыки (YuE, ACE-Step), музыку по аудио-референсу и клонирование голоса; чат с локальными LLM (например, Gemma). Модели выбираются из встроенного списка и скачиваются с Hugging Face, всё работает на вашем ПК без облака. Удобный вход, чтобы попробовать много направлений локального ИИ без сборки отдельных инструментов. Обратная сторона: универсальная оболочка обычно уступает специализированным программам (ComfyUI, отдельные TTS и т. п.) по гибкости, а модели занимают много места.",
+      "useCases": [
+        "Попробовать локальную генерацию картинок, видео, музыки и голоса в одной программе",
+        "Офлайн-набор моделей на случай, если их удалят из открытого доступа",
+        "Распознавание речи и озвучка без облачных сервисов"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия Apache-2.0",
+            "url": "https://github.com/saddam213/AmuseAI"
+          },
+          {
+            "kind": "docs",
+            "label": "Официальный сайт",
+            "url": "https://www.amuse-ai.com/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/saddam213/AmuseAI"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальный сайт",
+          "url": "https://www.amuse-ai.com/"
         }
       ],
       "actions": {

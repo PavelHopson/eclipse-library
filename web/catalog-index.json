@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "f0e33a47d693337c100adb56633654128fcec4bcac48d59363cc9b3b58fb00a1",
+  "sourceHash": "76c2af0e8fc725b832bec2ffd806790eba14b250e7a8be137272ce2f78864500",
   "policy": {
     "canonicalSource": "catalog/resources.json",
     "directInstallForbidden": true,
     "greyResourcesExcludedFromAgentRecommendations": true
   },
   "totals": {
-    "all": 892,
-    "verified": 525,
+    "all": 893,
+    "verified": 526,
     "inferred": 367,
     "licenseReviewRequired": 220,
-    "agentSafe": 784,
+    "agentSafe": 785,
     "agentExcluded": 108,
     "grey": 92,
-    "withAddedAt": 613
+    "withAddedAt": 614
   },
   "items": [
     {
@@ -53447,6 +53447,110 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://www.youtube.com/watch?v=xHna6Ke7_-I"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "amuse-ai",
+      "url": "https://github.com/saddam213/AmuseAI",
+      "title": "Amuse AI — локальный «комбайн» для картинок, видео, музыки, голоса и текста на Windows",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Программа для Windows, которая собирает в одном окне разные локальные нейросети: генерацию, редактирование и апскейл картинок; генерацию видео (в списке, например, MiniMax H3 и модели Wan); озвучку текста, распознавание речи, генерацию музыки (YuE, ACE-Step), музыку по аудио-референсу и клонирование голоса; чат с локальными LLM (например, Gemma). Модели выбираются из встроенного списка и скачиваются с Hugging Face, всё работает на вашем ПК без облака. Удобный вход, чтобы попробовать много направлений локального ИИ без сборки отдельных инструментов. Обратная сторона: универсальная оболочка обычно уступает специализированным программам (ComfyUI, отдельные TTS и т. п.) по гибкости, а модели занимают много места.",
+      "useCases": [
+        "Попробовать локальную генерацию картинок, видео, музыки и голоса в одной программе",
+        "Офлайн-набор моделей на случай, если их удалят из открытого доступа",
+        "Распознавание речи и озвучка без облачных сервисов"
+      ],
+      "platforms": [
+        "Windows"
+      ],
+      "license": "Apache-2.0",
+      "licenseEvidence": [
+        {
+          "kind": "repo",
+          "label": "Репозиторий и лицензия Apache-2.0",
+          "url": "https://github.com/saddam213/AmuseAI"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальный сайт",
+          "url": "https://www.amuse-ai.com/"
+        }
+      ],
+      "pricing": "Бесплатно. Лицензии самих моделей — свои у каждой, проверять по карточке на Hugging Face.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Проверено 05.12.2026 по GitHub: Apache-2.0, около 750 звёзд, создан 09.12.2025, обновлялся 04.12.2026. Источник находки: обзор https://www.youtube.com/watch?v=plG4tcXfEh8 (Mamedov Info, 04.12.2026) — в нём только интерфейс и списки моделей, качество генерации не показано; автор сам называет такие «комбайны» компромиссом.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Качество и скорость генерации в обзоре не проверялись.",
+        "Много моделей = сотни гигабайт на диске; если уже стоят отдельные инструменты, модели будут дублироваться.",
+        "Лицензии моделей различаются (некоторые запрещают коммерцию или работу в отдельных странах) — смотреть по каждой.",
+        "Модели скачиваются со сторонних репозиториев Hugging Face — брать только известных авторов."
+      ],
+      "quickStart": [
+        "Скачать релиз с GitHub или официального сайта.",
+        "Выбрать одну задачу (например, озвучку) и скачать одну модель, а не всё сразу.",
+        "Сравнить результат с вашим текущим инструментом для этой задачи.",
+        "Проверить лицензию каждой модели перед использованием в работе."
+      ],
+      "verifiedAt": "2026-12-05",
+      "addedAt": "2026-12-05",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "amuse-ai",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "amuse-ai",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 893,
+      "licenseInfo": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия Apache-2.0",
+            "url": "https://github.com/saddam213/AmuseAI"
+          },
+          {
+            "kind": "docs",
+            "label": "Официальный сайт",
+            "url": "https://www.amuse-ai.com/"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/saddam213/AmuseAI"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальный сайт",
+          "url": "https://www.amuse-ai.com/"
         }
       ],
       "agentEligibility": {
