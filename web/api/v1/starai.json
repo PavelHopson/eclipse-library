@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse AI",
-  "catalogVersion": "95dcfeca20884a13dbc7902b8ee581ecfee295e04371fff2b34c84413ab83564",
+  "catalogVersion": "1db9f562db2bda8e562227ddcc5fd25fb033c54ea10610ff0d48419504ebdd68",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 782
+    "items": 784
   },
   "items": [
     {
@@ -31246,6 +31246,126 @@
           "kind": "docs",
           "label": "Размеры и память в документации Strata",
           "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "magi-2-sand-ai",
+      "title": "Magi 2 (Sand.ai) — видео с речью и синхроном губ, дешевле Seedance; приёмы против «пластика»",
+      "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Видеомодель Sand.ai. Полная Magi 2 (480B, вышла 24.11.2026) делает до 30 с видео 1080p со звуком и синхроном губ; работает только в облачных сервисах, веса не выложены (обещаны вместе с техотчётом). Открыта только MAGI-2 Preview (август 2026, Apache-2.0, ~114B, клипы ~10 с), но ей нужно 8 серверных GPU уровня Hopper — на домашнем ПК не запустить. Главный приём против «фейкового» ИИ-инфлюенсера: никогда не начинать с одного текста. Сначала стартовый кадр «как снято на телефон» (не пересушенный и не замыленный), затем видео по шаблону промпта, где скобки заполняет текстовая модель (например, Claude) по вашему кадру и идее. Шаблоны: утро/болтовня в камеру, обзор товара (как держит, реакция), ролик ~60 с из двух частей по одному шаблону (лицо, одежда и комната совпадают), переходы между локациями.",
+      "useCases": [
+        "Короткие ролики «блогер говорит в камеру» с синхроном губ",
+        "Обзоры товаров для соцсетей и партнёрских площадок",
+        "Ролики ~60 с из двух согласованных частей",
+        "Дешёвые дубли: сделать 3–4 варианта и выбрать лучший"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Полная Magi 2 — облачный доступ через сервисы, веса не опубликованы. MAGI-2 Preview — Apache-2.0 (Hugging Face).",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "model-card",
+            "label": "MAGI-2 Preview на Hugging Face",
+            "url": "https://huggingface.co/sand-ai/MAGI-2-preview"
+          },
+          {
+            "kind": "repo",
+            "label": "Репозиторий MAGI-2 Preview",
+            "url": "https://github.com/SandAI-org/MAGI-2-preview"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/sand-ai/MAGI-2-preview"
+        },
+        {
+          "kind": "repo",
+          "label": "Репозиторий MAGI-2 Preview",
+          "url": "https://github.com/SandAI-org/MAGI-2-preview"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "pinterest-one-article-one-board",
+      "title": "Pinterest: схема «блог + одна статья — одна доска» (разбор аккаунта на 53 тыс. пинов)",
+      "url": "https://www.youtube.com/watch?v=xHna6Ke7_-I",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Разбор живого аккаунта о причёсках и маникюре: 53 тыс. пинов за три года, 10 млн показов в месяц, около 100 пинов в день. Рост дала одна связка: на каждую статью блога — доска с тем же названием и ~30 пинов (2/3 со ссылкой на статью, 1/3 без). После перехода на неё сохранения выросли в 3,3 раза (114 тыс. за 2024 → 374 тыс. за 2025). Статья по формуле «20 идей» = 20 карточек = 20 пинов. Новую доску «прогревают» 3–4 чужими вирусными пинами. Заголовок пина: тема + деталь + сезон + следующий год; сезонные доски за 2–4 месяца; узкие доски под возраст, форму лица, фигуру. 1% пинов даёт три четверти сохранений, поэтому ставка на число попыток. Деньги делает блог: реклама Mediavine и партнёрские ссылки Amazon.",
+      "useCases": [
+        "Построить блог под трафик из Pinterest",
+        "Структура досок и статей для нишевого сайта",
+        "Формула заголовков и сезонный план пинов"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Видео YouTube; материал используется как справка, контент автора не копируем.",
+        "original": "Видео YouTube; материал используется как справка, контент автора не копируем.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Ролик-источник",
+            "url": "https://www.youtube.com/watch?v=xHna6Ke7_-I"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=xHna6Ke7_-I"
         }
       ],
       "actions": {
