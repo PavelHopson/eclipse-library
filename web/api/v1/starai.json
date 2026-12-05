@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse AI",
-  "catalogVersion": "76c2af0e8fc725b832bec2ffd806790eba14b250e7a8be137272ce2f78864500",
+  "catalogVersion": "e9293575a188a06f224666b3915bf8916aba6ed4ccfaa41584569e1b925ee4d2",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 785
+    "items": 792
   },
   "items": [
     {
@@ -31432,6 +31432,390 @@
           "kind": "docs",
           "label": "Официальный сайт",
           "url": "https://www.amuse-ai.com/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "minimax-h3-realism-comfyui",
+      "title": "Реализм MiniMax H3 локально в ComfyUI: приёмы против «куклы», липсинк, апскейл",
+      "url": "https://www.youtube.com/watch?v=Jal7NG_I3Xg",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Обзор-тест открытой видеомодели MiniMax H3 в сжатой версии int8 на домашней видеокарте через ComfyUI. По одному стартовому кадру и одному промпту результат близок к облачной Seedance 2.5. Для фото автор считает лучшими Krea 2 и H3 (Flux даёт «пластик», у Qwen суховатая кожа). Приёмы: один источник света (солнце или окно) ради настоящих теней; в промпте прямо прописывать поры, пушок, волоски, отдельные ресницы, складки и блеск губ; движение расписывать по секундам; камера почти неподвижна, лёгкая качка «с руки»; оптимальный размер около 1 мегапикселя. Апскейл: LTX Refine перерисовывает в Full HD и убирает мерцание волос (423 с против 700 с у NVIDIA-варианта, Topaz быстрее, но слабее). Голос: модель может придумать свой (живее, но иногда повторяет фразу) или делать липсинк под готовую аудиодорожку (текст точный). Слабые места — жидкости и глотки.",
+      "useCases": [
+        "Говорящий персонаж по одному кадру локально, без оплаты за генерацию",
+        "Липсинк под заранее записанную озвучку",
+        "Чек-лист промпта против «пластиковой» кожи"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "license": {
+        "label": "Видео YouTube — справка. Лицензию весов H3 сверять отдельно: у MiniMax-H3 есть региональные ограничения использования.",
+        "original": "Видео YouTube — справка. Лицензию весов H3 сверять отдельно: у MiniMax-H3 есть региональные ограничения использования.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Ролик-источник",
+            "url": "https://www.youtube.com/watch?v=Jal7NG_I3Xg"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=Jal7NG_I3Xg"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "forma-3d-engine",
+      "title": "Forma — 3D-движок на Rust для ИИ-агентов (MCP, CLI), «Blender для нейронок»",
+      "url": "https://github.com/wrong-nebula/forma",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Безголовый движок 3D-моделирования размером около 1,7 МБ (WASM ~0,8 МБ), написанный на Rust специально для работы через агентов: MCP-сервер, CLI, Agent Skills. Агент описывает модель кодом, Forma строит геометрию, проверяет зазоры и размеры, рендерит превью без видеокарты и экспортирует в glb, obj, stl. Подключается к Claude Code, Codex, Cursor. По тесту авторов агенты тратят в среднем в 3,5 раза меньше токенов, чем с безголовым Blender.",
+      "useCases": [
+        "3D-ассеты для сайтов и игр через агента",
+        "Модели под 3D-печать (stl)",
+        "Быстрые превью геометрии без Blender и GPU"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "CLI",
+        "MCP"
+      ],
+      "license": {
+        "label": "GPL-3.0",
+        "original": "GPL-3.0",
+        "spdx": "GPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия",
+            "url": "https://github.com/wrong-nebula/forma"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/wrong-nebula/forma"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "agent-harnesses-visual-guide",
+      "title": "Визуальный гайд по обвязкам ИИ-агентов: Pi, OpenCode, Hermes, OpenClaw",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Статья Maarten Grootendorst примерно с 30 схемами: как устроены «обвязки» (harness) агентов. Цикл у всех один, в духе ReAct (подумал → вызвал инструмент → посмотрел результат), а различаются подходы к памяти, инструментам, контексту и управлению шагами. Подходит, чтобы понять, что происходит внутри Claude Code-подобных агентов и чем они отличаются.",
+      "useCases": [
+        "Разобраться в устройстве агентов перед выбором или сборкой своего",
+        "Объяснить команде, как работает память и инструменты агента"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Статья автора; материалы не копировать без разрешения.",
+        "original": "Статья автора; материалы не копировать без разрешения.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Статья",
+            "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "clipy-screen-recorder",
+      "title": "Clipy — запись экрана с голосом в Markdown для Claude Code и Codex",
+      "url": "https://github.com/clipy-recorder/clipy",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Записываете экран и голосом показываете, где и что не так. Clipy сохраняет видео и собирает Markdown: расшифровка, таймкоды и кадры рядом с вашими словами. Этот файл отдаёте Claude Code или Codex как баг-репорт. Умеет разбирать и готовые записи Loom, YouTube-ролики и видеофайлы. Запись и расшифровка локально (Whisper или Parakeet, на macOS — встроенное распознавание), без аккаунта. Приложение для Windows и macOS.",
+      "useCases": [
+        "Баг-репорт голосом вместо длинного текста",
+        "Разбор готовой записи Loom в список задач",
+        "Передача агенту контекста интерфейса со скриншотами"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "repo",
+            "label": "Репозиторий и лицензия",
+            "url": "https://github.com/clipy-recorder/clipy"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/clipy-recorder/clipy"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "title": "Qwen4-35B-A3B — открытая модель на одной видеокарте, контекст 1M, Apache-2.0",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Первая модель семейства Qwen 4 (вышла 03.12.2026): 35 млрд параметров, из них активны около 3 млрд, поэтому работает на одной игровой видеокарте. Нативный контекст 1 048 576 токенов (гибрид линейного и разреженного внимания), понимает изображения и видео, четыре уровня глубины рассуждения через reasoning_effort (по умолчанию high), задачи решает за меньше шагов и токенов. Лицензия Apache-2.0 — можно в коммерции. Для домашнего ПК есть сжатые пакеты, например у движка Strata (11,5–28 ГБ).",
+      "useCases": [
+        "Локальная модель для агентов и кода",
+        "Длинные документы и видео без облака",
+        "Дешёвая замена облачному API на рутинных задачах"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "Self-host"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "model-card",
+            "label": "Карточка модели на Hugging Face",
+            "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "roadmap",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "juice-1-tryjuice",
+      "title": "Juice-1 — модель для вайбкодинга сайтов без «нейрослопа» (заявления не подтверждены)",
+      "url": "https://tryjuice.ai/",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Модель для генерации сайтов и приложений, которая, по словам создателей, избегает типичного «ИИ-дизайна» (фиолетовые градиенты и т. п.). Заявлено: 92% страниц проходят проверку на слоп против 67% у ближайшего конкурента; для оценки обучили отдельную модель на вкусах дизайнеров; автор — бывший сотрудник Anthropic. На сайте сейчас только «Juice Playground».",
+      "useCases": [
+        "Сравнить с привычным процессом сборки лендингов",
+        "Идеи для своих правил против шаблонного дизайна"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Проприетарный сервис; условия на сайте.",
+        "original": "Проприетарный сервис; условия на сайте.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Сайт",
+            "url": "https://tryjuice.ai/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "unknown",
+        "signup": "unknown",
+        "runtime": "cloud"
+      },
+      "trust": "unknown",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://tryjuice.ai/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "prompt-oral-speech-editor",
+      "title": "Промпт «редактор устной речи»: убрать ИИ-штампы, текст как живая речь на камеру",
+      "url": "https://t.me/bugnotfeature",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-05",
+      "description": "Промпт переписывает текст как разговорную речь уверенного эксперта, сохраняя смысл, факты, порядок и объём. Запрещает типичные приметы машинного текста: перечисления по три, конструкции «это не X, это Y» и «дело не в X, а в Y», хвосты из причастных оборотов, «от X до Y», «чем больше… тем…», тире ради эффектной концовки, канцелярит и «ИИ-слова» (является, ключевой, трансформация, стоит отметить), шаблонные переходы, подзаголовки, жирный и эмодзи. Добавляет обращение к одному человеку, немного разговорных маркеров и конкретику; в конце просит проверить текст «вслух» и выдать только готовый вариант.",
+      "useCases": [
+        "Сценарии и подводки для видео, которые будут озвучиваться",
+        "Посты, которые не должны звучать как ответ нейросети"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Опубликован в Telegram-канале; используем как приём, формулировки свои.",
+        "original": "Опубликован в Telegram-канале; используем как приём, формулировки свои.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Канал-источник",
+            "url": "https://t.me/bugnotfeature"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://t.me/bugnotfeature"
         }
       ],
       "actions": {
