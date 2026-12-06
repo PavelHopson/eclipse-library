@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "f95dc0336c7518007617b67e0bf18ac842747b864bb16eeb26506177fca35d27",
+  "catalogVersion": "bcc84dbf167445995a767feaffbd57304aac48e866aab0a6154c9b3d040645c4",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 795
+    "items": 796
   },
   "items": [
     {
@@ -31710,6 +31710,63 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "mimvox",
+      "title": "Mimvox — локальная озвучка, клон голоса, аудиокниги и дубляж видео (только некоммерческое использование)",
+      "url": "https://github.com/tarpetos/mimvox",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-06",
+      "description": "Настольное приложение на Rust, которое работает полностью на своём компьютере: озвучивает текст на 67 языках, клонирует голос по короткой записи (или обучает модель тембра по 6–7 минутам чтения), читает книги EPUB, DOCX, PDF и FB2 в один, два или три голоса и переводит видео с дубляжом, сохраняя музыку и звуковые эффекты. Внутри известные модели: VoxCPM2, Chatterbox, OmniVoice, Seed-VC, можно подключить свою RVC-модель. Есть API в формате OpenAI и MCP-сервер для Claude и других агентов.",
+      "useCases": [
+        "Черновая озвучка роликов и уроков своим голосом",
+        "Аудиоверсия гайда или книги в несколько голосов",
+        "Перевод своего ролика на другой язык с сохранением музыки",
+        "Голос для ИИ-агента через MCP"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "license": {
+        "label": "Код и приложение — собственная лицензия автора; веса OmniVoice и модели перевода NLLB-200 под CC BY-NC 4.0, поэтому проект целиком только для личного некоммерческого использования",
+        "original": "Код и приложение — собственная лицензия автора; веса OmniVoice и модели перевода NLLB-200 под CC BY-NC 4.0, поэтому проект целиком только для личного некоммерческого использования",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "readme",
+            "label": "README репозитория: раздел про некоммерческое использование и THIRD_PARTY_NOTICES",
+            "url": "https://github.com/tarpetos/mimvox"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/tarpetos/mimvox"
         }
       ],
       "actions": {
