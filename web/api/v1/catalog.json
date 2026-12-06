@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "2bebcc6923edba006261b9e6fac74794df9f4bc32dbb9cb64fd7d3c767edd3c5",
+  "sourceHash": "c438cedafdac549c089d3820e511b2f05f5da60620cdd5f3e98e75f53fc1b8a0",
   "policy": {
     "directInstallForbidden": true
   },
   "totals": {
-    "all": 901,
-    "verified": 534,
+    "all": 902,
+    "verified": 535,
     "inferred": 367,
     "licenseReviewRequired": 220,
-    "agentSafe": 793,
+    "agentSafe": 794,
     "agentExcluded": 108,
     "grey": 92,
-    "withAddedAt": 622
+    "withAddedAt": 623
   },
   "items": [
     {
@@ -54265,6 +54265,93 @@
           "kind": "docs",
           "label": "Higgsfield MCP: подключение к агентам",
           "url": "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "magi-2-vs-seedance-25-comparison",
+      "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ",
+      "title": "Magi 2 против Seedance 2.5: где дешёвая модель справляется, а где нет",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Сравнение двух видеомоделей на одинаковых промптах и стартовых кадрах. Magi 2 примерно в 7 раз дешевле (около 42 против 300–430 кредитов за ролик в агрегаторе). Оценки автора: предметная съёмка (помада) — Seedance 10, Magi 3 (цвет товара меняется по ходу ролика, для рекламы непригодно); экшн с парашютом — 9 и 7 (у Magi в конце ломается анатомия); войлочный мультик с диалогом — 6 и 6 (Seedance держит стиль, но искажает русскую речь; Magi сглаживает стиль); микродрама в стиле 90-х — 10 и 4 (у Magi «мыльная» картинка и действие, которого не было в промпте). Вывод: для клиентских задач — Seedance; Magi — для личных и пробных роликов. Приём экономии: проходные планы (облёт, общий план) делать дешёвой моделью, ключевой момент — дорогой. Русскую речь в кадре лучше делать своей озвучкой и липсинком, а не генерацией модели.",
+      "useCases": [
+        "Выбор видеомодели под бюджет и тип задачи",
+        "Экономия кредитов: дешёвая модель на проходные планы",
+        "Аргумент клиенту, почему предметка стоит дороже"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Видео YouTube — справка. Модели — платные облачные сервисы.",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Ролик-источник",
+          "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ"
+        }
+      ],
+      "pricing": "Платно: кредиты агрегатора или сервиса; Magi 2 примерно в 7 раз дешевле Seedance 2.5.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Разобрано по субтитрам 06.12.2026 (Кайсар Курмангалиев, 05.12.2026). Оценки субъективные, по одной генерации на тест; цены в кредитах конкретного агрегатора. Около трети ролика — реклама платного клуба автора и партнёрская ссылка.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Одна генерация на тест: случайность результата велика.",
+        "Цены и модели быстро меняются — пересчитывать перед заказом.",
+        "Загрузка чужих товаров и лиц во внешний сервис — по договорённости с владельцем."
+      ],
+      "quickStart": [
+        "Определить, где в ролике ключевой момент, а где проходные планы.",
+        "Ключевой момент — сильной моделью, проходные — дешёвой.",
+        "Для предметки сверять цвет и форму товара по всем кадрам."
+      ],
+      "verifiedAt": "2026-12-06",
+      "addedAt": "2026-12-06",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "magi-2-vs-seedance-25-comparison",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "magi-2-vs-seedance-25-comparison",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 902,
+      "licenseInfo": {
+        "label": "Видео YouTube — справка. Модели — платные облачные сервисы.",
+        "original": "Видео YouTube — справка. Модели — платные облачные сервисы.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Ролик-источник",
+            "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ"
         }
       ],
       "agentEligibility": {
