@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "e4a479a7ea5ca8b9feede2bab09290facde030e5fd645d43e9282f86f3bdf0bd",
+  "catalogVersion": "f95dc0336c7518007617b67e0bf18ac842747b864bb16eeb26506177fca35d27",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 794
+    "items": 795
   },
   "items": [
     {
@@ -31935,6 +31935,62 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "mcp-apps-agent-as-interface-documents",
+      "title": "MCP Apps на практике: агент вместо интерфейса сервиса (договоры и согласование, 4 агента)",
+      "url": "https://www.youtube.com/watch?v=dDWy4oUYqj4",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-06",
+      "description": "Разбор живых кейсов, где сервис через MCP отдаёт агенту не только инструменты, но и окна (MCP Apps): редактор документа, поля, превью открываются прямо в чате Claude, Codex и других оболочек, а в интерфейс самого сервиса заходить не нужно. Вместе с MCP-сервером приезжают инструкции-скилы, и разработчик обновляет их централизованно. Один документ одновременно правят Claude, Codex и человек, видя правки друг друга. Кейсы на сервисе документов: шаблон с полями и условиями из 19-страничного типового договора за 6 минут (абзацы показываются или скрываются по значениям полей), один шаблон из четырёх разных NDA, 50 NDA из таблицы за 5 минут, проверка входящего договора юристом в Codex — 10 правок по рискам в режиме предложений за 1,5 минуты, протокол разногласий из истории правок, согласование по цепочке через двух агентов. Подпись ставит только человек.",
+      "useCases": [
+        "Идея для своих продуктов: MCP-сервер с окнами, чтобы пользователь работал с кабинетом прямо из чата агента",
+        "Шаблоны документов с условиями и массовая генерация из таблицы",
+        "Проверка входящих договоров агентом в режиме предложений, а не прямых правок",
+        "Понять, чем MCP Apps отличаются от обычного MCP-коннектора"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "Видео YouTube — справка. Сервис из ролика — сторонний коммерческий продукт.",
+        "original": "Видео YouTube — справка. Сервис из ролика — сторонний коммерческий продукт.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Ролик-источник",
+            "url": "https://www.youtube.com/watch?v=dDWy4oUYqj4"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=dDWy4oUYqj4"
         }
       ],
       "actions": {
