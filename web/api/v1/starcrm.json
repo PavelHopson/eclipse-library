@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "2bebcc6923edba006261b9e6fac74794df9f4bc32dbb9cb64fd7d3c767edd3c5",
+  "catalogVersion": "c438cedafdac549c089d3820e511b2f05f5da60620cdd5f3e98e75f53fc1b8a0",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 793
+    "items": 794
   },
   "items": [
     {
@@ -31881,6 +31881,60 @@
           "kind": "docs",
           "label": "Higgsfield MCP: подключение к агентам",
           "url": "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "magi-2-vs-seedance-25-comparison",
+      "title": "Magi 2 против Seedance 2.5: где дешёвая модель справляется, а где нет",
+      "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-06",
+      "description": "Сравнение двух видеомоделей на одинаковых промптах и стартовых кадрах. Magi 2 примерно в 7 раз дешевле (около 42 против 300–430 кредитов за ролик в агрегаторе). Оценки автора: предметная съёмка (помада) — Seedance 10, Magi 3 (цвет товара меняется по ходу ролика, для рекламы непригодно); экшн с парашютом — 9 и 7 (у Magi в конце ломается анатомия); войлочный мультик с диалогом — 6 и 6 (Seedance держит стиль, но искажает русскую речь; Magi сглаживает стиль); микродрама в стиле 90-х — 10 и 4 (у Magi «мыльная» картинка и действие, которого не было в промпте). Вывод: для клиентских задач — Seedance; Magi — для личных и пробных роликов. Приём экономии: проходные планы (облёт, общий план) делать дешёвой моделью, ключевой момент — дорогой. Русскую речь в кадре лучше делать своей озвучкой и липсинком, а не генерацией модели.",
+      "useCases": [
+        "Выбор видеомодели под бюджет и тип задачи",
+        "Экономия кредитов: дешёвая модель на проходные планы",
+        "Аргумент клиенту, почему предметка стоит дороже"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Видео YouTube — справка. Модели — платные облачные сервисы.",
+        "original": "Видео YouTube — справка. Модели — платные облачные сервисы.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Ролик-источник",
+            "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=Tnlo_hCO8fQ"
         }
       ],
       "actions": {
