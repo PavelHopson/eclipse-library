@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "c438cedafdac549c089d3820e511b2f05f5da60620cdd5f3e98e75f53fc1b8a0",
+  "sourceHash": "e4a479a7ea5ca8b9feede2bab09290facde030e5fd645d43e9282f86f3bdf0bd",
   "policy": {
     "canonicalSource": "catalog/resources.json",
     "directInstallForbidden": true,
@@ -10,7 +10,7 @@
     "all": 902,
     "verified": 535,
     "inferred": 367,
-    "licenseReviewRequired": 220,
+    "licenseReviewRequired": 219,
     "agentSafe": 794,
     "agentExcluded": 108,
     "grey": 92,
@@ -80655,15 +80655,16 @@
     {
       "id": "motionsites-ai-prompt-library",
       "url": "https://motionsites.ai/",
-      "title": "MotionSites AI",
+      "title": "MotionSites AI — библиотека промптов для анимированных и 3D-сайтов (лента референсов)",
       "type": "prompt",
       "category": "Промпты",
       "subcategory": "Animated website prompts",
-      "simpleDescription": "Каталог промптов и уроков для анимированных React/Tailwind-сайтов, рассчитанный на Lovable, Bolt, Cursor и Claude. Полезен как visual-motion reference, но готовый prompt может незаметно добавить внешние шрифты, trackers и незакреплённые зависимости, поэтому вставлять его прямо в production нельзя.",
+      "simpleDescription": "Каталог из 1000+ дизайнов сайтов с движением и 3D: каждый — живое превью плюс подробный промпт (около 15 тыс. знаков: шрифты, ассеты, анимации, структура) и HTML-код, рассчитанные на Lovable, Bolt, Cursor, Claude. Разделы по нишам: еда, магазины и мода, отели и путешествия, недвижимость, SaaS, авто, портфолио, 3D. На 06.12.2026 бесплатной примерно каждая третья–вторая карточка (значок копирования), остальные — за подпиской (значок короны); без аккаунта даёт скопировать лишь пару бесплатных промптов, дальше нужен бесплатный аккаунт. Есть MCP-сервер (studio.motionsites.ai/api/mcp) для Claude, Claude Code, Cursor, Codex: агент сам подбирает дизайн из базы, но дизайны открываются только на платном тарифе. Ассеты в промптах — картинки Higgsfield с их CDN. Лучшее применение — бесплатная лента референсов: какие приёмы движения сейчас в ходу (конфигураторы товара, скролл-3D, бесконечный зум, карусели-витрины).\n\nГотовый промпт может подтянуть внешние шрифты, трекеры и незакреплённые зависимости — в продакшен напрямую не вставлять.",
       "useCases": [
-        "Изучать motion patterns для Eclipse Forge Landing без копирования платных prompts",
-        "Создавать собственные проверяемые animation recipes для Shotforge и Eclipse Media",
-        "Сравнивать AI-generated landing prototypes в isolated preview Eclipse AI Hub"
+        "Насмотренность: смотреть превью и выписывать приёмы движения под свою нишу",
+        "Конфигуратор товара с вариантами (цвет, комплектация) как образец для карточки товара",
+        "Скролл-3D и бесконечный зум для сайтов отелей, гостевых домов и недвижимости",
+        "Образец того, как пишется подробное ТЗ на сайт для агента (шрифты, ассеты, сцены, состояния)"
       ],
       "platforms": [
         "Web",
@@ -80671,32 +80672,32 @@
         "Tailwind CSS",
         "Framer Motion"
       ],
-      "license": "Proprietary; exact subscription, reuse and redistribution terms need verification",
+      "license": "Проприетарная. По Terms (22.11.2026): можно копировать промпты и код в свои проекты, менять их и продавать созданные сайты; перепродавать или распространять сам текст промптов и код нельзя.",
       "licenseEvidence": [
         {
-          "kind": "source",
-          "label": "MotionSites official site",
-          "url": "https://motionsites.ai/"
+          "kind": "docs",
+          "label": "Terms of Use",
+          "url": "https://motionsites.ai/terms"
         },
         {
-          "kind": "terms",
-          "label": "MotionSites Unlimited pricing",
+          "kind": "docs",
+          "label": "Тарифы",
           "url": "https://motionsites.ai/unlimited"
         },
         {
-          "kind": "terms",
-          "label": "MotionSites Terms route",
-          "url": "https://motionsites.ai/terms"
+          "kind": "docs",
+          "label": "MCP",
+          "url": "https://motionsites.ai/mcp"
         }
       ],
-      "pricing": "Есть бесплатные примеры; Unlimited заявлен как платная подписка, цены и lifetime promotion меняются",
+      "pricing": "На 06.12.2026 (распродажа −50%): 3 месяца $129 (3 копирования в день), год $279, навсегда $299 (обычно $599), пачка промптов от $49. Часть промптов бесплатна, без аккаунта — только пара копирований.",
       "access": {
         "cost": "freemium",
         "signup": "optional",
         "runtime": "cloud"
       },
       "trust": "caution",
-      "trustReason": "Проверены официальный каталог, pricing page и один открытый lesson. Заявления о production-ready результате и стоимости создаваемых сайтов являются маркетингом; подробные Terms не удалось подтвердить в читаемом виде.",
+      "trustReason": "Проверено 06.12.2026 в браузере: каталог, тарифы, MCP, Terms, один бесплатный промпт (конфигуратор велосипедов — подробное ТЗ с ассетами Higgsfield). Доля бесплатных посчитана по значкам карточек и приблизительна. Сайт с агрессивными распродажами и рекламными кнопками (Google AI Studio, Manus).",
       "projects": [
         "Eclipse Forge Landing",
         "Shotforge",
@@ -80706,16 +80707,17 @@
       "decision": "reference",
       "riskLevel": "high",
       "risks": [
-        "Платные prompts и обучающие материалы нельзя копировать или публиковать без явного разрешения",
-        "Prompts могут подключать remote fonts, trackers и unpinned npm dependencies",
-        "Сайт использует analytics, affiliate и advertising trackers; условия lifetime promotions могут меняться"
+        "Платные промпты и их текст нельзя копировать в открытый доступ и перепродавать.",
+        "Промпты подтягивают внешние шрифты, ассеты с чужого CDN и незакреплённые зависимости — заменять своими.",
+        "Шаблон узнаваем: тысячи покупателей соберут похожие сайты — брать приём, а не дизайн целиком.",
+        "Сайт использует аналитику, рекламные и партнёрские трекеры; условия распродаж меняются."
       ],
       "quickStart": [
-        "Использовать только бесплатный публичный пример в disposable prototype без секретов и production data",
-        "До запуска перечислить все dependencies, fonts, images, analytics и их лицензии",
-        "Переписать идею в собственный Eclipse component и проверить accessibility, performance, reduced-motion и security"
+        "Открыть нужную нишу и посмотреть превью без регистрации.",
+        "Выписать 3–5 приёмов движения (что двигается, при каком действии, сколько длится).",
+        "Собрать свой вариант агентом на своих ассетах, проверить скорость, мобильный и reduced-motion."
       ],
-      "verifiedAt": "2026-08-06",
+      "verifiedAt": "2026-12-06",
       "reviewStatus": "verified",
       "source": {
         "file": "catalog/resources.json",
@@ -80730,27 +80732,27 @@
       "addedAt": "2026-08-06",
       "catalogOrder": 2455,
       "licenseInfo": {
-        "label": "Proprietary; exact subscription, reuse and redistribution terms need verification",
-        "original": "Proprietary; exact subscription, reuse and redistribution terms need verification",
+        "label": "Проприетарная. По Terms (22.11.2026): можно копировать промпты и код в свои проекты, менять их и продавать созданные сайты; перепродавать или распространять сам текст промптов и код нельзя.",
+        "original": "Проприетарная. По Terms (22.11.2026): можно копировать промпты и код в свои проекты, менять их и продавать созданные сайты; перепродавать или распространять сам текст промптов и код нельзя.",
         "spdx": null,
         "kind": "service-terms",
-        "status": "unverified",
-        "requiresReview": true,
+        "status": "editor-reviewed",
+        "requiresReview": false,
         "evidence": [
           {
-            "kind": "source",
-            "label": "MotionSites official site",
-            "url": "https://motionsites.ai/"
+            "kind": "docs",
+            "label": "Terms of Use",
+            "url": "https://motionsites.ai/terms"
           },
           {
-            "kind": "terms",
-            "label": "MotionSites Unlimited pricing",
+            "kind": "docs",
+            "label": "Тарифы",
             "url": "https://motionsites.ai/unlimited"
           },
           {
-            "kind": "terms",
-            "label": "MotionSites Terms route",
-            "url": "https://motionsites.ai/terms"
+            "kind": "docs",
+            "label": "MCP",
+            "url": "https://motionsites.ai/mcp"
           }
         ]
       },
@@ -80761,14 +80763,19 @@
           "url": "https://motionsites.ai/"
         },
         {
-          "kind": "terms",
-          "label": "MotionSites Unlimited pricing",
+          "kind": "docs",
+          "label": "Terms of Use",
+          "url": "https://motionsites.ai/terms"
+        },
+        {
+          "kind": "docs",
+          "label": "Тарифы",
           "url": "https://motionsites.ai/unlimited"
         },
         {
-          "kind": "terms",
-          "label": "MotionSites Terms route",
-          "url": "https://motionsites.ai/terms"
+          "kind": "docs",
+          "label": "MCP",
+          "url": "https://motionsites.ai/mcp"
         }
       ],
       "agentEligibility": {

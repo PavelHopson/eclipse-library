@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "c438cedafdac549c089d3820e511b2f05f5da60620cdd5f3e98e75f53fc1b8a0",
+  "sourceHash": "e4a479a7ea5ca8b9feede2bab09290facde030e5fd645d43e9282f86f3bdf0bd",
   "policy": {
     "automaticApprovalForbidden": true,
     "directInstallForbidden": true,
     "missingLicenseMeansNoReusePermission": true
   },
   "totals": {
-    "reviewRequired": 220,
+    "reviewRequired": 219,
     "byPriority": {
       "P1": 2,
-      "P2": 181,
+      "P2": 180,
       "P3": 37
     },
     "byBucket": {
-      "content-terms": 37,
+      "content-terms": 36,
       "grey-reference": 37,
       "manual-other": 26,
       "model-or-dataset-terms": 1,
@@ -471,37 +471,6 @@
           "kind": "official-source",
           "label": "Официальный источник; точные условия ещё нужно сверить",
           "url": "https://motion.dev"
-        }
-      ]
-    },
-    {
-      "id": "motionsites-ai-prompt-library",
-      "title": "MotionSites AI",
-      "type": "prompt",
-      "url": "https://motionsites.ai/",
-      "decision": "reference",
-      "riskLevel": "high",
-      "currentLicense": "Proprietary; exact subscription, reuse and redistribution terms need verification",
-      "reviewStatus": "verified",
-      "bucket": "content-terms",
-      "priority": "P2",
-      "reason": "Public access does not automatically permit copying, republishing or commercial reuse of content.",
-      "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
-      "evidence": [
-        {
-          "kind": "source",
-          "label": "MotionSites official site",
-          "url": "https://motionsites.ai/"
-        },
-        {
-          "kind": "terms",
-          "label": "MotionSites Unlimited pricing",
-          "url": "https://motionsites.ai/unlimited"
-        },
-        {
-          "kind": "terms",
-          "label": "MotionSites Terms route",
-          "url": "https://motionsites.ai/terms"
         }
       ]
     },
