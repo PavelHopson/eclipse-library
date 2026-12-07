@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "generic-agent",
-  "catalogVersion": "a7f9ed5d36f73d096d8fbcc14d56d4c1f0640b7b6c4a0b1300ee8b7e8a35af9b",
+  "catalogVersion": "6e69036b73be8f111cfb184fa0436ca98ef5289dd84feca4b2011be5d34165f1",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 830
+    "items": 849
   },
   "items": [
     {
@@ -34477,6 +34477,127 @@
       }
     },
     {
+      "id": "perplexity-mcp-server",
+      "title": "Perplexity MCP: веб-поиск и ресёрч в Claude Code",
+      "url": "https://github.com/perplexityai/modelcontextprotocol",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Официальный MCP-сервер Perplexity: агент делает веб-поиск, рассуждение и глубокий ресёрч прямо из Claude Code или Cursor. Сам сервер открытый, запросы оплачиваются по тарифам Perplexity API.",
+      "useCases": [
+        "Ресёрч темы урока или конкурентов из агента",
+        "Свежие факты вместо устаревших знаний модели",
+        "Проверка утверждений в тексте"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/perplexityai/modelcontextprotocol/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/perplexityai/modelcontextprotocol"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/perplexityai/modelcontextprotocol/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "glif-mcp",
+      "title": "Glif MCP: генерации картинок и видео из агента",
+      "url": "https://glif.app/mcp",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Хостинговый MCP Glif: Claude, Cursor или Codex запускают генерации картинок, видео и аудио через готовые «глифы». Вход через OAuth, генерации за кредиты.",
+      "useCases": [
+        "Генерация обложек и иллюстраций из агента",
+        "Пакетные креативы по шаблону",
+        "Пример «MCP = сервис внутри чата» для курса"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT (репозиторий сервера) + условия сервиса Glif",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/glifxyz/glif-mcp-server/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://glif.app/mcp"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/glifxyz/glif-mcp-server/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "design-md-google-labs-github-com",
       "title": "design.md (Google Labs)",
       "url": "https://github.com/google-labs-code/design.md",
@@ -34526,6 +34647,119 @@
           "kind": "license",
           "label": "Apache-2.0 license",
           "url": "https://api.github.com/repos/google-labs-code/design.md/license"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "prompt-master-skill",
+      "title": "prompt-master: скилл доводки промптов",
+      "url": "https://github.com/nidhinjs/prompt-master",
+      "type": "skill",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Скилл для Claude, который переписывает и усиливает промпты под конкретные ИИ-инструменты: генераторы картинок, кодовых агентов, чат-модели. Помогает быстро получить структурированный промпт вместо одной строки.",
+      "useCases": [
+        "Улучшить промпт картинки или видео",
+        "Шаблоны промптов для учеников",
+        "Перевод «хотелки» в чёткое ТЗ для агента"
+      ],
+      "platforms": [
+        "Claude Code"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/nidhinjs/prompt-master/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/nidhinjs/prompt-master"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/nidhinjs/prompt-master/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "magnific-ex-freepik",
+      "title": "Magnific (бывший Freepik): стоки, ИИ-генерации и апскейл",
+      "url": "https://www.magnific.com",
+      "type": "media",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Платформа, в которую в 2026 году переименован Freepik: стоковые фото, видео и векторы плюс ИИ-генерации и известный креативный апскейлер Magnific под одной подпиской на кредиты.",
+      "useCases": [
+        "Стоковые фото и видео для лендингов",
+        "Креативный апскейл и стилизация кадров",
+        "Генерации картинок и видео в одном месте"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса; лицензия на стоковый контент по тарифу",
+        "original": "Условия сервиса; лицензия на стоковый контент по тарифу",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://www.magnific.com"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.magnific.com"
         }
       ],
       "actions": {
@@ -34588,6 +34822,351 @@
       }
     },
     {
+      "id": "picsart-flow",
+      "title": "Picsart Flow: нодовые сценарии и консистентный персонаж",
+      "url": "https://picsart.com/flow/",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Нодовый редактор генераций в Picsart: из одного референса строит лист персонажа, ракурсы и сцены с тем же героем. Удобно собирать повторяемые цепочки генерации без кода.",
+      "useCases": [
+        "Лист ракурсов персонажа с одного фото",
+        "Серия сцен с одним героем",
+        "Повторяемая цепочка для предметки"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://picsart.com/terms-of-use"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://picsart.com/flow/"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://picsart.com/terms-of-use"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "utopy-ai-aggregator",
+      "title": "Utopy.ai: агрегатор 100+ нейросетей с оплатой из РФ",
+      "url": "https://utopy.ai",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Агрегатор моделей для картинок, видео, аудио и текста с российской оплатой (карта, СБП). Есть липсинк-аватары и перенос движения с видео на фото. На сайте бренд «Utopia.ai».",
+      "useCases": [
+        "Доступ к западным моделям с оплатой из РФ",
+        "Липсинк-аватар для ролика",
+        "Перенос движения на фото"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса (юридические документы на сайте)",
+        "original": "Условия сервиса (юридические документы на сайте)",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://utopy.ai"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://utopy.ai"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "syntx-ai-aggregator",
+      "title": "Syntx: агрегатор нейросетей по одной подписке",
+      "url": "https://syntx.ai",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Агрегатор 100+ нейросетей для картинок, видео, текста и аудио по одной подписке. Для сложных видео базового тарифа мало, нужен PRO; токены работают только при активной подписке.",
+      "useCases": [
+        "Видео и картинки без зарубежной оплаты",
+        "Сравнение моделей в одном месте",
+        "Тренды генераций"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса (публичная оферта в футере)",
+        "original": "Условия сервиса (публичная оферта в футере)",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://syntx.ai"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://syntx.ai"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "google-flow-studio",
+      "title": "Google Flow: ИИ-студия Google для видео и картинок (бывший Whisk)",
+      "url": "https://flow.google.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "ИИ-студия Google для видео и изображений; старый адрес Whisk (картинка по референсам объекта, сцены и стиля) теперь ведёт сюда. Подходит для быстрых сцен и стилизации фото, например в мультяшный стиль.",
+      "useCases": [
+        "Стилизация фото в мультфильм",
+        "Короткие сцены для ролика",
+        "Генерация по референсам"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса Google",
+        "original": "Условия сервиса Google",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://policies.google.com/terms"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://flow.google.com"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://policies.google.com/terms"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "omma-spline-3d-agents",
+      "title": "Omma от Spline: 3D-сайты и приложения агентами",
+      "url": "https://omma.build",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "ИИ-холст от Spline: по описанию собирает интерактивные 3D-сцены, сайты, мини-игры и приложения силами параллельных агентов (код, 3D, картинки). Способ уйти от плоской «сетки карточек».",
+      "useCases": [
+        "Интерактивный 3D-блок для лендинга",
+        "Мини-игра или конфигуратор",
+        "Демо «вау-блока» для клиента студии"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса Spline",
+        "original": "Условия сервиса Spline",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://spline.design/terms"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://omma.build"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://spline.design/terms"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "granola-meeting-notes",
+      "title": "Granola: ИИ-заметки встреч без бота в звонке",
+      "url": "https://www.granola.ai",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Записывает звук встречи на компьютере без бота-участника и собирает конспект с договорённостями. Есть MCP, чтобы агент читал заметки встреч.",
+      "useCases": [
+        "Конспект созвона с клиентом",
+        "Задачи из встречи в трекер",
+        "Память по созвонам для агента"
+      ],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://www.granola.ai/terms"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.granola.ai"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://www.granola.ai/terms"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "edit-banana-github-com",
       "title": "Edit-Banana",
       "url": "https://github.com/BIT-DataLab/Edit-Banana",
@@ -34637,6 +35216,124 @@
           "kind": "license",
           "label": "AGPL-3.0 license",
           "url": "https://api.github.com/repos/bit-datalab/edit-banana/license"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "resend-transactional-email",
+      "title": "Resend: API транзакционной почты",
+      "url": "https://resend.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Сервис отправки писем для разработчиков: REST и SMTP, SDK, шаблоны на React Email, вебхуки. Популярен в вайбкод-проектах для писем регистрации и уведомлений.",
+      "useCases": [
+        "Письма регистрации и сброса пароля",
+        "Уведомления о заказах",
+        "Пример почты в учебном проекте"
+      ],
+      "platforms": [
+        "API"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://resend.com/legal/terms-of-service"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://resend.com"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://resend.com/legal/terms-of-service"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "chatplace-dm-funnels",
+      "title": "ChatPlace: воронки и ИИ-ответы в директе",
+      "url": "https://chatplace.io",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Сервис чат-ботов и ИИ-агентов для Instagram, TikTok и Telegram: воронка «слово в комментарии → сообщение в директ», автоответы, есть MCP-коннектор для Claude.",
+      "useCases": [
+        "Воронка «слово в комменты» для курсов",
+        "Автоответы на частые вопросы",
+        "Разбор рилсов конкурентов из чата"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://chatplace.io/terms-of-service"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "high",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://chatplace.io"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://chatplace.io/terms-of-service"
         }
       ],
       "actions": {
@@ -34714,6 +35411,65 @@
       }
     },
     {
+      "id": "coremind-ai-aggregator",
+      "title": "CoreMind: агрегатор моделей с цепочками и карточками товаров",
+      "url": "https://coremind.ru",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Агрегатор 120+ моделей с рублёвой оплатой. Есть «цепочки» генераций (форма → свет → фон), карточки товара для маркетплейсов и рекламное видео из фото товара.",
+      "useCases": [
+        "Предметка с нескольких ракурсов",
+        "Карточки товаров для маркетплейсов",
+        "Видео-реклама из фото товара"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса (оферта)",
+        "original": "Условия сервиса (оферта)",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://coremind.ru/legal/offer"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://coremind.ru"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://coremind.ru/legal/offer"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "openshorts-github-com",
       "title": "OpenShorts",
       "url": "https://github.com/mutonby/openshorts",
@@ -34773,6 +35529,60 @@
           "kind": "license",
           "label": "Official repository license file reviewed 2026-08-17",
           "url": "https://github.com/mutonby/openshorts/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "24ai-pipelines",
+      "title": "24AI: генерации и пайплайны рекламы в одном чате",
+      "url": "https://24ai.tech",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Российская платформа: текст, картинки и видео в одном чате и «пайплайны» (цепочки шагов по расписанию или событию), шаблоны рекламы, интеграции с WB, Ozon и ФНС.",
+      "useCases": [
+        "Повторяемые цепочки рекламных креативов",
+        "Генерации с рублёвой оплатой",
+        "Автоматизация контента для селлеров"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса (прайс и документы на сайте)",
+        "original": "Условия сервиса (прайс и документы на сайте)",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://24ai.tech"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://24ai.tech"
         }
       ],
       "actions": {
@@ -34884,6 +35694,290 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://superhivemarket.com/products/blenderbuddy"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "kronos-financial-model",
+      "title": "Kronos: открытая модель для финансовых временных рядов",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Исследовательская foundation-модель для свечных графиков, обучена на данных 45+ бирж. Пример того, как узкая модель решает свою задачу; для шоукейсов и уроков про специализированные модели.",
+      "useCases": [
+        "Пример узкой модели в курсе",
+        "Исследовательский дашборд прогнозов",
+        "Сравнение с универсальными LLM"
+      ],
+      "platforms": [
+        "Python"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/shiyu-coder/Kronos/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/shiyu-coder/Kronos"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/shiyu-coder/Kronos/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "zernio-social-posting-mcp",
+      "title": "Zernio: автопостинг в соцсети из Claude Code",
+      "url": "https://zernio.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "API и hosted MCP для отложенного постинга, аналитики и рекламы в 14+ соцсетях прямо из Claude Code. Агент готовит пост и кадрирование, публикацию подтверждает человек.",
+      "useCases": [
+        "Расписание постов из агента",
+        "Кросс-постинг одного материала",
+        "Аналитика публикаций"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://zernio.com"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "high",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://zernio.com"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "claude-certified-architect",
+      "title": "Claude Certified Architect: сертификация Anthropic",
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Ролевые сертификации Anthropic по Claude Code, Agent SDK, API и MCP: уровни Foundations и Professional, экзамены у Pearson VUE. Ориентир для программы курса и того, какие навыки ценит рынок.",
+      "useCases": [
+        "Ориентир для программы курса",
+        "Чек-лист навыков агентной разработки",
+        "Идея сертификата своего курса"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия Anthropic",
+        "original": "Условия Anthropic",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://claude.com/resources/articles/four-role-based-claude-certifications"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://claude.com/resources/articles/four-role-based-claude-certifications"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "vscode-starter-extensions",
+      "title": "VS Code: стартовый набор расширений для новичка",
+      "url": "https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Четыре расширения, с которыми новичку проще читать и править код за агентом: Error Lens (ошибки прямо в строке), GitLens (кто и когда менял строку), Prettier (автоформат), Path Intellisense (подсказка путей к файлам).",
+      "useCases": [
+        "Окружение ученика курса за 5 минут",
+        "Видеть ошибки сразу в строке",
+        "Понимать историю изменений"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT у всех четырёх (у GitLens Pro-функции отдельно)",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/usernamehw/vscode-error-lens/blob/master/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/usernamehw/vscode-error-lens/blob/master/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "minimax-h3-video",
+      "title": "MiniMax H3 (Hailuo 3): видео с мультимодальными референсами",
+      "url": "https://minimax.io/blog/minimax-h3",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Видеомодель MiniMax: ролики до 15 секунд в 2K со стереозвуком, референсы до 9 картинок плюс видео и аудио. Полезна, когда нужно удержать персонажа и стиль по нескольким опорам.",
+      "useCases": [
+        "Ролик с персонажем по нескольким референсам",
+        "Видео со звуком в одной генерации",
+        "Сравнение с Seedance и Kling"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": {
+        "label": "Условия сервиса MiniMax; лицензия весов не подтверждена",
+        "original": "Условия сервиса MiniMax; лицензия весов не подтверждена",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://minimax.io/blog/minimax-h3"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://minimax.io/blog/minimax-h3"
         }
       ],
       "actions": {
