@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse AI",
-  "catalogVersion": "6258aa5bb6d1bcb396ad0e681bae167238127b02316b391a2ed99646b95232d4",
+  "catalogVersion": "30daef90759780ee2e3672f568a8f6fa186701a251fd7fb8813d31a5497144b7",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 809
+    "items": 813
   },
   "items": [
     {
@@ -32978,6 +32978,245 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://github.com/mvanhorn/last30days-skill"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "shotdeck-film-stills",
+      "title": "ShotDeck — база кадров из фильмов для референсов",
+      "url": "https://shotdeck.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Платная поисковая база кадров из фильмов и сериалов с фильтрами по свету, цвету, композиции и крупности плана. Удобно собирать референсы для ИИ-роликов и съёмок: найти, как в кино ставят свет или строят кадр, и описать это в промпте.",
+      "useCases": [
+        "Референсы света и композиции для промптов видео",
+        "Мудборд для съёмки или ролика",
+        "Обучение языку кадра на живых примерах"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса; кадры защищены авторским правом студий",
+        "original": "Условия сервиса; кадры защищены авторским правом студий",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://shotdeck.com/welcome/terms"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://shotdeck.com"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://shotdeck.com/welcome/terms"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "auphonic-audio-post",
+      "title": "Auphonic — автоматическая чистка и мастеринг звука",
+      "url": "https://auphonic.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Онлайн-постобработка звука: убирает шум, выравнивает громкость, доводит до нужного уровня LUFS, умеет делать транскрипт. Есть API на всех тарифах, CLI, папки-наблюдатели и интеграции с n8n, Zapier, DaVinci Resolve — можно поставить в конвейер агента, чтобы звук ролика сводился сам.",
+      "useCases": [
+        "Звук для роликов и подкастов без звукорежиссёра",
+        "Шаг «свести звук» в конвейере ИИ-агента через API",
+        "Выравнивание громкости серии видео"
+      ],
+      "platforms": [
+        "Web",
+        "API",
+        "CLI"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://auphonic.com/terms_of_service"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://auphonic.com"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://auphonic.com/terms_of_service"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "aqua-voice-dictation",
+      "title": "Aqua Voice — голосовая диктовка для работы с ИИ-агентами",
+      "url": "https://aquavoice.com",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Диктовка в любое поле: держишь клавишу, говоришь — текст печатается там, где стоит курсор, без «эээ». Есть Windows, Mac, iPhone и Android, а также CLI, API, MCP и коннекторы к Claude и ChatGPT. Удобно надиктовывать длинные задачи агенту.",
+      "useCases": [
+        "Надиктовать задачу агенту вместо набора",
+        "Быстрые ответы и заметки голосом"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android",
+        "MCP"
+      ],
+      "license": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://aquavoice.com/info/terms"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://aquavoice.com"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://aquavoice.com/info/terms"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "scrolltide-scroll-prompts",
+      "title": "Scrolltide — платные промпты сайтов со скролл-анимацией",
+      "url": "https://scrolltide.co",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Библиотека промптов и шаблонов для сайтов со скролл-анимацией: копируешь промпт в ИИ-конструктор и получаешь страницу. В каталоге около 180 шаблонов, 146 компонентов и 177 шейдеров. По сути это платные промпты; часть есть бесплатно.",
+      "useCases": [
+        "Референсы и стартовые промпты для анимированного лендинга"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса; лицензия «личное и клиентское использование»",
+        "original": "Условия сервиса; лицензия «личное и клиентское использование»",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://scrolltide.co/pricing"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://scrolltide.co"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://scrolltide.co/pricing"
         }
       ],
       "actions": {
