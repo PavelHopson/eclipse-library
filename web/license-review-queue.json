@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "30daef90759780ee2e3672f568a8f6fa186701a251fd7fb8813d31a5497144b7",
+  "sourceHash": "a7f9ed5d36f73d096d8fbcc14d56d4c1f0640b7b6c4a0b1300ee8b7e8a35af9b",
   "policy": {
     "automaticApprovalForbidden": true,
     "directInstallForbidden": true,
     "missingLicenseMeansNoReusePermission": true
   },
   "totals": {
-    "reviewRequired": 221,
+    "reviewRequired": 222,
     "byPriority": {
       "P1": 2,
-      "P2": 182,
+      "P2": 183,
       "P3": 37
     },
     "byBucket": {
-      "content-terms": 37,
+      "content-terms": 38,
       "grey-reference": 37,
       "manual-other": 26,
       "model-or-dataset-terms": 1,
@@ -126,6 +126,27 @@
           "kind": "official-source",
           "label": "Официальный источник; точные условия ещё нужно сверить",
           "url": "https://create.zvuk.com/?&Erid=2W5zFJUUVxM"
+        }
+      ]
+    },
+    {
+      "id": "awesome-n8n-templates",
+      "title": "Awesome n8n templates: 280+ готовых сценариев",
+      "type": "learn",
+      "url": "https://github.com/enescingoz/awesome-n8n-templates",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "currentLicense": "Лицензия в репозитории не указана (NOASSERTION)",
+      "reviewStatus": "verified",
+      "bucket": "content-terms",
+      "priority": "P2",
+      "reason": "Public access does not automatically permit copying, republishing or commercial reuse of content.",
+      "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
+      "evidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/enescingoz/awesome-n8n-templates"
         }
       ]
     },
