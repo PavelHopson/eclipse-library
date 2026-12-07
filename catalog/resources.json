@@ -56571,6 +56571,433 @@
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
       }
+    },
+    {
+      "id": "llama-cpp-inference",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "title": "llama.cpp: локальный запуск LLM на своём железе",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Движок для запуска языковых моделей в формате GGUF на CPU и GPU: llama-server даёт OpenAI-совместимый API. Флаг --cpu-moe позволяет запускать MoE-модели больше видеопамяти, выгружая экспертов в оперативку.",
+      "useCases": [
+        "Свой ChatGPT без облака",
+        "Локальная модель для агентов (OpenCode, Open WebUI)",
+        "Тест моделей перед выбором"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий проверен 07.12.2026. Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Не открывать сервер в сеть (--host 0.0.0.0) без авторизации."
+      ],
+      "quickStart": [
+        "Скачать релиз под свою видеокарту.",
+        "llama-server -m model.gguf --port 8080 и открыть http://127.0.0.1:8080."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "llama-cpp-inference",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "title": "Inkling 2 Mini: быстрая открытая MoE-модель",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Открытая мультимодальная MoE-модель Thinking Machines (текст и картинки) под Apache-2.0. Быстрая на домашнем железе через llama.cpp в GGUF: удобна как локальный помощник и агентная модель.",
+      "useCases": [
+        "Локальный ассистент с быстрым ответом",
+        "Разбор картинок без облака",
+        "Модель для учебных агентов"
+      ],
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "license": "Apache-2.0",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Карточка модели на HuggingFace проверена 07.12.2026 (license: apache-2.0). Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "GGUF-сборки сторонние: брать у известных авторов."
+      ],
+      "quickStart": [
+        "Скачать GGUF-квант под свою VRAM.",
+        "Запустить через llama-server и сравнить с Qwen4 на своих задачах."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "inkling-2-mini",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "claude-code-mode-docs",
+      "url": "https://code.claude.com/docs/en/code-mode",
+      "title": "Claude Code: Code Mode (документация)",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Режим Claude Code, в котором агент решает задачу одним скриптом, вызывающим инструменты, вместо длинной цепочки отдельных вызовов. Экономит контекст и время на задачах с многими шагами.",
+      "useCases": [
+        "Пакетная обработка файлов агентом",
+        "Экономия токенов на длинных задачах",
+        "Урок «как агент работает с инструментами»"
+      ],
+      "platforms": [
+        "Claude Code"
+      ],
+      "license": "Документация Anthropic",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://code.claude.com/docs/en/code-mode"
+        }
+      ],
+      "pricing": "Входит в подписку Claude.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Официальная документация проверена 07.12.2026. Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Функция может быть экспериментальной: сверять с документацией."
+      ],
+      "quickStart": [
+        "Прочитать страницу документации.",
+        "Дать агенту задачу на 20 файлов и сравнить расход контекста."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "claude-code-mode-docs",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "cloudcli-claude-code-ui",
+      "url": "https://github.com/siteboon/claudecodeui",
+      "title": "CloudCLI UI: Claude Code и Codex с телефона",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Веб-интерфейс для Claude Code, OpenCode, Cursor CLI и Codex: можно вести сессии агента с телефона или из браузера. Бывший пакет claude-code-ui, теперь @cloudcli-ai/cloudcli.",
+      "useCases": [
+        "Вайбкодинг с телефона",
+        "Присмотр за длинной задачей агента вне компьютера",
+        "Урок «мобильный вайбкодинг»"
+      ],
+      "platforms": [
+        "Web",
+        "Node.js"
+      ],
+      "license": "AGPL-3.0",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/siteboon/claudecodeui/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий проверен 07.12.2026. Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Доступ к агенту из сети = доступ к вашему ПК: только через приватную сеть и с паролем.",
+        "AGPL: доработки сервиса для других нужно открывать."
+      ],
+      "quickStart": [
+        "Поставить локально и открыть только в домашней сети.",
+        "Проверить вход с телефона."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "cloudcli-claude-code-ui",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "comfyui-ltxvideo-nodes",
+      "url": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+      "title": "ComfyUI-LTXVideo: узлы LTX для ComfyUI",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Официальные узлы Lightricks для работы с видеомоделями LTX в ComfyUI: картинка или текст в видео, управление движением, апскейл. Готовые воркфлоу проще, чем собирать с нуля.",
+      "useCases": [
+        "Видео из кадра в ComfyUI",
+        "Тест LTX локально",
+        "Цепочка «кадр → ролик» для персонажа"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "license": "LTX-2 Community License",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/Lightricks/ComfyUI-LTXVideo/blob/master/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно; условия коммерции по LTX-2 Community License.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Репозиторий Lightricks проверен 07.12.2026. Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "risks": [
+        "Коммерческое использование по условиям лицензии LTX.",
+        "Чужие воркфлоу из каналов проверять перед запуском: в них бывают сторонние узлы."
+      ],
+      "quickStart": [
+        "Поставить через ComfyUI Manager.",
+        "Открыть пример i2v и сделать 5-секундный тест."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "comfyui-ltxvideo-nodes",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "blender-mcp-ahujasid",
+      "url": "https://github.com/ahujasid/blender-mcp",
+      "title": "Blender MCP: управление Blender из ИИ-агента",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Плагин и MCP-сервер, через которые Claude или другой агент управляет Blender: создаёт объекты, материалы, сцены, запускает Python в Blender. Полезно для 3D-сцен и анимаций по описанию.",
+      "useCases": [
+        "3D-сцена по описанию",
+        "Быстрые макеты для роликов",
+        "Урок «агент управляет программой»"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "GPL-3.0",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/ahujasid/blender-mcp/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий проверен 07.12.2026 (сейчас mcp-for-blender). Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Агент выполняет Python внутри Blender: открывать только свои сцены."
+      ],
+      "quickStart": [
+        "Поставить аддон в Blender и подключить MCP.",
+        "Попросить агента собрать простую сцену."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "blender-mcp-ahujasid",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "cmu-mocap-database",
+      "url": "http://mocap.cs.cmu.edu",
+      "title": "CMU Motion Capture: бесплатная база движений",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Большая бесплатная база захвата движений Университета Карнеги-Меллон: ходьба, танцы, спорт, бытовые действия. Используется для анимации 3D-персонажей через ретаргет на свой скелет.",
+      "useCases": [
+        "Анимация 3D-персонажа без своей съёмки",
+        "Ретаргет движений в Blender",
+        "Учебные примеры анимации"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Бесплатно, можно в коммерческих проектах; нельзя перепродавать сами файлы",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "http://mocap.cs.cmu.edu"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Сайт проверен 07.12.2026. Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Ретаргет требует чистки: скольжение стоп, перекрут суставов."
+      ],
+      "quickStart": [
+        "Найти нужное движение по категории.",
+        "Импортировать BVH в Blender и наложить на риг."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "cmu-mocap-database",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "qwen-image-2-1-research-only",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "title": "Qwen-Image 2.1: сильная модель картинок, только для исследований",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Открытая модель генерации и правки изображений от Qwen. Качество высокое, но лицензия Qwen Research запрещает коммерческое использование: для клиентов и монетизируемых персонажей не подходит.",
+      "useCases": [
+        "Исследовательские сравнения моделей",
+        "Тесты качества правок",
+        "Пример в уроке «читай лицензию до работы»"
+      ],
+      "platforms": [
+        "Linux",
+        "Windows"
+      ],
+      "license": "Qwen Research License (только некоммерческие исследования)",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Карточка модели проверена 07.12.2026: license qwen-research. Найдено в материалах TG-канала (папка Павла) 07.12.2026; проверено по официальным страницам. Найдено в IG-переписке Павла 07.12.2026; проверено по официальным страницам 07.12.2026.",
+      "projects": [],
+      "decision": "no",
+      "riskLevel": "high",
+      "risks": [
+        "Коммерция запрещена лицензией: не использовать для клиентов и монетизируемого контента."
+      ],
+      "quickStart": [
+        "Прочитать лицензию.",
+        "Для коммерции выбрать модель с открытой лицензией."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "qwen-image-2-1-research-only",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
     }
   ]
 }

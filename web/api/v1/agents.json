@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "generic-agent",
-  "catalogVersion": "6e69036b73be8f111cfb184fa0436ca98ef5289dd84feca4b2011be5d34165f1",
+  "catalogVersion": "b4e3e249e97b9736d955e63492f0e44f7a3a9ee89fa3e413c3e24618749f037a",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 849
+    "items": 855
   },
   "items": [
     {
@@ -35987,6 +35987,177 @@
       }
     },
     {
+      "id": "llama-cpp-inference",
+      "title": "llama.cpp: локальный запуск LLM на своём железе",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Движок для запуска языковых моделей в формате GGUF на CPU и GPU: llama-server даёт OpenAI-совместимый API. Флаг --cpu-moe позволяет запускать MoE-модели больше видеопамяти, выгружая экспертов в оперативку.",
+      "useCases": [
+        "Свой ChatGPT без облака",
+        "Локальная модель для агентов (OpenCode, Open WebUI)",
+        "Тест моделей перед выбором"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/ggml-org/llama.cpp"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "title": "Inkling 2 Mini: быстрая открытая MoE-модель",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Открытая мультимодальная MoE-модель Thinking Machines (текст и картинки) под Apache-2.0. Быстрая на домашнем железе через llama.cpp в GGUF: удобна как локальный помощник и агентная модель.",
+      "useCases": [
+        "Локальный ассистент с быстрым ответом",
+        "Разбор картинок без облака",
+        "Модель для учебных агентов"
+      ],
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "claude-code-mode-docs",
+      "title": "Claude Code: Code Mode (документация)",
+      "url": "https://code.claude.com/docs/en/code-mode",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Режим Claude Code, в котором агент решает задачу одним скриптом, вызывающим инструменты, вместо длинной цепочки отдельных вызовов. Экономит контекст и время на задачах с многими шагами.",
+      "useCases": [
+        "Пакетная обработка файлов агентом",
+        "Экономия токенов на длинных задачах",
+        "Урок «как агент работает с инструментами»"
+      ],
+      "platforms": [
+        "Claude Code"
+      ],
+      "license": {
+        "label": "Документация Anthropic",
+        "original": "Документация Anthropic",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://code.claude.com/docs/en/code-mode"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://code.claude.com/docs/en/code-mode"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "wispbyte-wispbyte-com",
       "title": "WispByte",
       "url": "https://wispbyte.com/",
@@ -36031,6 +36202,187 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://wispbyte.com/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "cloudcli-claude-code-ui",
+      "title": "CloudCLI UI: Claude Code и Codex с телефона",
+      "url": "https://github.com/siteboon/claudecodeui",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Веб-интерфейс для Claude Code, OpenCode, Cursor CLI и Codex: можно вести сессии агента с телефона или из браузера. Бывший пакет claude-code-ui, теперь @cloudcli-ai/cloudcli.",
+      "useCases": [
+        "Вайбкодинг с телефона",
+        "Присмотр за длинной задачей агента вне компьютера",
+        "Урок «мобильный вайбкодинг»"
+      ],
+      "platforms": [
+        "Web",
+        "Node.js"
+      ],
+      "license": {
+        "label": "AGPL-3.0",
+        "original": "AGPL-3.0",
+        "spdx": "AGPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/siteboon/claudecodeui/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/siteboon/claudecodeui"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/siteboon/claudecodeui/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "comfyui-ltxvideo-nodes",
+      "title": "ComfyUI-LTXVideo: узлы LTX для ComfyUI",
+      "url": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Официальные узлы Lightricks для работы с видеомоделями LTX в ComfyUI: картинка или текст в видео, управление движением, апскейл. Готовые воркфлоу проще, чем собирать с нуля.",
+      "useCases": [
+        "Видео из кадра в ComfyUI",
+        "Тест LTX локально",
+        "Цепочка «кадр → ролик» для персонажа"
+      ],
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "license": {
+        "label": "LTX-2 Community License",
+        "original": "LTX-2 Community License",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/Lightricks/ComfyUI-LTXVideo/blob/master/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Lightricks/ComfyUI-LTXVideo"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/Lightricks/ComfyUI-LTXVideo/blob/master/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "blender-mcp-ahujasid",
+      "title": "Blender MCP: управление Blender из ИИ-агента",
+      "url": "https://github.com/ahujasid/blender-mcp",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-07",
+      "description": "Плагин и MCP-сервер, через которые Claude или другой агент управляет Blender: создаёт объекты, материалы, сцены, запускает Python в Blender. Полезно для 3D-сцен и анимаций по описанию.",
+      "useCases": [
+        "3D-сцена по описанию",
+        "Быстрые макеты для роликов",
+        "Урок «агент управляет программой»"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "GPL-3.0",
+        "original": "GPL-3.0",
+        "spdx": "GPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/ahujasid/blender-mcp/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/ahujasid/blender-mcp"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/ahujasid/blender-mcp/blob/main/LICENSE"
         }
       ],
       "actions": {
