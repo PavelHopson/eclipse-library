@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "30daef90759780ee2e3672f568a8f6fa186701a251fd7fb8813d31a5497144b7",
+  "sourceHash": "a7f9ed5d36f73d096d8fbcc14d56d4c1f0640b7b6c4a0b1300ee8b7e8a35af9b",
   "policy": {
     "canonicalSource": "catalog/resources.json",
     "directInstallForbidden": true,
     "greyResourcesExcludedFromAgentRecommendations": true
   },
   "totals": {
-    "all": 921,
-    "verified": 554,
+    "all": 938,
+    "verified": 571,
     "inferred": 367,
-    "licenseReviewRequired": 221,
-    "agentSafe": 813,
+    "licenseReviewRequired": 222,
+    "agentSafe": 830,
     "agentExcluded": 108,
     "grey": 92,
-    "withAddedAt": 642
+    "withAddedAt": 659
   },
   "items": [
     {
@@ -56267,6 +56267,558 @@
       }
     },
     {
+      "id": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "title": "Chrome DevTools MCP: DevTools для ИИ-агента",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Официальный MCP-сервер команды Chrome DevTools: агент сам открывает страницу, смотрит консоль, сеть, производительность и DOM. Удобно, чтобы Claude Code или Codex проверяли свою вёрстку в живом браузере, а не гадали по коду.",
+      "useCases": [
+        "Отладка фронта агентом: ошибки консоли и сети",
+        "Замер производительности страницы перед выкладкой",
+        "Проверка лендинга после правки без ручного клика"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Apache-2.0",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно, open source.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Агент получает доступ к браузеру: запускать с отдельным профилем, без личных входов."
+      ],
+      "quickStart": [
+        "claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest",
+        "Попросить агента открыть локальный сайт и показать ошибки консоли."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "chrome-devtools-mcp",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "chrome-devtools-mcp",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 922,
+      "licenseInfo": {
+        "label": "Apache-2.0",
+        "original": "Apache-2.0",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "langflow-visual-agents",
+      "url": "https://github.com/langflow-ai/langflow",
+      "title": "Langflow: визуальный конструктор ИИ-агентов",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Open source конструктор агентов и пайплайнов: блоки моделей, инструментов и данных соединяются мышкой, готовый поток отдаётся как API. Подходит, чтобы быстро собрать прототип ИИ-сценария для клиента или показать ученикам, как устроен агент.",
+      "useCases": [
+        "Прототип ИИ-бота для клиента за вечер",
+        "Наглядный пример агента в курсе",
+        "RAG по документам без кода"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/langflow-ai/langflow/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно при self-hosted.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Для продакшена нужен свой сервер и контроль ключей моделей."
+      ],
+      "quickStart": [
+        "pip install langflow && langflow run",
+        "Собрать поток «вопрос → поиск по файлу → ответ»."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "langflow-visual-agents",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "langflow-visual-agents",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 923,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/langflow-ai/langflow/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/langflow-ai/langflow"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/langflow-ai/langflow/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "dify-llm-apps",
+      "url": "https://github.com/langgenius/dify",
+      "title": "Dify: платформа ИИ-приложений и RAG",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Платформа для сборки ИИ-приложений: чат-боты, агентные сценарии, RAG по базе знаний, наблюдение за запросами. Ставится у себя через Docker. Хороший кандидат для бота поддержки или базы знаний клиента без написания бэкенда.",
+      "useCases": [
+        "Бот поддержки по базе знаний клиента",
+        "Агентный сценарий с инструментами без кода",
+        "Демо ИИ-функции для студии"
+      ],
+      "platforms": [
+        "Docker",
+        "Web"
+      ],
+      "license": "Apache-2.0",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/langgenius/dify/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Self-hosted бесплатно; облако с платными тарифами.",
+      "access": {
+        "cost": "freemium",
+        "signup": "optional",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Лицензия запрещает перепродавать как мультитенантный SaaS без согласования.",
+        "Брендинг Dify в интерфейсе убирать нельзя без коммерческой лицензии."
+      ],
+      "quickStart": [
+        "git clone репо, cd docker, docker compose up -d",
+        "Загрузить 3 документа и собрать чат по ним."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "dify-llm-apps",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "dify-llm-apps",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 924,
+      "licenseInfo": {
+        "label": "Apache-2.0",
+        "original": "Dify Open Source License (на базе Apache-2.0 с доп. условиями для мультитенантного SaaS и логотипа)",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/langgenius/dify/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/langgenius/dify"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/langgenius/dify/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "open-webui-local-chat",
+      "url": "https://github.com/open-webui/open-webui",
+      "title": "Open WebUI: свой ChatGPT поверх локальных моделей",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Веб-интерфейс в стиле ChatGPT для локальных моделей (Ollama, llama.cpp, любой OpenAI-совместимый API): чаты, файлы, RAG, пользователи и роли. Позволяет дать команде доступ к своему Qwen на сервере без отправки данных наружу.",
+      "useCases": [
+        "Командный чат с локальной LLM",
+        "Поиск по своим документам без облака",
+        "Демо приватного ИИ для клиента"
+      ],
+      "platforms": [
+        "Docker",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Open WebUI License (BSD-3 с условием сохранять брендинг Open WebUI)",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/open-webui/open-webui/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно; enterprise-лицензия для снятия брендинга.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "low",
+      "risks": [
+        "Брендинг убирать нельзя без enterprise-лицензии (важно для white-label).",
+        "Наружу открывать только за авторизацией."
+      ],
+      "quickStart": [
+        "docker run -d -p 3000:8080 ghcr.io/open-webui/open-webui:main",
+        "Подключить llama-server как OpenAI API и проверить чат."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "open-webui-local-chat",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "open-webui-local-chat",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 925,
+      "licenseInfo": {
+        "label": "Open WebUI License (BSD-3 с условием сохранять брендинг Open WebUI)",
+        "original": "Open WebUI License (BSD-3 с условием сохранять брендинг Open WebUI)",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/open-webui/open-webui/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/open-webui/open-webui"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/open-webui/open-webui/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "stirling-pdf-selfhosted",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "title": "Stirling PDF: все операции с PDF у себя",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Self-hosted набор инструментов для PDF: склеить, разрезать, сжать, OCR, подписать, конвертировать. Файлы не уходят в чужие онлайн-сервисы, что важно для договоров и документов клиентов.",
+      "useCases": [
+        "Сжатие и склейка договоров без онлайн-сервисов",
+        "OCR сканов",
+        "Пакетная обработка PDF по API"
+      ],
+      "platforms": [
+        "Docker",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатная основа; платные функции для команд.",
+      "access": {
+        "cost": "freemium",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Проверить, не попадает ли нужная функция в проприетарную часть."
+      ],
+      "quickStart": [
+        "docker run -p 8080:8080 stirlingtools/stirling-pdf",
+        "Сжать тестовый PDF и сравнить размер."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "stirling-pdf-selfhosted",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "stirling-pdf-selfhosted",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 926,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT, кроме папок app/proprietary и app/saas (своя лицензия)",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "browser-use-agent",
+      "url": "https://github.com/browser-use/browser-use",
+      "title": "Browser Use: агент, который работает в браузере",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Python-библиотека, через которую LLM управляет браузером: открывает сайты, кликает, заполняет формы, собирает данные. Основа для агентов, которые делают рутину в веб-кабинетах, где нет API.",
+      "useCases": [
+        "Рутина в веб-кабинетах без API",
+        "Сбор данных с сайтов агентом",
+        "Пример браузерного агента в курсе"
+      ],
+      "platforms": [
+        "Python",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/browser-use/browser-use/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Библиотека бесплатна; есть платное облако.",
+      "access": {
+        "cost": "freemium",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "risks": [
+        "Действия в чужих кабинетах только с разрешения владельца и по правилам площадки.",
+        "Не давать агенту доступ к оплатам и паролям."
+      ],
+      "quickStart": [
+        "pip install browser-use",
+        "Запустить пример: агент находит страницу и выписывает цену."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "browser-use-agent",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "browser-use-agent",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 927,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/browser-use/browser-use/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/browser-use/browser-use"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/browser-use/browser-use/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
       "id": "kimi-k2-6-www-kimi-com",
       "url": "https://www.kimi.com/",
       "title": "Kimi K2.6",
@@ -56421,6 +56973,632 @@
       }
     },
     {
+      "id": "n8n-workflow-automation",
+      "url": "https://github.com/n8n-io/n8n",
+      "title": "n8n: автоматизации и ИИ-сценарии self-hosted",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Визуальный конструктор автоматизаций с сотнями интеграций и ИИ-узлами: заявки, уведомления, синхронизация таблиц, агенты. Можно поставить на свой сервер, тогда данные клиентов остаются у вас.",
+      "useCases": [
+        "Заявка с сайта → CRM → Telegram",
+        "ИИ-обработка писем и лидов",
+        "Автоматизации для клиентов студии"
+      ],
+      "platforms": [
+        "Docker",
+        "Web"
+      ],
+      "license": "Sustainable Use License (fair-code): свободно для своих задач, перепродажа как сервис ограничена",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+        }
+      ],
+      "pricing": "Self-hosted бесплатно; облако платно.",
+      "access": {
+        "cost": "freemium",
+        "signup": "optional",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "risks": [
+        "Не fully open source: нельзя продавать n8n как хостинг-сервис.",
+        "Ключи интеграций хранить только на своём сервере."
+      ],
+      "quickStart": [
+        "docker run -it --rm -p 5678:5678 n8nio/n8n",
+        "Собрать сценарий «вебхук → сообщение в Telegram»."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "n8n-workflow-automation",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "n8n-workflow-automation",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 928,
+      "licenseInfo": {
+        "label": "Sustainable Use License (fair-code): свободно для своих задач, перепродажа как сервис ограничена",
+        "original": "Sustainable Use License (fair-code): свободно для своих задач, перепродажа как сервис ограничена",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/n8n-io/n8n"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "awesome-n8n-templates",
+      "url": "https://github.com/enescingoz/awesome-n8n-templates",
+      "title": "Awesome n8n templates: 280+ готовых сценариев",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Коллекция готовых сценариев n8n: почта, Telegram, Google Таблицы, ИИ-агенты, RAG. Полезно как стартовые шаблоны: импортировал, поменял ключи и логику под себя.",
+      "useCases": [
+        "Стартовые шаблоны автоматизаций",
+        "Примеры для уроков по n8n",
+        "Идеи сценариев для клиентов"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Лицензия в репозитории не указана (NOASSERTION)",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/enescingoz/awesome-n8n-templates"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Лицензия не указана: использовать как образец, не перепродавать.",
+        "Шаблоны проверять перед запуском: в них бывают чужие вебхуки."
+      ],
+      "quickStart": [
+        "Найти шаблон под задачу и импортировать JSON в n8n.",
+        "Заменить все учётные данные на свои."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "awesome-n8n-templates",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "awesome-n8n-templates",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 929,
+      "licenseInfo": {
+        "label": "Лицензия в репозитории не указана (NOASSERTION)",
+        "original": "Лицензия в репозитории не указана (NOASSERTION)",
+        "spdx": null,
+        "kind": "unknown",
+        "status": "unverified",
+        "requiresReview": true,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/enescingoz/awesome-n8n-templates"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/enescingoz/awesome-n8n-templates"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "excalidraw-whiteboard",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "title": "Excalidraw: доска для схем от руки",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Бесплатная онлайн-доска для схем в стиле «нарисовано от руки»: архитектура, пользовательские пути, раскадровки. Работает в браузере без регистрации, есть совместная работа и экспорт в PNG/SVG.",
+      "useCases": [
+        "Схема архитектуры для клиента",
+        "Раскадровка ролика",
+        "Наглядные схемы для уроков"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/excalidraw/excalidraw/blob/master/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно; Excalidraw+ платно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Совместные ссылки не для секретных схем."
+      ],
+      "quickStart": [
+        "Открыть excalidraw.com",
+        "Нарисовать схему и экспортировать в SVG."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "excalidraw-whiteboard",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "excalidraw-whiteboard",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 930,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/excalidraw/excalidraw/blob/master/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/excalidraw/excalidraw"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/excalidraw/excalidraw/blob/master/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "langgraph-agents",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "title": "LangGraph: многошаговые агенты как граф",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Библиотека для агентов с явными шагами, памятью и повторами: сценарий описывается как граф состояний. Нужна, когда простого чата с инструментами мало и важно, чтобы агент не терял нить на длинной задаче.",
+      "useCases": [
+        "Агент поддержки с ветками сценария",
+        "Длинные задачи с сохранением состояния",
+        "Разбор архитектуры агентов в курсе"
+      ],
+      "platforms": [
+        "Python",
+        "JavaScript"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно; LangSmith/платформа платно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Порог входа выше, чем у no-code: для простых задач не нужен."
+      ],
+      "quickStart": [
+        "pip install langgraph",
+        "Пройти quickstart с агентом из двух узлов."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "langgraph-agents",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "langgraph-agents",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 931,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/langchain-ai/langgraph"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "ltx-2-video-model",
+      "url": "https://github.com/Lightricks/LTX-2",
+      "title": "LTX-2: открытая видеомодель со звуком",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Открытая модель генерации видео со звуком от Lightricks, есть инференс и тренер LoRA. Можно запускать локально на своей видеокарте и обучать LoRA персонажа, что важно для одинаковой героини во всех роликах.",
+      "useCases": [
+        "Локальная генерация роликов без облака",
+        "LoRA персонажа для видео",
+        "Эксперименты с липсинком"
+      ],
+      "platforms": [
+        "Python",
+        "Linux",
+        "Windows"
+      ],
+      "license": "Apache-2.0",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно локально; нужна мощная видеокарта.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "roadmap",
+      "riskLevel": "medium",
+      "risks": [
+        "Лицензия весов отличается от лицензии кода: проверить перед коммерческим использованием.",
+        "Тяжёлая модель: занимает GPU, согласовывать с другими рендерами."
+      ],
+      "quickStart": [
+        "Прочитать README и требования к VRAM.",
+        "Сгенерировать 5-секундный тест на своей карте."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "ltx-2-video-model",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "ltx-2-video-model",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 932,
+      "licenseInfo": {
+        "label": "Apache-2.0",
+        "original": "Код Apache-2.0; веса под LTX-2 Community License (проверить условия коммерции)",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/Lightricks/LTX-2"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "notebooklm-py",
+      "url": "https://github.com/teng-lin/notebooklm-py",
+      "title": "notebooklm-py: NotebookLM из кода и агента",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Неофициальный Python API и скилл для Google NotebookLM: агент загружает источники, запускает глубокий ресёрч и забирает итог. Экономит токены, потому что тяжёлый синтез делает NotebookLM.",
+      "useCases": [
+        "Глубокий ресёрч темы для курса",
+        "Сводка по пачке PDF",
+        "Подготовка материалов для постов"
+      ],
+      "platforms": [
+        "Python"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/teng-lin/notebooklm-py/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Бесплатно; нужен аккаунт Google.",
+      "access": {
+        "cost": "free",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Неофициальный клиент. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Неофициальный API: может сломаться при изменениях Google.",
+        "Не загружать личные и клиентские документы."
+      ],
+      "quickStart": [
+        "pip install notebooklm-py",
+        "Пройти авторизацию и создать тестовый блокнот из 2 ссылок."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "notebooklm-py",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "notebooklm-py",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 933,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/teng-lin/notebooklm-py/blob/main/LICENSE"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/teng-lin/notebooklm-py"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/teng-lin/notebooklm-py/blob/main/LICENSE"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "animejs",
+      "url": "https://animejs.com",
+      "title": "Anime.js: лёгкий движок анимаций для сайтов",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "JavaScript-библиотека анимаций: таймлайны, скролл-анимации, SVG, стаггеры. Лёгкая альтернатива тяжёлым движкам для лендингов, хорошо понимается ИИ-агентами при генерации кода.",
+      "useCases": [
+        "Анимации лендингов",
+        "Скролл-эффекты без тяжёлых зависимостей",
+        "Примеры анимаций в курсе"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "MIT",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/juliangarnier/anime/blob/master/LICENSE.md"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "community",
+      "trustReason": "Официальный сайт и репозиторий juliangarnier/anime (MIT) проверены 07.12.2026. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Учитывать prefers-reduced-motion."
+      ],
+      "quickStart": [
+        "npm install animejs",
+        "Сделать появление блоков по скроллу с reduced-motion."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "animejs",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "animejs",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 934,
+      "licenseInfo": {
+        "label": "MIT",
+        "original": "MIT",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/juliangarnier/anime/blob/master/LICENSE.md"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://animejs.com"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/juliangarnier/anime/blob/master/LICENSE.md"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
       "id": "qwen3-6-35b-opus-style-reasoning-gguf-huggingface-co",
       "url": "https://huggingface.co/hesamation/Qwen3.6-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
       "title": "Qwen3.6-35B Opus-style reasoning (GGUF)",
@@ -56513,6 +57691,90 @@
           "kind": "model-card",
           "label": "Source fine-tune model card",
           "url": "https://huggingface.co/hesamation/Qwen3.6-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "godly-website-gallery",
+      "url": "https://godly.website",
+      "title": "Godly: галерея сильных сайтов для референсов",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Подборка лучших веб-сайтов с видео-превью: видно анимации и переходы, а не только статичный скрин. Полезно собирать референсы перед генерацией лендинга агентом.",
+      "useCases": [
+        "Референсы перед дизайном лендинга",
+        "Мудборд для клиента",
+        "Разбор приёмов в курсе"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Условия сайта; сайты в галерее принадлежат авторам",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://godly.website"
+        }
+      ],
+      "pricing": "Бесплатно.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Сайт проверен 07.12.2026. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Только как референс: не копировать чужой дизайн 1-в-1."
+      ],
+      "quickStart": [
+        "Найти 3 сайта в своей нише.",
+        "Описать агенту приёмы, а не просить «сделай так же»."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "godly-website-gallery",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "godly-website-gallery",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 935,
+      "licenseInfo": {
+        "label": "Условия сайта; сайты в галерее принадлежат авторам",
+        "original": "Условия сайта; сайты в галерее принадлежат авторам",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://godly.website"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://godly.website"
         }
       ],
       "agentEligibility": {
@@ -56635,6 +57897,266 @@
           "kind": "privacy",
           "label": "Qwen Privacy Policy",
           "url": "https://qwen.ai/privacypolicy"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "elevenlabs-voice",
+      "url": "https://elevenlabs.io",
+      "title": "ElevenLabs: синтез и клон голоса",
+      "type": "media",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Облачный сервис озвучки: синтез речи, клонирование голоса, дубляж, звуковые эффекты. Один из самых естественных голосов на рынке, есть API.",
+      "useCases": [
+        "Озвучка роликов",
+        "Голос персонажа",
+        "Дубляж на другие языки"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": "Условия сервиса",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://elevenlabs.io/terms-of-use"
+        }
+      ],
+      "pricing": "Есть бесплатный лимит; платные тарифы помесячно.",
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Официальный сайт проверен 07.12.2026. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Оплата из РФ может не пройти.",
+        "Клонировать только свой голос или с письменного согласия.",
+        "Голос уходит в облако."
+      ],
+      "quickStart": [
+        "Зарегистрироваться и озвучить тестовый абзац.",
+        "Сравнить с локальным голосом по естественности."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "elevenlabs-voice",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "elevenlabs-voice",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 936,
+      "licenseInfo": {
+        "label": "Условия сервиса",
+        "original": "Условия сервиса",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://elevenlabs.io/terms-of-use"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://elevenlabs.io"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://elevenlabs.io/terms-of-use"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "openai-image-prompting-guide",
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting",
+      "title": "OpenAI: гайд по промптам для генерации картинок",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Официальное руководство OpenAI по промптам для моделей изображений: структура запроса, работа с референсами, текст на картинке, правки. База для курса и для стабильных генераций персонажа.",
+      "useCases": [
+        "Шаблоны промптов для курса",
+        "Стабильные генерации по референсу",
+        "Чек-лист перед генерацией"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Документация OpenAI",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+        }
+      ],
+      "pricing": "Бесплатно читать.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Официальная документация OpenAI, страница проверена 07.12.2026. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Приёмы под модели OpenAI, в других генераторах проверять отдельно."
+      ],
+      "quickStart": [
+        "Прочитать разделы о референсах и правках.",
+        "Переписать свой рабочий промпт по структуре гайда."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "openai-image-prompting-guide",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "openai-image-prompting-guide",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 937,
+      "licenseInfo": {
+        "label": "Документация OpenAI",
+        "original": "Документация OpenAI",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "bruno-simon-portfolio",
+      "url": "https://bruno-simon.com",
+      "title": "Bruno Simon: эталон 3D-портфолио на Three.js",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Интерактивное портфолио-игра на Three.js: по сайту ездишь машинкой. Классический пример того, как 3D делает сайт запоминающимся, и разбор для курса, где граница между вау и удобством.",
+      "useCases": [
+        "Референс 3D-сайта",
+        "Пример для урока про Three.js",
+        "Идеи интерактивного портфолио студии"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Сайт автора; код и ассеты принадлежат автору",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://bruno-simon.com"
+        }
+      ],
+      "pricing": "Бесплатно смотреть.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Сайт проверен 07.12.2026. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Тяжёлый для слабых устройств: не переносить подход на продающие лендинги без нужды."
+      ],
+      "quickStart": [
+        "Открыть сайт и посмотреть на телефоне и ПК.",
+        "Выписать, что работает, а что мешает пользователю."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "bruno-simon-portfolio",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "bruno-simon-portfolio",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 938,
+      "licenseInfo": {
+        "label": "Сайт автора; код и ассеты принадлежат автору",
+        "original": "Сайт автора; код и ассеты принадлежат автору",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://bruno-simon.com"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://bruno-simon.com"
         }
       ],
       "agentEligibility": {
