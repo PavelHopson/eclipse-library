@@ -1,23 +1,24 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "bcc84dbf167445995a767feaffbd57304aac48e866aab0a6154c9b3d040645c4",
+  "sourceHash": "6258aa5bb6d1bcb396ad0e681bae167238127b02316b391a2ed99646b95232d4",
   "policy": {
     "automaticApprovalForbidden": true,
     "directInstallForbidden": true,
     "missingLicenseMeansNoReusePermission": true
   },
   "totals": {
-    "reviewRequired": 219,
+    "reviewRequired": 221,
     "byPriority": {
       "P1": 2,
-      "P2": 180,
+      "P2": 182,
       "P3": 37
     },
     "byBucket": {
-      "content-terms": 36,
+      "content-terms": 37,
       "grey-reference": 37,
       "manual-other": 26,
       "model-or-dataset-terms": 1,
+      "repository-custom-license": 1,
       "repository-license-not-detected": 25,
       "service-terms": 94
     }
@@ -429,6 +430,27 @@
           "kind": "official-source",
           "label": "Официальный источник; точные условия ещё нужно сверить",
           "url": "https://inworld.ai/blog/realtime-tts-2"
+        }
+      ]
+    },
+    {
+      "id": "jiro-build-design-prompts",
+      "title": "jiro.build — библиотека промптов для дизайна сайтов",
+      "type": "prompt",
+      "url": "https://jiro.build",
+      "decision": "reference",
+      "riskLevel": "low",
+      "currentLicense": "Условия сервиса (лицензия на промпты не указана)",
+      "reviewStatus": "verified",
+      "bucket": "content-terms",
+      "priority": "P2",
+      "reason": "Public access does not automatically permit copying, republishing or commercial reuse of content.",
+      "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
+      "evidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://jiro.build"
         }
       ]
     },
@@ -1374,6 +1396,27 @@
           "kind": "official-source",
           "label": "Официальный источник; точные условия ещё нужно сверить",
           "url": "https://vibecodd-skills.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "thesvg-github-com",
+      "title": "thesvg",
+      "type": "agent",
+      "url": "https://github.com/glincker/thesvg",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "currentLicense": "Нужно проверить в официальном источнике",
+      "reviewStatus": "inferred",
+      "bucket": "repository-custom-license",
+      "priority": "P2",
+      "reason": "GitHub found a license file but could not map it to a standard SPDX identifier.",
+      "nextStep": "Read the exact license file and record commercial, hosting, redistribution and attribution limits.",
+      "evidence": [
+        {
+          "kind": "license",
+          "label": "Other license",
+          "url": "https://api.github.com/repos/glincker/thesvg/license"
         }
       ]
     },
