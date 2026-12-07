@@ -54425,6 +54425,222 @@
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
       }
+    },
+    {
+      "id": "shotdeck-film-stills",
+      "url": "https://shotdeck.com",
+      "title": "ShotDeck — база кадров из фильмов для референсов",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Платная поисковая база кадров из фильмов и сериалов с фильтрами по свету, цвету, композиции и крупности плана. Удобно собирать референсы для ИИ-роликов и съёмок: найти, как в кино ставят свет или строят кадр, и описать это в промпте.",
+      "useCases": [
+        "Референсы света и композиции для промптов видео",
+        "Мудборд для съёмки или ролика",
+        "Обучение языку кадра на живых примерах"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Условия сервиса; кадры защищены авторским правом студий",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://shotdeck.com/welcome/terms"
+        }
+      ],
+      "pricing": "$14,95 в месяц или $119,95 в год; бесплатного плана нет, есть пробный период и скидки студентам.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Цены по официальной справке help.shotdeck.com. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Кадры — только как внутренний референс, не публиковать и не загружать в генераторы как исходник.",
+        "Оплата картой в USD — из РФ, вероятно, не пройдёт."
+      ],
+      "quickStart": [
+        "Оформить пробный период.",
+        "Найти 5 кадров по нужному свету и выписать термины для промпта."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "shotdeck-film-stills",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "auphonic-audio-post",
+      "url": "https://auphonic.com",
+      "title": "Auphonic — автоматическая чистка и мастеринг звука",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Онлайн-постобработка звука: убирает шум, выравнивает громкость, доводит до нужного уровня LUFS, умеет делать транскрипт. Есть API на всех тарифах, CLI, папки-наблюдатели и интеграции с n8n, Zapier, DaVinci Resolve — можно поставить в конвейер агента, чтобы звук ролика сводился сам.",
+      "useCases": [
+        "Звук для роликов и подкастов без звукорежиссёра",
+        "Шаг «свести звук» в конвейере ИИ-агента через API",
+        "Выравнивание громкости серии видео"
+      ],
+      "platforms": [
+        "Web",
+        "API",
+        "CLI"
+      ],
+      "license": "Условия сервиса",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://auphonic.com/terms_of_service"
+        }
+      ],
+      "pricing": "Бесплатно 2 часа в месяц (с джинглом Auphonic в результате); подписка от 9 часов в месяц или разовые пакеты, цены в EUR/USD.",
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Тарифы и API по официальному сайту. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Аудио уходит на их серверы — не загружать закрытые записи.",
+        "На бесплатном тарифе в файл добавляется джингл."
+      ],
+      "quickStart": [
+        "Обработать один ролик бесплатно и сравнить на слух.",
+        "Для конвейера — получить API-ключ и вызвать обработку из скрипта."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "auphonic-audio-post",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "aqua-voice-dictation",
+      "url": "https://aquavoice.com",
+      "title": "Aqua Voice — голосовая диктовка для работы с ИИ-агентами",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Диктовка в любое поле: держишь клавишу, говоришь — текст печатается там, где стоит курсор, без «эээ». Есть Windows, Mac, iPhone и Android, а также CLI, API, MCP и коннекторы к Claude и ChatGPT. Удобно надиктовывать длинные задачи агенту.",
+      "useCases": [
+        "Надиктовать задачу агенту вместо набора",
+        "Быстрые ответы и заметки голосом"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android",
+        "MCP"
+      ],
+      "license": "Условия сервиса",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://aquavoice.com/info/terms"
+        }
+      ],
+      "pricing": "Free: 2 000 слов; Pro около $10 в месяц при оплате за год; Business $19 за место.",
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "community",
+      "trustReason": "Платформы и тарифы по официальному сайту; цены в обзорах расходятся. Качество русского не проверено. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Голос обрабатывается в облаке; нулевое хранение данных только на Business.",
+        "Не диктовать пароли, ключи и личные данные клиентов."
+      ],
+      "quickStart": [
+        "Поставить на Windows, включить Privacy Mode.",
+        "Проверить на одной длинной задаче по-русски."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "aqua-voice-dictation",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "scrolltide-scroll-prompts",
+      "url": "https://scrolltide.co",
+      "title": "Scrolltide — платные промпты сайтов со скролл-анимацией",
+      "type": "prompt",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Библиотека промптов и шаблонов для сайтов со скролл-анимацией: копируешь промпт в ИИ-конструктор и получаешь страницу. В каталоге около 180 шаблонов, 146 компонентов и 177 шейдеров. По сути это платные промпты; часть есть бесплатно.",
+      "useCases": [
+        "Референсы и стартовые промпты для анимированного лендинга"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Условия сервиса; лицензия «личное и клиентское использование»",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://scrolltide.co/pricing"
+        }
+      ],
+      "pricing": "$39 в месяц (без 3D, шейдеров и MCP), $144 в год, $299 навсегда; есть бесплатный раздел.",
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "trustReason": "Автор анонимный, возвратов нет совсем, давят «ранним доступом» со скидкой. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Возвратов нет даже за забытое продление.",
+        "Похожие промпты есть бесплатно — сначала смотреть бесплатный раздел.",
+        "Готовые промпты дают похожие сайты."
+      ],
+      "quickStart": [
+        "Открыть бесплатный раздел.",
+        "Платить только если бесплатного не хватило и понятно, за что."
+      ],
+      "verifiedAt": "2026-12-07",
+      "addedAt": "2026-12-07",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "scrolltide-scroll-prompts",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
     }
   ]
 }
