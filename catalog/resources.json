@@ -10225,47 +10225,58 @@
     {
       "id": "firecrawl-github-com",
       "url": "https://github.com/firecrawl/firecrawl",
-      "title": "Firecrawl",
+      "title": "Firecrawl Local: веб-страницы в Markdown на своём ПК",
       "type": "agent",
       "category": "Подборка Eclipse",
       "subcategory": "Парсинг — топ-6 AI/headless scrapers (single drop)",
-      "simpleDescription": "Firecrawl — TypeScript / Python · Универсальный парсер для AI-агентов: site → markdown. SaaS + self-hosted. Самый mature для agent-pipelines (наш Open Researcher на нём построен). Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
+      "simpleDescription": "Один бинарник на своём компьютере: забирает веб-страницы и чистит их в готовый Markdown, даёт MCP-сервер для агента и Firecrawl API на localhost. Тот же репозиторий содержит self-hosted сервер и SDK.",
       "useCases": [
-        "Разобраться, подходит ли Firecrawl для вашей задачи",
-        "Проверить возможности на небольшом тестовом сценарии до интеграции"
+        "Сбор страниц конкурентов для анализа агентом",
+        "Наполнение базы знаний и RAG из сайтов",
+        "Агент читает документацию без облака"
       ],
       "platforms": [
-        "Self-host"
+        "Windows",
+        "macOS",
+        "Linux"
       ],
-      "license": "Нужно проверить в официальном источнике",
-      "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
+      "license": "AGPL-3.0",
+      "pricing": "Local и self-hosted бесплатно; Cloud платный.",
       "access": {
         "cost": "free",
         "signup": "none",
-        "runtime": "self-host"
+        "runtime": "local"
       },
-      "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
+      "trust": "official",
+      "trustReason": "Репозиторий firecrawl/firecrawl проверен: README описывает Firecrawl Local, Cloud и self-hosting. Цифры скорости из поста (Rust, x20, 100 страниц за 0,55 с) не проверены. Найдено в TG-постах, присланных Павлом 08.12.2026; проверено по официальным страницам 08.12.2026.",
       "projects": [],
-      "decision": "reference",
+      "decision": "now",
       "riskLevel": "medium",
       "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
+        "Соблюдать robots.txt и условия сайтов: массовый сбор может нарушать правила площадок.",
+        "AGPL: доработанный сервис для других нужно открывать.",
+        "API на localhost не открывать в сеть."
       ],
-      "verifiedAt": null,
+      "verifiedAt": "2026-12-08",
       "quickStart": [
-        "Откройте официальный источник и проверьте владельца, лицензию и дату обновления.",
-        "Не передавайте secrets или рабочие данные; начните с пустого тестового проекта.",
-        "Сравните результат с текущим способом работы и только потом решайте об интеграции."
+        "Скачать бинарник Firecrawl Local из релизов.",
+        "Подключить его MCP к агенту и попросить собрать 5 страниц в Markdown."
       ],
-      "reviewStatus": "inferred",
+      "reviewStatus": "verified",
       "source": {
         "file": "README.md",
         "line": 1044,
         "category": "Подборка Eclipse (27.05.2026)",
         "subcategory": "Парсинг — топ-6 AI/headless scrapers (single drop)"
       },
-      "addedAt": "2026-05-27"
+      "addedAt": "2026-05-27",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/firecrawl/firecrawl/blob/main/LICENSE"
+        }
+      ]
     },
     {
       "id": "fish-audio-api-fish-audio",
@@ -56995,6 +57006,60 @@
       "source": {
         "file": "catalog/resources.json",
         "key": "qwen-image-2-1-research-only",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      }
+    },
+    {
+      "id": "mws-octapi",
+      "url": "https://mws.ru/dev-tools/octapi/",
+      "title": "MWS Octapi: ИИ-агенты к 1С, SAP и корпоративным системам",
+      "type": "service",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Платформа МТС Web Services, которая связывает корпоративные системы с ИИ-агентами через готовые API и MCP. Заявлены маскировка персональных данных перед отправкой в LLM, точечные права агента и установка в своём контуре.",
+      "useCases": [
+        "Агент читает данные 1С для отчётов",
+        "Безопасный доступ ИИ к CRM клиента",
+        "Пример для курса «ИИ в бизнес-процессах»"
+      ],
+      "platforms": [
+        "On-premises",
+        "Web"
+      ],
+      "license": "Коммерческая лицензия МТС Web Services (в реестре российского ПО)",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://mws.ru/dev-tools/octapi/"
+        }
+      ],
+      "pricing": "Цена по запросу.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "hybrid"
+      },
+      "trust": "official",
+      "trustReason": "Официальная страница mws.ru проверена: MCP и A2A, on-premises, маскировка данных заявлены; режим «только чтение» прямым текстом не указан. Формулировки вендора, независимо не проверены. Найдено в TG-постах, присланных Павлом 08.12.2026; проверено по официальным страницам 08.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Энтерпрайз-продукт: цена и условия только через продажи.",
+        "Перед подключением к живой базе клиента проверить, что агенту выданы права только на чтение."
+      ],
+      "quickStart": [
+        "Посмотреть страницу продукта и вебинар про MCP.",
+        "Запросить демо, если появится клиент с 1С."
+      ],
+      "verifiedAt": "2026-12-08",
+      "addedAt": "2026-12-08",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "mws-octapi",
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
       }

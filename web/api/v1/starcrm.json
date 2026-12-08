@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "b4e3e249e97b9736d955e63492f0e44f7a3a9ee89fa3e413c3e24618749f037a",
+  "catalogVersion": "65d22486fa2c1ec7b62a8cd3956c6b2f69ae4584c37f8beb3ded03e1226aaccb",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 855
+    "items": 856
   },
   "items": [
     {
@@ -36392,6 +36392,61 @@
       }
     },
     {
+      "id": "mws-octapi",
+      "title": "MWS Octapi: ИИ-агенты к 1С, SAP и корпоративным системам",
+      "url": "https://mws.ru/dev-tools/octapi/",
+      "type": "service",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-08",
+      "description": "Платформа МТС Web Services, которая связывает корпоративные системы с ИИ-агентами через готовые API и MCP. Заявлены маскировка персональных данных перед отправкой в LLM, точечные права агента и установка в своём контуре.",
+      "useCases": [
+        "Агент читает данные 1С для отчётов",
+        "Безопасный доступ ИИ к CRM клиента",
+        "Пример для курса «ИИ в бизнес-процессах»"
+      ],
+      "platforms": [
+        "On-premises",
+        "Web"
+      ],
+      "license": {
+        "label": "Коммерческая лицензия МТС Web Services (в реестре российского ПО)",
+        "original": "Коммерческая лицензия МТС Web Services (в реестре российского ПО)",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://mws.ru/dev-tools/octapi/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "hybrid"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://mws.ru/dev-tools/octapi/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "ao3-reader-android-play-google-com",
       "title": "AO3 Reader (Android)",
       "url": "https://play.google.com/store/apps/details?id=com.katkrasner.ao3_reader",
@@ -37649,23 +37704,26 @@
     },
     {
       "id": "firecrawl-github-com",
-      "title": "Firecrawl",
+      "title": "Firecrawl Local: веб-страницы в Markdown на своём ПК",
       "url": "https://github.com/firecrawl/firecrawl",
       "type": "agent",
       "category": "Подборка Eclipse",
       "subcategory": "Парсинг — топ-6 AI/headless scrapers (single drop)",
       "addedAt": "2026-05-27",
-      "description": "Firecrawl — TypeScript / Python · Универсальный парсер для AI-агентов: site → markdown. SaaS + self-hosted. Самый mature для agent-pipelines (наш Open Researcher на нём построен). Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
+      "description": "Один бинарник на своём компьютере: забирает веб-страницы и чистит их в готовый Markdown, даёт MCP-сервер для агента и Firecrawl API на localhost. Тот же репозиторий содержит self-hosted сервер и SDK.",
       "useCases": [
-        "Разобраться, подходит ли Firecrawl для вашей задачи",
-        "Проверить возможности на небольшом тестовом сценарии до интеграции"
+        "Сбор страниц конкурентов для анализа агентом",
+        "Наполнение базы знаний и RAG из сайтов",
+        "Агент читает документацию без облака"
       ],
       "platforms": [
-        "Self-host"
+        "Windows",
+        "macOS",
+        "Linux"
       ],
       "license": {
         "label": "AGPL-3.0",
-        "original": "Нужно проверить в официальном источнике",
+        "original": "AGPL-3.0",
         "spdx": "AGPL-3.0",
         "kind": "open-source",
         "status": "source-declared",
@@ -37675,16 +37733,21 @@
             "kind": "license",
             "label": "AGPL-3.0 license",
             "url": "https://api.github.com/repos/firecrawl/firecrawl/license"
+          },
+          {
+            "kind": "license",
+            "label": "Лицензия / условия",
+            "url": "https://github.com/firecrawl/firecrawl/blob/main/LICENSE"
           }
         ]
       },
       "access": {
         "cost": "free",
         "signup": "none",
-        "runtime": "self-host"
+        "runtime": "local"
       },
-      "trust": "community",
-      "decision": "reference",
+      "trust": "official",
+      "decision": "now",
       "riskLevel": "medium",
       "projects": [],
       "evidence": [
@@ -37697,6 +37760,11 @@
           "kind": "license",
           "label": "AGPL-3.0 license",
           "url": "https://api.github.com/repos/firecrawl/firecrawl/license"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия / условия",
+          "url": "https://github.com/firecrawl/firecrawl/blob/main/LICENSE"
         }
       ],
       "actions": {
