@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "65d22486fa2c1ec7b62a8cd3956c6b2f69ae4584c37f8beb3ded03e1226aaccb",
+  "sourceHash": "4f5ac2b277e72b2643d1e5aa6baae92018989d241224b423a8919f2987915115",
   "policy": {
     "canonicalSource": "catalog/resources.json",
     "directInstallForbidden": true,
     "greyResourcesExcludedFromAgentRecommendations": true
   },
   "totals": {
-    "all": 966,
-    "verified": 600,
+    "all": 968,
+    "verified": 602,
     "inferred": 366,
     "licenseReviewRequired": 222,
-    "agentSafe": 856,
+    "agentSafe": 858,
     "agentExcluded": 110,
     "grey": 92,
-    "withAddedAt": 687
+    "withAddedAt": 689
   },
   "items": [
     {
@@ -61398,6 +61398,96 @@
       }
     },
     {
+      "id": "melies-cinematic-techniques",
+      "url": "https://melies.co/cinematic-techniques",
+      "title": "Melies: 424 кинематографических приёма с промптами",
+      "type": "reference",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Бесплатный справочник операторских приёмов: движения камеры, крупности, ракурсы, свет, оптика, цвет, переходы и узнаваемые стили. У каждого приёма объяснение, примеры из фильмов и готовый промпт для видеомодели.",
+      "useCases": [
+        "Промпты для Seedance, Kling и других видеомоделей",
+        "Шпаргалка по языку кино для шортов и роликов",
+        "Подбор движения камеры под сцену"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Условия сервиса Melies (YUKI CAPITAL, Франция)",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://melies.co/terms"
+        }
+      ],
+      "pricing": "Справочник открыт бесплатно; генерация в Melies по подписке от $7/мес, коммерческая лицензия с тарифа Pro ($39/мес).",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Страница melies.co/cinematic-techniques проверена: 424 приёма по разделам (камера, кадр, свет, оптика, цвет, монтаж, жанровые стили), у каждого описание и промпт. Цены по melies.co/pricing. Найдено в материалах, присланных Павлом 08.12.2026; проверено по официальным страницам 08.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Справочник ведёт в платный генератор Melies: смотреть можно без него, промпты переносятся в любую модель.",
+        "Примеры из фильмов только для понимания приёма, кадры не копировать."
+      ],
+      "quickStart": [
+        "Открыть раздел Camera Movement и выбрать 2–3 движения под свою сцену.",
+        "Скопировать промпт приёма и адаптировать его в своей видеомодели."
+      ],
+      "verifiedAt": "2026-12-08",
+      "addedAt": "2026-12-08",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "melies-cinematic-techniques",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "melies-cinematic-techniques",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 967,
+      "licenseInfo": {
+        "label": "Условия сервиса Melies (YUKI CAPITAL, Франция)",
+        "original": "Условия сервиса Melies (YUKI CAPITAL, Франция)",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://melies.co/terms"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://melies.co/cinematic-techniques"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://melies.co/terms"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
       "id": "ao3-reader-android-play-google-com",
       "url": "https://play.google.com/store/apps/details?id=com.katkrasner.ao3_reader",
       "title": "AO3 Reader (Android)",
@@ -61466,6 +61556,97 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://play.google.com/store/apps/details?id=com.katkrasner.ao3_reader"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "hi3d-flash",
+      "url": "https://www.hi3d.ai/",
+      "title": "Hi3D Flash: из картинки в 3D-модель для печати",
+      "type": "service",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Облачный сервис, который превращает картинку или текст в 3D-модель. Режим Flash за секунды делает белую геометрию для FDM-печати с экспортом в STL и отправкой в слайсер; есть режим Quality и текстуры.",
+      "useCases": [
+        "Фигурки и сувениры по своей картинке",
+        "Быстрые прототипы предметов для 3D-печати",
+        "Заготовки моделей для Blender"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Условия сервиса Hi3D",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://www.hi3d.ai/pricing"
+        }
+      ],
+      "pricing": "Free: 100 пробных кредитов без скачивания моделей и без коммерческого использования; Pro от $19,90/мес (скачивание, печать, коммерция).",
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Страница тарифов hi3d.ai проверена: V3.0 Flash за 1 кредит, бесплатный план без скачивания и коммерции. Обзор с печатью шахмат на YouTube спонсирован Hi3D. Найдено в материалах, присланных Павлом 08.12.2026; проверено по официальным страницам 08.12.2026.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Flash даёт модели без текстур: мелкие детали и цвет придётся дорабатывать.",
+        "На бесплатном плане модели нельзя скачать.",
+        "Сайт может не открываться с российских IP."
+      ],
+      "quickStart": [
+        "Сгенерировать или загрузить картинку предмета на однотонном фоне.",
+        "Сделать 2–3 варианта во Flash, выбрать самый чистый и выгрузить STL на платном плане."
+      ],
+      "verifiedAt": "2026-12-08",
+      "addedAt": "2026-12-08",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "hi3d-flash",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "hi3d-flash",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 968,
+      "licenseInfo": {
+        "label": "Условия сервиса Hi3D",
+        "original": "Условия сервиса Hi3D",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://www.hi3d.ai/pricing"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.hi3d.ai/"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://www.hi3d.ai/pricing"
         }
       ],
       "agentEligibility": {
