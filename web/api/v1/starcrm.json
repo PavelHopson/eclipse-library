@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "65d22486fa2c1ec7b62a8cd3956c6b2f69ae4584c37f8beb3ded03e1226aaccb",
+  "catalogVersion": "4f5ac2b277e72b2643d1e5aa6baae92018989d241224b423a8919f2987915115",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 856
+    "items": 858
   },
   "items": [
     {
@@ -36447,6 +36447,65 @@
       }
     },
     {
+      "id": "melies-cinematic-techniques",
+      "title": "Melies: 424 кинематографических приёма с промптами",
+      "url": "https://melies.co/cinematic-techniques",
+      "type": "reference",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-08",
+      "description": "Бесплатный справочник операторских приёмов: движения камеры, крупности, ракурсы, свет, оптика, цвет, переходы и узнаваемые стили. У каждого приёма объяснение, примеры из фильмов и готовый промпт для видеомодели.",
+      "useCases": [
+        "Промпты для Seedance, Kling и других видеомоделей",
+        "Шпаргалка по языку кино для шортов и роликов",
+        "Подбор движения камеры под сцену"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса Melies (YUKI CAPITAL, Франция)",
+        "original": "Условия сервиса Melies (YUKI CAPITAL, Франция)",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://melies.co/terms"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://melies.co/cinematic-techniques"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://melies.co/terms"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
       "id": "ao3-reader-android-play-google-com",
       "title": "AO3 Reader (Android)",
       "url": "https://play.google.com/store/apps/details?id=com.katkrasner.ao3_reader",
@@ -36491,6 +36550,65 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://play.google.com/store/apps/details?id=com.katkrasner.ao3_reader"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "hi3d-flash",
+      "title": "Hi3D Flash: из картинки в 3D-модель для печати",
+      "url": "https://www.hi3d.ai/",
+      "type": "service",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-08",
+      "description": "Облачный сервис, который превращает картинку или текст в 3D-модель. Режим Flash за секунды делает белую геометрию для FDM-печати с экспортом в STL и отправкой в слайсер; есть режим Quality и текстуры.",
+      "useCases": [
+        "Фигурки и сувениры по своей картинке",
+        "Быстрые прототипы предметов для 3D-печати",
+        "Заготовки моделей для Blender"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Условия сервиса Hi3D",
+        "original": "Условия сервиса Hi3D",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://www.hi3d.ai/pricing"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.hi3d.ai/"
+        },
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://www.hi3d.ai/pricing"
         }
       ],
       "actions": {
