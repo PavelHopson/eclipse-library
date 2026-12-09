@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "4f5ac2b277e72b2643d1e5aa6baae92018989d241224b423a8919f2987915115",
+  "sourceHash": "08219995ac9913b1974f64e06c41caaef316d4cb5ae26ee6c0f3de57305e962a",
   "policy": {
     "directInstallForbidden": true
   },
   "totals": {
-    "all": 968,
-    "verified": 602,
+    "all": 969,
+    "verified": 603,
     "inferred": 366,
     "licenseReviewRequired": 222,
-    "agentSafe": 858,
+    "agentSafe": 859,
     "agentExcluded": 110,
     "grey": 92,
-    "withAddedAt": 689
+    "withAddedAt": 690
   },
   "items": [
     {
@@ -61645,6 +61645,94 @@
           "kind": "docs",
           "label": "Лицензия / условия",
           "url": "https://www.hi3d.ai/pricing"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "happywan-video",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/happywan",
+      "title": "HappyWan: видео до 45 секунд со звуком от Alibaba",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Новая закрытая видеомодель команды Wan (Alibaba). Делает ролик до 45 секунд в 480p, 720p или 1080p вместе со звуком: текст в видео, картинка в видео по первому и последнему кадру, видео по референсам, продление готового ролика. Доступна по API Alibaba Cloud и в агрегаторах (Syntx, fal, Runway, OpenArt).",
+      "useCases": [
+        "Длинные сцены одним куском без склейки",
+        "Ролики по набору референсов персонажа и места",
+        "Продление уже готового видео",
+        "Замена Seedance там, где важна цена"
+      ],
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "license": "Условия Alibaba Cloud Model Studio",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "Лицензия / условия",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan"
+        }
+      ],
+      "pricing": "Только платно: по API Alibaba от $0,041/с (480p) до $0,165/с (1080p), входящее видео тоже оплачивается посекундно. В Syntx, по обзору, примерно вдвое дешевле Seedance 2.5 за 10 с в 1080p.",
+      "access": {
+        "cost": "paid",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Страница Alibaba Cloud Model Studio проверена: до 45 секунд, 480p/720p/1080p, первый и последний кадр, референсы, продление, звук на выходе, цены посекундно. Лимит в 70 референсов (50 картинок, 10 видео, 10 аудио) указан площадками, не официальной страницей. Сравнение с Seedance в обзоре на YouTube, автор рекламирует Syntx. Найдено в видео, присланном Павлом 09.12.2026; проверено по официальной документации Alibaba Cloud 09.12.2026.",
+      "projects": [],
+      "decision": "now",
+      "riskLevel": "medium",
+      "risks": [
+        "Веса модели закрыты, локально не запустить.",
+        "Модель может дорисовать лишних людей и действия, которых нет в промпте; длинные сцены иногда «плывут».",
+        "Цены на площадках отличаются от цен Alibaba; сравнивать на своём промпте."
+      ],
+      "quickStart": [
+        "Взять готовый промпт и референсы из Seedance и прогнать на коротком ролике в 720p.",
+        "Сравнить лицо персонажа, движения и звук, только потом делать длинную сцену в 1080p."
+      ],
+      "verifiedAt": "2026-12-09",
+      "addedAt": "2026-12-09",
+      "reviewStatus": "verified",
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "happywan-video",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "happywan-video",
+          "category": "Подборка Eclipse",
+          "subcategory": "Подборка Eclipse (декабрь 2026)"
+        }
+      },
+      "catalogOrder": 969,
+      "licenseInfo": {
+        "label": "Условия Alibaba Cloud Model Studio",
+        "original": "Условия Alibaba Cloud Model Studio",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "Лицензия / условия",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/happywan"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan"
         }
       ],
       "agentEligibility": {
