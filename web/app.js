@@ -519,11 +519,13 @@
   const LICENSE_GROUPS = {
     open: 'Open-source лицензия',
     content: 'Открытый контент (CC BY 4.0)',
+    custom: 'Особые условия лицензии',
     service: 'Условия сервиса',
     unknown: 'Лицензия неясна',
   };
 
-  function licenseGroup(value) {
+  function licenseGroup(value, licenseInfo) {
+    if (licenseInfo?.kind === 'custom') return 'custom';
     if (/^CC[- ]BY[- ]4\.0$/i.test(String(value || '').trim())) return 'content';
     if (/MIT|Apache|AGPL|GPL|BSD|MPL|CC BY|Open Source License/i.test(value || '')) return 'open';
     if (/уточнить|не указана|не раскрыт/i.test(value || '')) return 'unknown';
@@ -770,7 +772,7 @@
             type: r.type,
             platforms: r.platforms,
             license: r.license,
-            licenseGroup: licenseGroup(r.license),
+            licenseGroup: licenseGroup(r.license, r.licenseInfo),
             trust: r.trust,
             projects: r.projects,
             freshness: r.freshness,
