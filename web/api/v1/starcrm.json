@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse CRM",
-  "catalogVersion": "08219995ac9913b1974f64e06c41caaef316d4cb5ae26ee6c0f3de57305e962a",
+  "catalogVersion": "07b3eb88196ea04060f68109345787dcf8ad35be029929d31420b7188c35e7d0",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 859
+    "items": 871
   },
   "items": [
     {
@@ -36665,6 +36665,894 @@
           "kind": "official-source",
           "label": "Официальный источник",
           "url": "https://www.alibabacloud.com/help/en/model-studio/happywan"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "ideogram-46-dev-open-weights",
+      "title": "Ideogram 4.6 Dev — точечная правка изображения",
+      "url": "https://ideogram.ai/models/4.6-dev/",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Модель на 9,3 млрд параметров редактирует изображения по текстовой инструкции и генерирует их в разрешении до 4096 × 4096. По данным Ideogram, облегчённые веса FP8 и NF4 помещаются на одной видеокарте с 24 ГБ памяти. У облачного режима Precise Edit есть дополнительные компоненты, поэтому его результат не переносится на Dev автоматически.",
+      "useCases": [
+        "Поменять фон или свет на продуктовой фотографии",
+        "Проверить, сохраняются ли лицо, товар и надписи при нескольких последовательных правках"
+      ],
+      "platforms": [
+        "ComfyUI",
+        "Python",
+        "GPU"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Код Apache-2.0. Для весов действует Ideogram 4.6 Non-Commercial Model Agreement. Коммерческое использование разрешено на условиях соглашения при годовой выручке ниже $1 млн с учётом аффилированных лиц. Для предоставления Model Service требуется отдельное письменное соглашение. Готовые изображения можно предоставлять клиенту при соблюдении пункта 2(c).",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Анонс и требования к памяти",
+            "url": "https://ideogram.ai/models/4.6-dev/"
+          },
+          {
+            "kind": "docs",
+            "label": "Карточка модели и веса",
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+          },
+          {
+            "kind": "license",
+            "label": "Лицензия весов, раздел 2",
+            "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "required",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://ideogram.ai/models/4.6-dev/"
+        },
+        {
+          "kind": "docs",
+          "label": "Карточка модели и веса",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия весов, раздел 2",
+          "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "fast-dpdfnet-speech-enhancement",
+      "title": "Fast-DPDFNet — шумодав для речи на CPU",
+      "url": "https://github.com/suyash-singh101/fast-dpdfnet",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Оптимизация DPDFNet для очистки речи короткими блоками по 40–100 мс. По замерам автора на одном ядре x86, обработка одного потока в FP32 ускорилась в 3,1 раза. Максимум 6,4 раза относится к пакету из восьми потоков с INT8. Обработка выполняется локально через ONNX Runtime.",
+      "useCases": [
+        "Очистить озвучку от гула и шума улицы",
+        "Сравнить локальные шумодавы на одинаковом фрагменте речи"
+      ],
+      "platforms": [
+        "Python",
+        "ONNX Runtime",
+        "CPU"
+      ],
+      "license": {
+        "label": "Apache-2.0",
+        "original": "Репозиторий Fast-DPDFNet помечен Apache-2.0. Перед распространением отдельно сверьте лицензию и происхождение используемых весов.",
+        "spdx": "Apache-2.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Репозиторий, таблица замеров и образцы речи",
+            "url": "https://github.com/suyash-singh101/fast-dpdfnet"
+          },
+          {
+            "kind": "license",
+            "label": "Apache-2.0 в репозитории",
+            "url": "https://github.com/suyash-singh101/fast-dpdfnet/blob/main/LICENSE"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://github.com/suyash-singh101/fast-dpdfnet"
+        },
+        {
+          "kind": "license",
+          "label": "Apache-2.0 в репозитории",
+          "url": "https://github.com/suyash-singh101/fast-dpdfnet/blob/main/LICENSE"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "freehand-agent-harness-paper",
+      "title": "FreeHand — исследование минимальной обвязки агентов",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Исследовательская обвязка даёт модели короткое описание среды, терминал и возможность управлять контекстом. В таблице 2 препринта GPT‑6 Astra на OSWorld 2.1 получил 76,2% при $3,96 за задачу против 68,3% при $14,94 в Codex. С менее сильными моделями в отдельном эксперименте результаты менялись в пользу штатной обвязки.",
+      "useCases": [
+        "Спроектировать сравнение двух способов постановки одной задачи",
+        "Отделить влияние модели от влияния инструментов, инструкций и контекста"
+      ],
+      "platforms": [
+        "Web",
+        "Терминал"
+      ],
+      "license": {
+        "label": "Карточка даёт ссылки на исследование. Условия использования кода нужно смотреть в репозитории отдельно.",
+        "original": "Карточка даёт ссылки на исследование. Условия использования кода нужно смотреть в репозитории отдельно.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Страница исследовательского проекта",
+            "url": "https://microsoft.github.io/FreeHand/"
+          },
+          {
+            "kind": "source",
+            "label": "Препринт, таблица 2 и эксперимент с разными классами моделей",
+            "url": "https://arxiv.org/html/2612.02442v1"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "unknown"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://microsoft.github.io/FreeHand/"
+        },
+        {
+          "kind": "source",
+          "label": "Препринт, таблица 2 и эксперимент с разными классами моделей",
+          "url": "https://arxiv.org/html/2612.02442v1"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "homedroid-android-home-server",
+      "title": "Homedroid — домашний сервер из Android",
+      "url": "https://homedroid.seltiv.com/",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Приложение с веб-панелью для Android 8 и новее. Без root телефон можно использовать как файловый сервер, медиатеку Jellyfin или хост для лёгких приложений. Функция Cluster связывает несколько телефонов для управления и переноса приложений и библиотек.",
+      "useCases": [
+        "Открыть маленький сайт в домашней сети",
+        "Организовать резервную копию фото или локальную медиатеку"
+      ],
+      "platforms": [
+        "Android 8+",
+        "Web",
+        "Alpine Linux"
+      ],
+      "license": {
+        "label": "GPL-3.0",
+        "original": "Homedroid распространяется под GPL-3.0. У дополнительных модулей свои лицензии.",
+        "spdx": "GPL-3.0",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Официальная страница и описание модулей",
+            "url": "https://homedroid.seltiv.com/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "self-host"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://homedroid.seltiv.com/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "huggingface-moe-training-handbook",
+      "title": "Hugging Face MoE Training Handbook — обучение смеси экспертов",
+      "url": "https://huggingface.co/spaces/huggingface/moe-blogpost",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Интерактивное руководство Hugging Face по обучению Mixture-of-Experts: устройство экспертов, выбор маршрутизатора, балансировка нагрузки и системы обучения. Русская версия указана как перевод пользователя alesha-pro; полнота перевода и работа всех интерактивных элементов требуют отдельной проверки.",
+      "useCases": [
+        "Разобраться, почему в MoE общих параметров больше, чем активных на токен",
+        "Пройти разбор маршрутизации и балансировки перед проектированием эксперимента"
+      ],
+      "platforms": [
+        "Web",
+        "Hugging Face Spaces"
+      ],
+      "license": {
+        "label": "Для текста, интерактивных элементов и примеров кода сверяйте условия соответствующей версии перед переносом в свою публикацию.",
+        "original": "Для текста, интерактивных элементов и примеров кода сверяйте условия соответствующей версии перед переносом в свою публикацию.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Оригинал Hugging Face",
+            "url": "https://huggingface.co/spaces/huggingface/moe-blogpost"
+          },
+          {
+            "kind": "source",
+            "label": "Русская версия, доступность напрямую не подтверждена",
+            "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru"
+          },
+          {
+            "kind": "source",
+            "label": "Сообщение о переводе и его авторе",
+            "url": "https://mlllm.io/ru/news/4019-hugging-face-perevela-rukovodstvo-po-obucheniyu-moe-na-russkiy/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://huggingface.co/spaces/huggingface/moe-blogpost"
+        },
+        {
+          "kind": "source",
+          "label": "Русская версия, доступность напрямую не подтверждена",
+          "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru"
+        },
+        {
+          "kind": "source",
+          "label": "Сообщение о переводе и его авторе",
+          "url": "https://mlllm.io/ru/news/4019-hugging-face-perevela-rukovodstvo-po-obucheniyu-moe-na-russkiy/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "russianbi-ai-agents-platforms-2026",
+      "title": "Круги Громова — обзор российских платформ ИИ-агентов",
+      "url": "https://russianbi.ru/research/ai-agents/",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Исследование сравнивает 13 российских платформ по 116 критериям в 14 блоках. Среди них работа с документами, развёртывание, интеграции, безопасность и управление агентами. Итоговые проценты показывают, как платформа покрывает критерии авторов, и не измеряют точность ответов на ваших данных.",
+      "useCases": [
+        "Составить короткий список решений под требования заказчика",
+        "Разработать контрольные вопросы для пилота с документами"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": {
+        "label": "Исследование стороннего автора. Ссылайтесь на оригинал и используйте собственные краткие выводы.",
+        "original": "Исследование стороннего автора. Ссылайтесь на оригинал и используйте собственные краткие выводы.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Исследование и методология авторов",
+            "url": "https://russianbi.ru/research/ai-agents/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "unknown",
+        "signup": "unknown",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://russianbi.ru/research/ai-agents/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "sentx-photon-agent-workspace",
+      "title": "SentX Photon — облачная сборка проектов с экспортом файлов",
+      "url": "https://sentx.ai/photon/",
+      "type": "agent",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "SentX заявляет параллельную работу агентов над кодом, дизайном и проверкой проекта. Готовые файлы можно экспортировать. Chrome-расширение работает с сайтами, которым предоставлен доступ, и может читать страницы и заполнять формы.",
+      "useCases": [
+        "Сравнить экспортируемые прототипы лендингов по одному публичному брифу",
+        "Проверить, запускается ли экспортированный проект локально"
+      ],
+      "platforms": [
+        "Web",
+        "Chrome"
+      ],
+      "license": {
+        "label": "Проприетарный сервис. Права на результаты, обработку данных и условия использования проверьте по Terms для нужного сценария.",
+        "original": "Проприетарный сервис. Права на результаты, обработку данных и условия использования проверьте по Terms для нужного сценария.",
+        "spdx": null,
+        "kind": "service-terms",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Страница Photon с описанием экспорта и тарифов",
+            "url": "https://sentx.ai/photon/"
+          },
+          {
+            "kind": "terms",
+            "label": "Условия SentX",
+            "url": "https://sentx.ai/terms/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://sentx.ai/photon/"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия SentX",
+          "url": "https://sentx.ai/terms/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "developer-cli-telemetry-controls",
+      "title": "Телеметрия CLI — где искать настройки каждого инструмента",
+      "url": "https://cli.github.com/telemetry",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "У GitHub CLI, Wrangler, Next.js, Astro, Bun и Vercel CLI разные механизмы управления телеметрией. Например, GitHub CLI поддерживает GH_TELEMETRY=false, Next.js — NEXT_TELEMETRY_DISABLED=1, а в Wrangler статистика и отчёты об ошибках регулируются отдельно.",
+      "useCases": [
+        "Проверить параметры реально используемых CLI",
+        "Сопоставить диагностику ошибок и статистику использования по документации"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": {
+        "label": "Справочная карточка с отсылками к документации разработчиков.",
+        "original": "Справочная карточка с отсылками к документации разработчиков.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "docs",
+            "label": "GitHub CLI telemetry",
+            "url": "https://cli.github.com/telemetry"
+          },
+          {
+            "kind": "docs",
+            "label": "Wrangler: переменные окружения",
+            "url": "https://developers.cloudflare.com/workers/wrangler/system-environment-variables/"
+          },
+          {
+            "kind": "docs",
+            "label": "Next.js Telemetry",
+            "url": "https://nextjs.org/telemetry"
+          },
+          {
+            "kind": "docs",
+            "label": "Astro Telemetry",
+            "url": "https://astro.build/telemetry/"
+          },
+          {
+            "kind": "docs",
+            "label": "Bun: переменные окружения",
+            "url": "https://bun.com/docs/runtime/environment-variables"
+          },
+          {
+            "kind": "docs",
+            "label": "Vercel CLI Telemetry",
+            "url": "https://vercel.com/docs/cli/about-telemetry"
+          },
+          {
+            "kind": "docs",
+            "label": "Claude Code: переменные окружения",
+            "url": "https://code.claude.com/docs/en/env-vars"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "verified",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://cli.github.com/telemetry"
+        },
+        {
+          "kind": "docs",
+          "label": "Wrangler: переменные окружения",
+          "url": "https://developers.cloudflare.com/workers/wrangler/system-environment-variables/"
+        },
+        {
+          "kind": "docs",
+          "label": "Next.js Telemetry",
+          "url": "https://nextjs.org/telemetry"
+        },
+        {
+          "kind": "docs",
+          "label": "Astro Telemetry",
+          "url": "https://astro.build/telemetry/"
+        },
+        {
+          "kind": "docs",
+          "label": "Bun: переменные окружения",
+          "url": "https://bun.com/docs/runtime/environment-variables"
+        },
+        {
+          "kind": "docs",
+          "label": "Vercel CLI Telemetry",
+          "url": "https://vercel.com/docs/cli/about-telemetry"
+        },
+        {
+          "kind": "docs",
+          "label": "Claude Code: переменные окружения",
+          "url": "https://code.claude.com/docs/en/env-vars"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "hermes-local-cloud-llm-six-tasks",
+      "title": "Hermes и LM Studio — шесть сравнений локальных и облачных моделей",
+      "url": "https://www.youtube.com/watch?v=MV8FO1w9fks",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Автор ИИшенки сравнил Gemma 12B и 2B на MacBook M1 с 16 ГБ с Opus 5.5 и облачным Nemotron. Шесть сценариев включали открытые комментарии, чеки, договор, FAQ, выписку и новостной бриф. На каждую задачу было три прогона и эталон. По итогам автора, 12B была конкурентоспособна в четырёх сценариях, а бриф оказался трудным для всех проверенных бесплатных вариантов.",
+      "useCases": [
+        "Составить эталон для рутинной задачи",
+        "Отдельно оценить, сколько фактов модель выдумывает и сколько времени тратит"
+      ],
+      "platforms": [
+        "YouTube",
+        "LM Studio",
+        "Hermes Agent"
+      ],
+      "license": {
+        "label": "Стороннее видео. Используйте ссылку и собственное изложение, не распространяйте запись или расшифровку.",
+        "original": "Стороннее видео. Используйте ссылку и собственное изложение, не распространяйте запись или расшифровку.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Видео, методика — 02:57",
+            "url": "https://www.youtube.com/watch?v=MV8FO1w9fks&t=177s"
+          },
+          {
+            "kind": "source",
+            "label": "Итоги опыта — 11:17",
+            "url": "https://www.youtube.com/watch?v=MV8FO1w9fks&t=677s"
+          },
+          {
+            "kind": "docs",
+            "label": "Hermes: список провайдеров и LM Studio",
+            "url": "https://hermesagent.com/docs/integrations/providers"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=MV8FO1w9fks"
+        },
+        {
+          "kind": "source",
+          "label": "Видео, методика — 02:57",
+          "url": "https://www.youtube.com/watch?v=MV8FO1w9fks&t=177s"
+        },
+        {
+          "kind": "source",
+          "label": "Итоги опыта — 11:17",
+          "url": "https://www.youtube.com/watch?v=MV8FO1w9fks&t=677s"
+        },
+        {
+          "kind": "docs",
+          "label": "Hermes: список провайдеров и LM Studio",
+          "url": "https://hermesagent.com/docs/integrations/providers"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "hermes-independent-review-example",
+      "title": "Hermes: независимая проверка ответа вторым агентом",
+      "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "В ролике Unpuzzl первый агент собирает материал, а второй ищет ошибки и расхождения. Один эпизод показывает, как проверяющий заметил подмену нужных фотографий условным рисунком. В ночном опыте многократные переделки анимации почти исчерпали недельный лимит автора.",
+      "useCases": [
+        "Проверить черновик по исходным ссылкам отдельным проходом",
+        "Ограничить число раундов переделок и передавать спорные пункты на ручную проверку"
+      ],
+      "platforms": [
+        "YouTube",
+        "Агентные инструменты"
+      ],
+      "license": {
+        "label": "Стороннее видео; описание и выводы даны своими словами.",
+        "original": "Стороннее видео; описание и выводы даны своими словами.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Раздел о втором взгляде и проверке — 10:16",
+            "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=616s"
+          },
+          {
+            "kind": "source",
+            "label": "Ночной эксперимент и расход лимита — 13:24",
+            "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=804s"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4"
+        },
+        {
+          "kind": "source",
+          "label": "Раздел о втором взгляде и проверке — 10:16",
+          "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=616s"
+        },
+        {
+          "kind": "source",
+          "label": "Ночной эксперимент и расход лимита — 13:24",
+          "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=804s"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "opencode-omniroute-fallback-video",
+      "title": "OpenCode и OmniRoute — один адрес для нескольких моделей",
+      "url": "https://www.youtube.com/watch?v=V-cH7RsNVks",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "AI Landmark показывает связку OpenCode с шлюзом OmniRoute. Несколько провайдеров доступны через один интерфейс, а шлюз может выбрать запасного при сбое или исчерпании лимита. Заявленные в видео бесплатные квоты относятся к моменту записи; их наличие и фактическую модель нужно проверять отдельно.",
+      "useCases": [
+        "Изучить устройство шлюза и обработку отказов провайдера",
+        "Проверить, видит ли пользователь, что ответила запасная модель"
+      ],
+      "platforms": [
+        "YouTube",
+        "OpenCode",
+        "OmniRoute"
+      ],
+      "license": {
+        "label": "MIT",
+        "original": "Ролик — сторонний материал. OmniRoute публикует код под MIT; условия внешних провайдеров действуют отдельно.",
+        "spdx": "MIT",
+        "kind": "open-source",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Демонстрация OpenCode и OmniRoute",
+            "url": "https://www.youtube.com/watch?v=V-cH7RsNVks"
+          },
+          {
+            "kind": "docs",
+            "label": "OpenCode: поддерживаемые и собственные провайдеры",
+            "url": "https://opencode.ai/docs/providers/"
+          },
+          {
+            "kind": "source",
+            "label": "OmniRoute: исходники и логика резервного маршрута",
+            "url": "https://github.com/cheaper-inference/OmniRoute"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=V-cH7RsNVks"
+        },
+        {
+          "kind": "docs",
+          "label": "OpenCode: поддерживаемые и собственные провайдеры",
+          "url": "https://opencode.ai/docs/providers/"
+        },
+        {
+          "kind": "source",
+          "label": "OmniRoute: исходники и логика резервного маршрута",
+          "url": "https://github.com/cheaper-inference/OmniRoute"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "antigravity-skills-handoff-video",
+      "title": "Antigravity — повторяемый skill, роли агентов и Handoff",
+      "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "addedAt": "2026-12-10",
+      "description": "Никита Велс показывает, как сохранить повторяемый процесс в skill, разделить роли планировщика и исполнителей и перенести длинную задачу через краткий Handoff. Skills и subagents описаны в документации Google. Правило о 50% контекста в ролике — практическая эвристика автора.",
+      "useCases": [
+        "Превратить повторяемый ручной процесс в шаблон с критериями приёмки",
+        "Передать незавершённую задачу с источниками, решениями и следующим шагом"
+      ],
+      "platforms": [
+        "YouTube",
+        "Google Antigravity"
+      ],
+      "license": {
+        "label": "Сторонний ролик; карточка содержит краткий пересказ практик и ссылки на официальную документацию.",
+        "original": "Сторонний ролик; карточка содержит краткий пересказ практик и ссылки на официальную документацию.",
+        "spdx": null,
+        "kind": "custom",
+        "status": "editor-reviewed",
+        "requiresReview": false,
+        "evidence": [
+          {
+            "kind": "source",
+            "label": "Рабочий процесс как skill — 16:40",
+            "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1000s"
+          },
+          {
+            "kind": "source",
+            "label": "Разделение ролей — 24:17",
+            "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1457s"
+          },
+          {
+            "kind": "source",
+            "label": "Контекст и Handoff — 28:00",
+            "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1680s"
+          },
+          {
+            "kind": "docs",
+            "label": "Официальная документация по skills",
+            "url": "https://antigravity.google/docs/skills/"
+          },
+          {
+            "kind": "docs",
+            "label": "Официальная документация по subagents",
+            "url": "https://antigravity.google/docs/subagents/"
+          }
+        ]
+      },
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "decision": "reference",
+      "riskLevel": "low",
+      "projects": [],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo"
+        },
+        {
+          "kind": "source",
+          "label": "Рабочий процесс как skill — 16:40",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1000s"
+        },
+        {
+          "kind": "source",
+          "label": "Разделение ролей — 24:17",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1457s"
+        },
+        {
+          "kind": "source",
+          "label": "Контекст и Handoff — 28:00",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1680s"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальная документация по skills",
+          "url": "https://antigravity.google/docs/skills/"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальная документация по subagents",
+          "url": "https://antigravity.google/docs/subagents/"
         }
       ],
       "actions": {

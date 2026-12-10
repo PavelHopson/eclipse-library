@@ -57226,6 +57226,959 @@
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
       }
+    },
+    {
+      "id": "ideogram-46-dev-open-weights",
+      "url": "https://ideogram.ai/models/4.6-dev/",
+      "title": "Ideogram 4.6 Dev — точечная правка изображения",
+      "type": "model",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Модель на 9,3 млрд параметров редактирует изображения по текстовой инструкции и генерирует их в разрешении до 4096 × 4096. По данным Ideogram, облегчённые веса FP8 и NF4 помещаются на одной видеокарте с 24 ГБ памяти. У облачного режима Precise Edit есть дополнительные компоненты, поэтому его результат не переносится на Dev автоматически.",
+      "useCases": [
+        "Поменять фон или свет на продуктовой фотографии",
+        "Проверить, сохраняются ли лицо, товар и надписи при нескольких последовательных правках"
+      ],
+      "platforms": [
+        "ComfyUI",
+        "Python",
+        "GPU"
+      ],
+      "license": "Код Apache-2.0. Для весов действует Ideogram 4.6 Non-Commercial Model Agreement. Коммерческое использование разрешено на условиях соглашения при годовой выручке ниже $1 млн с учётом аффилированных лиц. Для предоставления Model Service требуется отдельное письменное соглашение. Готовые изображения можно предоставлять клиенту при соблюдении пункта 2(c).",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Анонс и требования к памяти",
+          "url": "https://ideogram.ai/models/4.6-dev/"
+        },
+        {
+          "kind": "docs",
+          "label": "Карточка модели и веса",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия весов, раздел 2",
+          "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/"
+        }
+      ],
+      "pricing": "Веса доступны после принятия условий на Hugging Face. Локальный запуск требует подходящего оборудования.",
+      "access": {
+        "cost": "free",
+        "signup": "required",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Сверены анонс, карточка модели и раздел 2 соглашения. Локального запуска и воспроизведения сравнительного бенчмарка не было.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "До клиентской работы сверьте сценарий использования с разделом 2 лицензии.",
+        "FP8 и NF4 экономят память ценой части качества. Проверяйте результат на своём исходнике."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Возьмите изображение, которое имеете право редактировать.",
+        "Задайте одну точечную правку и сравните с оригиналом зоны, которые должны остаться прежними."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "ideogram-46-dev-open-weights",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Сверены анонс, карточка модели и раздел 2 соглашения. Локального запуска и воспроизведения сравнительного бенчмарка не было.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": "2026-12-09",
+        "sources": [
+          "https://ideogram.ai/models/4.6-dev/",
+          "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "fast-dpdfnet-speech-enhancement",
+      "url": "https://github.com/suyash-singh101/fast-dpdfnet",
+      "title": "Fast-DPDFNet — шумодав для речи на CPU",
+      "type": "tool",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Оптимизация DPDFNet для очистки речи короткими блоками по 40–100 мс. По замерам автора на одном ядре x86, обработка одного потока в FP32 ускорилась в 3,1 раза. Максимум 6,4 раза относится к пакету из восьми потоков с INT8. Обработка выполняется локально через ONNX Runtime.",
+      "useCases": [
+        "Очистить озвучку от гула и шума улицы",
+        "Сравнить локальные шумодавы на одинаковом фрагменте речи"
+      ],
+      "platforms": [
+        "Python",
+        "ONNX Runtime",
+        "CPU"
+      ],
+      "license": "Репозиторий Fast-DPDFNet помечен Apache-2.0. Перед распространением отдельно сверьте лицензию и происхождение используемых весов.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Репозиторий, таблица замеров и образцы речи",
+          "url": "https://github.com/suyash-singh101/fast-dpdfnet"
+        },
+        {
+          "kind": "license",
+          "label": "Apache-2.0 в репозитории",
+          "url": "https://github.com/suyash-singh101/fast-dpdfnet/blob/main/LICENSE"
+        }
+      ],
+      "pricing": "Публичный репозиторий. Для локального запуска нужны CPU, зависимости и выбранный чекпойнт.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "official",
+      "trustReason": "Сверены режимы и аппаратная база замеров в README. Результаты разработчика независимо не воспроизводились.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Показатель для восьми потоков нельзя переносить на одиночный созвон.",
+        "Проверяйте тихие слова, окончания и задержку на своей записи."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Возьмите 30 секунд речи с фоновым шумом.",
+        "Сравните чистоту, разборчивость и время на одном потоке; сохраните оригинал."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "fast-dpdfnet-speech-enhancement",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Сверены режимы и аппаратная база замеров в README. Результаты разработчика независимо не воспроизводились.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://github.com/suyash-singh101/fast-dpdfnet",
+          "https://github.com/suyash-singh101/fast-dpdfnet/blob/main/LICENSE"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "freehand-agent-harness-paper",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "title": "FreeHand — исследование минимальной обвязки агентов",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Исследовательская обвязка даёт модели короткое описание среды, терминал и возможность управлять контекстом. В таблице 2 препринта GPT‑6 Astra на OSWorld 2.1 получил 76,2% при $3,96 за задачу против 68,3% при $14,94 в Codex. С менее сильными моделями в отдельном эксперименте результаты менялись в пользу штатной обвязки.",
+      "useCases": [
+        "Спроектировать сравнение двух способов постановки одной задачи",
+        "Отделить влияние модели от влияния инструментов, инструкций и контекста"
+      ],
+      "platforms": [
+        "Web",
+        "Терминал"
+      ],
+      "license": "Карточка даёт ссылки на исследование. Условия использования кода нужно смотреть в репозитории отдельно.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Страница исследовательского проекта",
+          "url": "https://microsoft.github.io/FreeHand/"
+        },
+        {
+          "kind": "source",
+          "label": "Препринт, таблица 2 и эксперимент с разными классами моделей",
+          "url": "https://arxiv.org/html/2612.02442v1"
+        }
+      ],
+      "pricing": "Статья и таблицы открыты. В экспериментах стоимость считалась по ценам API; расчёт не обещает таких же расходов в других задачах.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "unknown"
+      },
+      "trust": "official",
+      "trustReason": "Сверены статья проекта и таблица 2 препринта. Авторы сравнивают 11 постановок с инструментами создателей моделей; это не число конкурентов.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Вывод ограничен проверенными моделями, бенчмарками и условиями опытов.",
+        "Короткий бриф должен сохранять ограничения доступа и критерии приёмки."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Зафиксируйте модель, начальное состояние, задачу и проверочный тест.",
+        "Сравните короткий и обычный бриф по прохождению теста, времени и числу повторных шагов."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "freehand-agent-harness-paper",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Сверены статья проекта и таблица 2 препринта. Авторы сравнивают 11 постановок с инструментами создателей моделей; это не число конкурентов.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://microsoft.github.io/FreeHand/",
+          "https://arxiv.org/html/2612.02442v1"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "homedroid-android-home-server",
+      "url": "https://homedroid.seltiv.com/",
+      "title": "Homedroid — домашний сервер из Android",
+      "type": "oss",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Приложение с веб-панелью для Android 8 и новее. Без root телефон можно использовать как файловый сервер, медиатеку Jellyfin или хост для лёгких приложений. Функция Cluster связывает несколько телефонов для управления и переноса приложений и библиотек.",
+      "useCases": [
+        "Открыть маленький сайт в домашней сети",
+        "Организовать резервную копию фото или локальную медиатеку"
+      ],
+      "platforms": [
+        "Android 8+",
+        "Web",
+        "Alpine Linux"
+      ],
+      "license": "Homedroid распространяется под GPL-3.0. У дополнительных модулей свои лицензии.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Официальная страница и описание модулей",
+          "url": "https://homedroid.seltiv.com/"
+        }
+      ],
+      "pricing": "Homedroid бесплатен. Подключаемые внешние услуги могут иметь собственные условия.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "self-host"
+      },
+      "trust": "official",
+      "trustReason": "Сверены требования, веб-панель, поддерживаемые модули и описание Cluster. Установку и нагрузку на смартфоне не проверяли.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Доступность зависит от работы Android в фоне, питания и температуры телефона.",
+        "Для внешнего доступа и почты нужны собственные сетевые настройки; домашний интернет может ограничивать порты."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Для пробы выберите запасной телефон и один сервис внутри локальной сети.",
+        "Проверьте доступ после перезапуска, место хранения данных и восстановление копии."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "homedroid-android-home-server",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Сверены требования, веб-панель, поддерживаемые модули и описание Cluster. Установку и нагрузку на смартфоне не проверяли.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://homedroid.seltiv.com/"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "huggingface-moe-training-handbook",
+      "url": "https://huggingface.co/spaces/huggingface/moe-blogpost",
+      "title": "Hugging Face MoE Training Handbook — обучение смеси экспертов",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Интерактивное руководство Hugging Face по обучению Mixture-of-Experts: устройство экспертов, выбор маршрутизатора, балансировка нагрузки и системы обучения. Русская версия указана как перевод пользователя alesha-pro; полнота перевода и работа всех интерактивных элементов требуют отдельной проверки.",
+      "useCases": [
+        "Разобраться, почему в MoE общих параметров больше, чем активных на токен",
+        "Пройти разбор маршрутизации и балансировки перед проектированием эксперимента"
+      ],
+      "platforms": [
+        "Web",
+        "Hugging Face Spaces"
+      ],
+      "license": "Для текста, интерактивных элементов и примеров кода сверяйте условия соответствующей версии перед переносом в свою публикацию.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Оригинал Hugging Face",
+          "url": "https://huggingface.co/spaces/huggingface/moe-blogpost"
+        },
+        {
+          "kind": "source",
+          "label": "Русская версия, доступность напрямую не подтверждена",
+          "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru"
+        },
+        {
+          "kind": "source",
+          "label": "Сообщение о переводе и его авторе",
+          "url": "https://mlllm.io/ru/news/4019-hugging-face-perevela-rukovodstvo-po-obucheniyu-moe-na-russkiy/"
+        }
+      ],
+      "pricing": "Оригинал опубликован в публичном Hugging Face Space.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Подтверждён оригинал. Сведения о переводе найдены в публикации со ссылкой на Space; полнота, число графиков и сносок не сверены.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Бенчмарки и рекомендации по обучению зависят от размера модели, кластера и режима обучения."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Начните с глав про маршрутизацию и балансировку.",
+        "Объясните на одном примере, что произойдёт при перегрузке одного эксперта."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "huggingface-moe-training-handbook",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Подтверждён оригинал. Сведения о переводе найдены в публикации со ссылкой на Space; полнота, число графиков и сносок не сверены.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://huggingface.co/spaces/huggingface/moe-blogpost",
+          "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru",
+          "https://mlllm.io/ru/news/4019-hugging-face-perevela-rukovodstvo-po-obucheniyu-moe-na-russkiy/"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "russianbi-ai-agents-platforms-2026",
+      "url": "https://russianbi.ru/research/ai-agents/",
+      "title": "Круги Громова — обзор российских платформ ИИ-агентов",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Исследование сравнивает 13 российских платформ по 116 критериям в 14 блоках. Среди них работа с документами, развёртывание, интеграции, безопасность и управление агентами. Итоговые проценты показывают, как платформа покрывает критерии авторов, и не измеряют точность ответов на ваших данных.",
+      "useCases": [
+        "Составить короткий список решений под требования заказчика",
+        "Разработать контрольные вопросы для пилота с документами"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "license": "Исследование стороннего автора. Ссылайтесь на оригинал и используйте собственные краткие выводы.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Исследование и методология авторов",
+          "url": "https://russianbi.ru/research/ai-agents/"
+        }
+      ],
+      "pricing": "Методология доступна на странице исследования. Тарифы платформ и доступ к полной версии отчёта проверяйте у владельцев.",
+      "access": {
+        "cost": "unknown",
+        "signup": "unknown",
+        "runtime": "cloud"
+      },
+      "trust": "official",
+      "trustReason": "Подтверждены 13 платформ, 116 критериев и 14 блоков по странице авторов. Старый адрес из пересланного поста не открылся.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Веса критериев отражают методику исследования. Качество на сценарии заказчика подтверждает пилот."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Выберите обязательные требования: где лежат данные, кто получает доступ, как проверяются источники ответов.",
+        "Сравните два кандидата на одинаковом наборе документов и вопросов."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "russianbi-ai-agents-platforms-2026",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Подтверждены 13 платформ, 116 критериев и 14 блоков по странице авторов. Старый адрес из пересланного поста не открылся.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://russianbi.ru/research/ai-agents/"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "sentx-photon-agent-workspace",
+      "url": "https://sentx.ai/photon/",
+      "title": "SentX Photon — облачная сборка проектов с экспортом файлов",
+      "type": "agent",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "SentX заявляет параллельную работу агентов над кодом, дизайном и проверкой проекта. Готовые файлы можно экспортировать. Chrome-расширение работает с сайтами, которым предоставлен доступ, и может читать страницы и заполнять формы.",
+      "useCases": [
+        "Сравнить экспортируемые прототипы лендингов по одному публичному брифу",
+        "Проверить, запускается ли экспортированный проект локально"
+      ],
+      "platforms": [
+        "Web",
+        "Chrome"
+      ],
+      "license": "Проприетарный сервис. Права на результаты, обработку данных и условия использования проверьте по Terms для нужного сценария.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Страница Photon с описанием экспорта и тарифов",
+          "url": "https://sentx.ai/photon/"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия SentX",
+          "url": "https://sentx.ai/terms/"
+        }
+      ],
+      "pricing": "На дату проверки поставщик указывает семидневный пробный доступ и тарифы от $20 в месяц. Генерация сверх включённых лимитов оплачивается отдельно.",
+      "access": {
+        "cost": "freemium",
+        "signup": "required",
+        "runtime": "cloud"
+      },
+      "trust": "caution",
+      "trustReason": "Прочитаны публичное описание и условия. Реальный экспорт, заявленное качество и работа с браузером не проверялись.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Расширение получает доступ к разрешённым сайтам. Для пробы подойдёт публичный бриф без рабочих аккаунтов и файлов клиентов.",
+        "Перед платным запуском уточните лимиты и условия списания."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Дайте короткий публичный бриф и получите файлы.",
+        "Откройте их локально и проверьте, можно ли править и собирать проект без зависимости от кабинета."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "sentx-photon-agent-workspace",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Прочитаны публичное описание и условия. Реальный экспорт, заявленное качество и работа с браузером не проверялись.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://sentx.ai/photon/",
+          "https://sentx.ai/terms/"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "developer-cli-telemetry-controls",
+      "url": "https://cli.github.com/telemetry",
+      "title": "Телеметрия CLI — где искать настройки каждого инструмента",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "У GitHub CLI, Wrangler, Next.js, Astro, Bun и Vercel CLI разные механизмы управления телеметрией. Например, GitHub CLI поддерживает GH_TELEMETRY=false, Next.js — NEXT_TELEMETRY_DISABLED=1, а в Wrangler статистика и отчёты об ошибках регулируются отдельно.",
+      "useCases": [
+        "Проверить параметры реально используемых CLI",
+        "Сопоставить диагностику ошибок и статистику использования по документации"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Справочная карточка с отсылками к документации разработчиков.",
+      "licenseEvidence": [
+        {
+          "kind": "docs",
+          "label": "GitHub CLI telemetry",
+          "url": "https://cli.github.com/telemetry"
+        },
+        {
+          "kind": "docs",
+          "label": "Wrangler: переменные окружения",
+          "url": "https://developers.cloudflare.com/workers/wrangler/system-environment-variables/"
+        },
+        {
+          "kind": "docs",
+          "label": "Next.js Telemetry",
+          "url": "https://nextjs.org/telemetry"
+        },
+        {
+          "kind": "docs",
+          "label": "Astro Telemetry",
+          "url": "https://astro.build/telemetry/"
+        },
+        {
+          "kind": "docs",
+          "label": "Bun: переменные окружения",
+          "url": "https://bun.com/docs/runtime/environment-variables"
+        },
+        {
+          "kind": "docs",
+          "label": "Vercel CLI Telemetry",
+          "url": "https://vercel.com/docs/cli/about-telemetry"
+        },
+        {
+          "kind": "docs",
+          "label": "Claude Code: переменные окружения",
+          "url": "https://code.claude.com/docs/en/env-vars"
+        }
+      ],
+      "pricing": "Публичная документация.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "local"
+      },
+      "trust": "verified",
+      "trustReason": "Сверены официальные справки. Параметры относятся к отдельным инструментам и не применялись в рабочей среде.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "У расширений, облачных запросов и отчётов об ошибках могут быть самостоятельные настройки."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Проверьте версии и выберите только используемые инструменты.",
+        "Сверьте описание опции и способ проверки, затем проверяйте изменения в отдельной сессии."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "developer-cli-telemetry-controls",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Сверены официальные справки. Параметры относятся к отдельным инструментам и не применялись в рабочей среде.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://cli.github.com/telemetry",
+          "https://developers.cloudflare.com/workers/wrangler/system-environment-variables/",
+          "https://nextjs.org/telemetry",
+          "https://astro.build/telemetry/",
+          "https://bun.com/docs/runtime/environment-variables",
+          "https://vercel.com/docs/cli/about-telemetry",
+          "https://code.claude.com/docs/en/env-vars"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "hermes-local-cloud-llm-six-tasks",
+      "url": "https://www.youtube.com/watch?v=MV8FO1w9fks",
+      "title": "Hermes и LM Studio — шесть сравнений локальных и облачных моделей",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Автор ИИшенки сравнил Gemma 12B и 2B на MacBook M1 с 16 ГБ с Opus 5.5 и облачным Nemotron. Шесть сценариев включали открытые комментарии, чеки, договор, FAQ, выписку и новостной бриф. На каждую задачу было три прогона и эталон. По итогам автора, 12B была конкурентоспособна в четырёх сценариях, а бриф оказался трудным для всех проверенных бесплатных вариантов.",
+      "useCases": [
+        "Составить эталон для рутинной задачи",
+        "Отдельно оценить, сколько фактов модель выдумывает и сколько времени тратит"
+      ],
+      "platforms": [
+        "YouTube",
+        "LM Studio",
+        "Hermes Agent"
+      ],
+      "license": "Стороннее видео. Используйте ссылку и собственное изложение, не распространяйте запись или расшифровку.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Видео, методика — 02:57",
+          "url": "https://www.youtube.com/watch?v=MV8FO1w9fks&t=177s"
+        },
+        {
+          "kind": "source",
+          "label": "Итоги опыта — 11:17",
+          "url": "https://www.youtube.com/watch?v=MV8FO1w9fks&t=677s"
+        },
+        {
+          "kind": "docs",
+          "label": "Hermes: список провайдеров и LM Studio",
+          "url": "https://hermesagent.com/docs/integrations/providers"
+        }
+      ],
+      "pricing": "Видео открыто. У облачных провайдеров и дополнительных материалов автора собственные условия.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "trustReason": "Изучена расшифровка автора и документация подключения. Не проверялись закрытые файлы курса и результаты на другом оборудовании.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Шесть задач одного автора не дают общего рейтинга моделей.",
+        "Локальная модель не делает внешний поиск или облачные инструменты локальными."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Соберите публичные или синтетические данные с заранее известными ответами и несколькими вопросами без ответа.",
+        "Прогоните каждый вариант три раза и отдельно отметьте неверные ответы, догадки и задержку."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "hermes-local-cloud-llm-six-tasks",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Изучена расшифровка автора и документация подключения. Не проверялись закрытые файлы курса и результаты на другом оборудовании.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": "2026-11-14",
+        "sources": [
+          "https://www.youtube.com/watch?v=MV8FO1w9fks",
+          "https://www.youtube.com/watch?v=MV8FO1w9fks&t=177s",
+          "https://www.youtube.com/watch?v=MV8FO1w9fks&t=677s",
+          "https://hermesagent.com/docs/integrations/providers"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "hermes-independent-review-example",
+      "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4",
+      "title": "Hermes: независимая проверка ответа вторым агентом",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "В ролике Unpuzzl первый агент собирает материал, а второй ищет ошибки и расхождения. Один эпизод показывает, как проверяющий заметил подмену нужных фотографий условным рисунком. В ночном опыте многократные переделки анимации почти исчерпали недельный лимит автора.",
+      "useCases": [
+        "Проверить черновик по исходным ссылкам отдельным проходом",
+        "Ограничить число раундов переделок и передавать спорные пункты на ручную проверку"
+      ],
+      "platforms": [
+        "YouTube",
+        "Агентные инструменты"
+      ],
+      "license": "Стороннее видео; описание и выводы даны своими словами.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Раздел о втором взгляде и проверке — 10:16",
+          "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=616s"
+        },
+        {
+          "kind": "source",
+          "label": "Ночной эксперимент и расход лимита — 13:24",
+          "url": "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=804s"
+        }
+      ],
+      "pricing": "Видео открыто, а упомянутые подписки и лимиты относятся к опыту автора.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "trustReason": "Проверены соответствующие фрагменты расшифровки. Связку и заявления о сторонних подписках мы не воспроизводили.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Совпадение ответов двух моделей не заменяет проверку по источнику.",
+        "Без лимита итераций стоимость и задержка могут быстро вырасти."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Дайте проверяющему исходную задачу, черновик и список допустимых источников.",
+        "Попросите перечислить только ошибки с подтверждениями и остановиться после одного прохода."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "hermes-independent-review-example",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Проверены соответствующие фрагменты расшифровки. Связку и заявления о сторонних подписках мы не воспроизводили.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": "2026-11-12",
+        "sources": [
+          "https://www.youtube.com/watch?v=_dJv-WzsEy4",
+          "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=616s",
+          "https://www.youtube.com/watch?v=_dJv-WzsEy4&t=804s"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "opencode-omniroute-fallback-video",
+      "url": "https://www.youtube.com/watch?v=V-cH7RsNVks",
+      "title": "OpenCode и OmniRoute — один адрес для нескольких моделей",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "AI Landmark показывает связку OpenCode с шлюзом OmniRoute. Несколько провайдеров доступны через один интерфейс, а шлюз может выбрать запасного при сбое или исчерпании лимита. Заявленные в видео бесплатные квоты относятся к моменту записи; их наличие и фактическую модель нужно проверять отдельно.",
+      "useCases": [
+        "Изучить устройство шлюза и обработку отказов провайдера",
+        "Проверить, видит ли пользователь, что ответила запасная модель"
+      ],
+      "platforms": [
+        "YouTube",
+        "OpenCode",
+        "OmniRoute"
+      ],
+      "license": "Ролик — сторонний материал. OmniRoute публикует код под MIT; условия внешних провайдеров действуют отдельно.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Демонстрация OpenCode и OmniRoute",
+          "url": "https://www.youtube.com/watch?v=V-cH7RsNVks"
+        },
+        {
+          "kind": "docs",
+          "label": "OpenCode: поддерживаемые и собственные провайдеры",
+          "url": "https://opencode.ai/docs/providers/"
+        },
+        {
+          "kind": "source",
+          "label": "OmniRoute: исходники и логика резервного маршрута",
+          "url": "https://github.com/cheaper-inference/OmniRoute"
+        }
+      ],
+      "pricing": "Видео и исходники открыты. У каждой модели и внешнего поставщика свои квоты, цена и правила обработки запросов.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "trustReason": "Изучены расшифровка, документация провайдеров OpenCode и репозиторий OmniRoute. Квоты, продавцы ключей и реальный трафик не проверялись.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "medium",
+      "risks": [
+        "Шлюз может перевести запрос к другому поставщику данных и на модель с иным качеством или ценой.",
+        "Для пилота используйте разрешённые источники ключей и журнал фактических маршрутов."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Прочитайте демо установки и первого запроса с 16:27.",
+        "На макете проверьте отказ основного маршрута и фиксируйте, какая модель вернула результат."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "opencode-omniroute-fallback-video",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Изучены расшифровка, документация провайдеров OpenCode и репозиторий OmniRoute. Квоты, продавцы ключей и реальный трафик не проверялись.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": "2026-11-13",
+        "sources": [
+          "https://www.youtube.com/watch?v=V-cH7RsNVks",
+          "https://opencode.ai/docs/providers/",
+          "https://github.com/cheaper-inference/OmniRoute"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "antigravity-skills-handoff-video",
+      "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo",
+      "title": "Antigravity — повторяемый skill, роли агентов и Handoff",
+      "type": "learn",
+      "category": "Подборка Eclipse",
+      "subcategory": "Подборка Eclipse (декабрь 2026)",
+      "simpleDescription": "Никита Велс показывает, как сохранить повторяемый процесс в skill, разделить роли планировщика и исполнителей и перенести длинную задачу через краткий Handoff. Skills и subagents описаны в документации Google. Правило о 50% контекста в ролике — практическая эвристика автора.",
+      "useCases": [
+        "Превратить повторяемый ручной процесс в шаблон с критериями приёмки",
+        "Передать незавершённую задачу с источниками, решениями и следующим шагом"
+      ],
+      "platforms": [
+        "YouTube",
+        "Google Antigravity"
+      ],
+      "license": "Сторонний ролик; карточка содержит краткий пересказ практик и ссылки на официальную документацию.",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Рабочий процесс как skill — 16:40",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1000s"
+        },
+        {
+          "kind": "source",
+          "label": "Разделение ролей — 24:17",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1457s"
+        },
+        {
+          "kind": "source",
+          "label": "Контекст и Handoff — 28:00",
+          "url": "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1680s"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальная документация по skills",
+          "url": "https://antigravity.google/docs/skills/"
+        },
+        {
+          "kind": "docs",
+          "label": "Официальная документация по subagents",
+          "url": "https://antigravity.google/docs/subagents/"
+        }
+      ],
+      "pricing": "Видео доступно открыто. У Antigravity и моделей свои условия доступа и лимиты.",
+      "access": {
+        "cost": "free",
+        "signup": "none",
+        "runtime": "hybrid"
+      },
+      "trust": "community",
+      "trustReason": "Изучены описание и расшифровка указанных глав. Проверены официальные справки по skills и subagents. Сторонние загрузки из ролика не использовались.",
+      "projects": [],
+      "decision": "reference",
+      "riskLevel": "low",
+      "risks": [
+        "Разбиение задачи оправдано, если части независимы и у каждой есть проверяемый результат.",
+        "Перед подключением стороннего skill прочитайте его инструкции и скрипты."
+      ],
+      "verifiedAt": "2026-12-10",
+      "addedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "В Handoff запишите цель, готовые результаты, источники, нерешённое и одну следующую проверку.",
+        "Откройте новую сессию и проверьте, может ли она продолжить по этой записи."
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "antigravity-skills-handoff-video",
+        "category": "Подборка Eclipse",
+        "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "verification": {
+        "scope": "Изучены описание и расшифровка указанных глав. Проверены официальные справки по skills и subagents. Сторонние загрузки из ролика не использовались.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": "2026-12-06",
+        "sources": [
+          "https://www.youtube.com/watch?v=VsvbrFdXZwo",
+          "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1000s",
+          "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1457s",
+          "https://www.youtube.com/watch?v=VsvbrFdXZwo&t=1680s",
+          "https://antigravity.google/docs/skills/",
+          "https://antigravity.google/docs/subagents/"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-12-10",
+          "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
     }
   ]
 }
