@@ -58,7 +58,7 @@
     const meta = el('div', 'card-meta');
     meta.appendChild(el('span', 'meta-chip', esc(runtime[resource.runtime] || runtime.unknown)));
     meta.appendChild(el('span', 'meta-chip meta-price', esc(cost[resource.cost] || cost.unknown)));
-    const license = el('span', 'meta-chip', esc(licenseGroups[licenseGroup(resource.license)]));
+    const license = el('span', 'meta-chip', esc(licenseGroups[licenseGroup(resource.license, resource.licenseInfo)]));
     license.title = `Точные условия: ${resource.license}`;
     meta.appendChild(license);
     const risk = el('span', 'meta-chip', esc('Риск: ' + (risks[resource.riskLevel] || risks.medium)));

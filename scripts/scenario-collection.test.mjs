@@ -45,13 +45,16 @@ test('Scenario is searchable and all generated views retain its evidence', () =>
   assert.ok(exported.items.some((item) => item.id === id));
 });
 
-test('CC BY content is not labelled as service terms or software in the card filter', () => {
+test('card filter preserves content and custom model license groups', () => {
   const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
-  const fn = app.match(/function licenseGroup\(value\) \{[\s\S]*?\n  \}/)?.[0];
+  const fn = app.match(/function licenseGroup\(value, licenseInfo\) \{[\s\S]*?\n  \}/)?.[0];
   assert.ok(fn);
-  const context = {};
+  const ideogram = read('web/catalog-index.json').items.find((item) => item.id === 'ideogram-46-dev-open-weights');
+  assert.ok(ideogram);
+  const context = { ideogram };
   vm.createContext(context);
-  vm.runInContext(fn + '; result = [licenseGroup("CC-BY-4.0"), licenseGroup("CC BY 4.0"), licenseGroup("MIT"), licenseGroup("Условия сервиса")]', context);
-  assert.deepEqual(Array.from(context.result), ['content', 'content', 'open', 'service']);
+  vm.runInContext(fn + '; result = [licenseGroup("CC-BY-4.0"), licenseGroup("CC BY 4.0"), licenseGroup("MIT"), licenseGroup("Условия сервиса"), licenseGroup(ideogram.license, ideogram.licenseInfo)]', context);
+  assert.deepEqual(Array.from(context.result), ['content', 'content', 'open', 'service', 'custom']);
   assert.match(app, /content: 'Открытый контент \(CC BY 4\.0\)'/);
+  assert.match(app, /custom: 'Особые условия лицензии'/);
 });
