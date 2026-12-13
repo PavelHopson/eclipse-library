@@ -15,6 +15,7 @@
   const PROJECTS_URL = 'projects.json?v=1';
   const PAGE_SIZE = 36;
   const FAVORITES_KEY = 'eclipse-library:favorites:v1';
+  const MAX_FAVORITES = 500;
   const WORKFLOW_KEY = 'eclipse-library:workflow:v1';
   const RECENT_KEY = 'eclipse-library:recent:v1';
   const LAYOUT_KEY = 'eclipse-library:layout:v1';
@@ -128,7 +129,8 @@
   let itemRequestToken = 0;
   let catalogTotals = { all: 0, verified: 0, inferred: 0, licenseReviewRequired: 0, agentSafe: 0 };
   let structuredItems = [];
-  let guidesManifest = [];
+  let guideRequestToken = 0;
+  let guideCount = 0;
   let linkHealthByUrl = new Map();
   let linkHealthSnapshot = null;
   let githubMetadataByRepo = new Map();
@@ -139,8 +141,10 @@
   let projects = [];
   let projectStatus = '';
   let currentView = 'catalog';
-  let favorites = loadFavorites();
-  let workflowState = workflowRuntime.load(localStorage, WORKFLOW_KEY);
+  const favorites = loadFavorites();
+  let workflowState;
+  try { workflowState = workflowRuntime.load(localStorage, WORKFLOW_KEY); }
+  catch { workflowState = workflowRuntime.empty(); }
   let recentKeys = loadRecent();
   const compareKeys = new Set();
   let feedbackTimer = 0;
@@ -154,7 +158,7 @@
   function loadFavorites() {
     try {
       const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
-      return new Set(Array.isArray(stored) ? stored.filter((value) => typeof value === 'string' && /^https?:\/\//.test(value)).slice(0, 500) : []);
+      return new Set(Array.isArray(stored) ? stored.filter((value) => typeof value === 'string' && /^https?:\/\//.test(value)).slice(0, MAX_FAVORITES) : []);
     } catch (error) { return new Set(); }
   }
 
@@ -176,39 +180,23 @@
   function loadRecent() {
     try {
       const stored = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-      return Array.isArray(stored) ? stored.filter((value) => typeof value === 'string' && /^https?:\/\//.test(value)).slice(0, 8) : [];
+      return Array.isArray(stored) ? [...new Set(stored.filter((value) => typeof value === 'string' && /^https?:\/\//.test(value)))].slice(0, 8) : [];
     } catch (error) { return []; }
   }
 
   function persistFavorites() {
-    try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); }
-    catch (error) { showFeedback('Не удалось сохранить выбор в этом браузере.'); }
+    try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); return true; }
+    catch { showFeedback('Не удалось сохранить избранное. Изменение действует до перезагрузки.'); return false; }
   }
 
-  function pruneFavorites() {
-    const valid = new Set(cards.map((card) => card.favoriteKey));
-    const next = new Set([...favorites].filter((key) => valid.has(key)));
-    if (next.size === favorites.size) return;
-    favorites = next;
-    try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch (error) {}
+  // A rollback or a partial catalogue must not erase a user's notes or saved links.
+  function visibleFavoriteCount() {
+    return [...favorites].filter((key) => detailsByUrl.has(key)).length;
   }
 
-  function pruneRecent() {
-    const valid = new Set(cards.map((card) => card.favoriteKey));
-    const next = recentKeys.filter((key, index) => valid.has(key) && recentKeys.indexOf(key) === index).slice(0, 8);
-    if (next.length === recentKeys.length) return;
-    recentKeys = next;
-    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentKeys)); } catch (error) {}
-  }
-
-  function pruneWorkflow() {
-    const valid = new Set(cards.map((card) => card.favoriteKey));
-    const next = workflowRuntime.empty();
-    workflowRuntime.entries(workflowState).forEach(({ key, status, note, updatedAt }) => {
-      if (valid.has(key)) next.items[key] = { status, note, updatedAt };
-    });
-    workflowState = next;
-    try { workflowState = workflowRuntime.save(localStorage, WORKFLOW_KEY, workflowState); } catch (error) {}
+  function visibleWorkflowCounts() {
+    const items = Object.fromEntries(Object.entries(workflowState.items).filter(([key]) => detailsByUrl.has(key)));
+    return workflowRuntime.counts({ ...workflowState, items });
   }
 
   function favoriteButton(resource, wide = false) {
@@ -257,9 +245,16 @@
     return label;
   }
 
-  function persistWorkflow() {
-    try { workflowState = workflowRuntime.save(localStorage, WORKFLOW_KEY, workflowState); }
-    catch (error) { showFeedback('Не удалось сохранить рабочий статус в этом браузере.'); }
+  function persistWorkflow(key, patch) {
+    if (!workflowState.items[key] && (patch.status || patch.note)
+        && Object.keys(workflowState.items).length >= workflowRuntime.MAX_ITEMS) {
+      showFeedback('Достигнут лимит заметок и статусов. Освободите место перед сохранением.');
+      return false;
+    }
+    const next = workflowRuntime.update(workflowState, key, patch);
+    workflowState = next;
+    try { workflowState = workflowRuntime.save(localStorage, WORKFLOW_KEY, next); return true; }
+    catch { showFeedback('Не удалось сохранить изменения. Они доступны до перезагрузки.'); return false; }
   }
 
   function updateWorkflowUI() {
@@ -272,11 +267,11 @@
 
   function setWorkflowStatus(key, status, title) {
     if (!cards.some((card) => card.favoriteKey === key)) return;
-    workflowState = workflowRuntime.update(workflowState, key, { status });
-    persistWorkflow();
-    if (activeWorkflowStatus && workflowRuntime.counts(workflowState)[activeWorkflowStatus] === 0) activeWorkflowStatus = '';
+    const persisted = persistWorkflow(key, { status });
+    if (activeWorkflowStatus && visibleWorkflowCounts()[activeWorkflowStatus] === 0) activeWorkflowStatus = '';
     updateWorkflowUI();
     applyFilters(false);
+    if (!persisted) return;
     showFeedback(status ? `«${title}»: ${workflowStatusLabel(status)}.` : `Рабочий статус «${title}» очищен.`);
   }
 
@@ -284,10 +279,10 @@
     if (!cards.some((card) => card.favoriteKey === key)) return;
     const current = workflowRuntime.get(workflowState, key);
     const clean = typeof note === 'string' ? note.trim() : '';
-    workflowState = workflowRuntime.update(workflowState, key, { note: clean, status: current.status || (clean ? 'backlog' : '') });
-    persistWorkflow();
+    const persisted = persistWorkflow(key, { note: clean, status: current.status || (clean ? 'backlog' : '') });
     updateWorkflowUI();
     applyFilters(false);
+    if (!persisted) return;
     showFeedback(clean ? `Заметка к «${title}» сохранена на этом устройстве.` : `Заметка к «${title}» очищена.`);
   }
 
@@ -301,13 +296,14 @@
       if (label) label.textContent = saved ? 'Сохранено' : 'В избранное';
     });
     const toggle = $('#savedToggle');
+    const savedCount = visibleFavoriteCount();
     if (toggle) {
       toggle.classList.toggle('active', activeFavorites);
       toggle.setAttribute('aria-pressed', String(activeFavorites));
-      toggle.disabled = favorites.size === 0 && !activeFavorites;
+      toggle.disabled = savedCount === 0 && !activeFavorites;
     }
     const count = $('#savedCount');
-    if (count) count.textContent = String(favorites.size);
+    if (count) count.textContent = String(savedCount);
     renderPersonalPanel();
   }
 
@@ -323,12 +319,13 @@
     if (!panel) return;
     const recent = recentKeys.map((key) => cards.find((card) => card.favoriteKey === key)).filter(Boolean);
     const workflowEntries = workflowRuntime.entries(workflowState).map((entry) => ({ ...entry, card: cards.find((card) => card.favoriteKey === entry.key) })).filter((entry) => entry.card);
-    panel.hidden = recent.length === 0 && favorites.size === 0 && workflowEntries.length === 0;
-    $('#personalSavedCount').textContent = String(favorites.size);
-    $('#personalSaved').disabled = favorites.size === 0;
+    const savedCount = visibleFavoriteCount();
+    panel.hidden = recent.length === 0 && savedCount === 0 && workflowEntries.length === 0;
+    $('#personalSavedCount').textContent = String(savedCount);
+    $('#personalSaved').disabled = savedCount === 0;
     $('#personalRecentCount').textContent = String(recent.length);
     $('#clearRecent').hidden = recent.length === 0;
-    const counts = workflowRuntime.counts(workflowState);
+    const counts = visibleWorkflowCounts();
     const summary = $('#workflowSummary');
     summary.hidden = workflowEntries.length === 0;
     summary.innerHTML = workflowRuntime.STATUSES.filter(({ id }) => counts[id] > 0).map(({ id, label }) =>
@@ -347,10 +344,15 @@
   function toggleFavorite(key, title) {
     if (!cards.some((card) => card.favoriteKey === key)) return;
     const saved = favorites.has(key);
+    if (!saved && favorites.size >= MAX_FAVORITES) {
+      showFeedback('Избранное заполнено. Уберите один материал перед добавлением.');
+      return;
+    }
     if (saved) favorites.delete(key); else favorites.add(key);
-    persistFavorites();
+    const persisted = persistFavorites();
     updateFavoritesUI();
     applyFilters(false);
+    if (!persisted) return;
     showFeedback(saved ? `«${title}» убрано из избранного.` : `«${title}» сохранено на этом устройстве.`);
   }
 
@@ -565,20 +567,40 @@
     return (hash >>> 0) % DETAIL_SHARD_COUNT;
   }
 
+  // Keep the timeout active while the response body is being read, too.
+  async function readLibraryFile(url, format = 'json', timeout = 15000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(url, { cache: 'no-cache', signal: controller.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (format === 'json') return await response.json();
+      const text = await response.text();
+      if (!text.trim() || /^\s*<(?:!doctype\s+html|html\b)/i.test(text)) throw new Error('Guide unavailable');
+      return text;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function loadFullDetail(id) {
     if (fullDetailsById.has(id)) return fullDetailsById.get(id);
     const shard = detailShardForId(id).toString(16).padStart(2, '0');
     if (!detailShardPromises.has(shard)) {
       const version = encodeURIComponent(catalogSourceHash.slice(0, 12) || '1');
-      const request = fetch(DETAIL_BASE_URL + shard + '.json?v=' + version, { cache: 'no-cache' })
-        .then(async (response) => {
-          if (!response.ok) throw new Error('catalog detail ' + shard + ': HTTP ' + response.status);
-          const payload = await response.json();
+      const request = readLibraryFile(DETAIL_BASE_URL + shard + '.json?v=' + version)
+        .then((payload) => {
+          if (payload?.sourceHash !== catalogSourceHash && /^[a-f0-9]{64}$/.test(payload?.sourceHash)) {
+            throw new Error('CATALOG_VERSION_CHANGED');
+          }
           if (
             payload?.schemaVersion !== 1
             || payload?.shard !== shard
             || payload?.sourceHash !== catalogSourceHash
             || !Array.isArray(payload.items)
+            || !payload.items.every((item) => typeof item?.id === 'string' && item.access
+              && detailShardForId(item.id).toString(16).padStart(2, '0') === shard)
+            || !payload.items.some((item) => item.id === id)
           ) throw new Error('catalog detail ' + shard + ' имеет неверный формат');
           payload.items.forEach((item) => fullDetailsById.set(item.id, item));
         })
@@ -590,7 +612,10 @@
     }
     await detailShardPromises.get(shard);
     const detail = fullDetailsById.get(id);
-    if (!detail) throw new Error('Полный анализ ' + id + ' не найден');
+    if (!detail) {
+      detailShardPromises.delete(shard);
+      throw new Error('Полный анализ ' + id + ' не найден');
+    }
     return detail;
   }
 
@@ -791,6 +816,7 @@
       results.appendChild(section);
     });
     renderSideNav(navEntries);
+    if (guideCount) renderGuideLinks(guideCount);
     const catBrowserCount = $('#catBrowserCount');
     if (catBrowserCount) catBrowserCount.textContent = `${cats.length} разделов`;
 
@@ -806,9 +832,6 @@
     editorialRuntime.renderEditorialRecent({
       cards, $, el, esc, escAttr, formatAddedAt, decisions: DECISIONS, risks: RISK,
     });
-    pruneFavorites();
-    pruneRecent();
-    pruneWorkflow();
     updateFavoritesUI();
     updateWorkflowUI();
     updateCompareUI();
@@ -1070,7 +1093,7 @@
     activeFreshness = selectHasValue('#freshnessFilter', params.get('freshness'));
     activeRepositoryState = selectHasValue('#repositoryFilter', params.get('repo'));
     activeSort = ['recommended', 'trust', 'freshness', 'title'].includes(sort) ? sort : 'catalog';
-    query = (params.get('q') || '').trim().slice(0, 160);
+    query = (search.value || params.get('q') || '').trim().slice(0, 160);
     search.value = query;
     const heroSearch = $('#heroSearch');
     if (heroSearch) heroSearch.value = query;
@@ -1253,7 +1276,7 @@
       const costReason = activeCost === 'free-start' ? 'Можно начать бесплатно' : COST[activeCost] || '';
       const runtimeReason = activeRuntime === 'local-start' ? 'На своём устройстве или сервере' : RUNTIME[activeRuntime] || '';
       const reason = q || TASK_ROUTES[activeTask]?.label || TOPIC_ROUTES[activeTopic]?.title || (activeWorkflowStatus ? workflowStatusLabel(activeWorkflowStatus) : '') || costReason || (SIGNUP[activeSignup] || '') || runtimeReason || activeProject || activePlatform || (LICENSE_GROUPS[activeLicense] || '') || (FRESHNESS[activeFreshness] || '') || (REPOSITORY_STATE[activeRepositoryState] || '') || (TRUST[activeTrust] || '') || (TYPE_GROUPS[activeType]?.label || '');
-      $('#emptyMessage').textContent = activeFavorites && favorites.size === 0
+      $('#emptyMessage').textContent = activeFavorites && visibleFavoriteCount() === 0
         ? 'В избранном пока пусто. Сохраните нужный материал кнопкой-закладкой на карточке.'
         : `По выбранным условиям ничего не найдено${reason ? `: ${reason}` : '.'}`;
     }
@@ -1594,20 +1617,25 @@
     });
     update();
     if (activeTopic) band.hidden = activeTopic !== 'courses';
+    guideCount = guides.length;
+    renderGuideLinks(guideCount);
+  }
 
+  // The catalogue can finish (or retry) after the guide directory is ready.
+  function renderGuideLinks(count) {
     const nav = $('#nav');
     if (nav && !$('#navGuides')) {
       const a = el('a'); a.id = 'navGuides'; a.href = '#guidesFeat';
       a.className = 'nav-pinned';
-      a.dataset.navText = `курсы и гайды ${guides.length}`.toLowerCase();
-      a.innerHTML = `<span class="ico" aria-hidden="true">G</span><span class="label">Курсы и гайды</span><span class="cnt">${guides.length}</span>`;
+      a.dataset.navText = `курсы и гайды ${count}`;
+      a.innerHTML = `<span class="ico" aria-hidden="true">G</span><span class="label">Курсы и гайды</span><span class="cnt">${count}</span>`;
       nav.insertBefore(a, nav.firstChild);
       updateNavVisibility();
     }
     const catgrid = $('#catgrid');
     if (catgrid && !$('#tileGuides')) {
       const tile = el('a', 'cat-tile'); tile.id = 'tileGuides'; tile.href = '#guidesFeat';
-      tile.innerHTML = `<span class="ct-ico" aria-hidden="true">G</span><span class="ct-label">Курсы и гайды</span><span class="ct-cnt">${guides.length}</span>`;
+      tile.innerHTML = `<span class="ct-ico" aria-hidden="true">G</span><span class="ct-label">Курсы и гайды</span><span class="ct-cnt">${count}</span>`;
       catgrid.insertBefore(tile, catgrid.firstChild);
     }
   }
@@ -1798,22 +1826,28 @@
   let itemReturnFocus = null;
   async function openItem(id) {
     const entry = cards.find((card) => card.resource.id === id);
-    if (!entry) return;
     const requestToken = ++itemRequestToken;
     closeGuide();
     closeCompare();
+    if (!cards.length) { closeItem(); return; }
     if (!itemReturnFocus) itemReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const view = $('#itemView');
     const body = $('#itemBody');
     const sourceTop = $('#itemSourceTop');
     sourceTop.hidden = true;
     sourceTop.removeAttribute('href');
-    body.setAttribute('aria-busy', 'true');
-    body.innerHTML = '<div class="status item-detail-status" role="status"><b>Загружаю полный анализ…</b><span>Подтягиваю доказательства, ограничения и безопасный следующий шаг.</span></div>';
     view.hidden = false;
     view.scrollTop = 0;
     document.body.classList.add('noscroll');
     requestAnimationFrame(() => $('#itemBack').focus());
+
+    if (!entry) {
+      body.removeAttribute('aria-busy');
+      body.innerHTML = '<div class="status err item-detail-status" role="alert"><b id="itemTitle">Карточка не найдена</b><span>Проверьте ссылку или вернитесь к поиску в каталоге.</span></div>';
+      return;
+    }
+    body.setAttribute('aria-busy', 'true');
+    body.innerHTML = '<div class="status item-detail-status" role="status"><b>Загружаю полный анализ…</b><span>Подтягиваю доказательства, ограничения и безопасный следующий шаг.</span></div>';
 
     try {
       const detail = await loadFullDetail(id);
@@ -1823,6 +1857,11 @@
       if (requestToken !== itemRequestToken) return;
       console.error('Full catalog detail is unavailable.', error);
       body.removeAttribute('aria-busy');
+      if (error?.message === 'CATALOG_VERSION_CHANGED') {
+        body.innerHTML = '<div class="status item-detail-status" role="status"><b>Каталог обновился</b><span>Перезагрузите страницу, чтобы открыть актуальную версию карточки. Ссылка и поиск сохранятся.</span><button type="button" class="retry-detail">Обновить каталог</button></div>';
+        body.querySelector('.retry-detail').addEventListener('click', () => location.reload());
+        return;
+      }
       body.innerHTML = '<div class="status err item-detail-status" role="alert"><b>Полный анализ не загрузился.</b><span>Краткая карточка остаётся доступна. Проверьте соединение и повторите попытку.</span><button type="button" class="retry-detail">Повторить</button></div>';
       body.querySelector('.retry-detail').addEventListener('click', () => openItem(id));
       return;
@@ -1923,48 +1962,114 @@
 
   async function openGuide(name) {
     const v = $('#guideView'), b = $('#guideBody'), t = $('#guideTitle'), toc = $('#guideToc');
+    const token = ++guideRequestToken;
     closeItem(); closeCompare();
     v.hidden = false; document.body.classList.add('noscroll'); v.scrollTop = 0;
+    if (guideTocObs) { guideTocObs.disconnect(); guideTocObs = null; }
     if (toc) { toc.hidden = true; toc.innerHTML = ''; }
+    if (!/^[a-z0-9_-]{1,200}$/i.test(name)) {
+      t.textContent = 'Гайд';
+      $('#guideGh').removeAttribute('href');
+      b.innerHTML = '<div class="status err" role="alert">Некорректная ссылка на гайд.</div>';
+      return;
+    }
     $('#guideGh').href = `${REPO_URL}/blob/master/guides/${name}.md`;
-    b.innerHTML = '<div class="status">Загружаю гайд…</div>';
+    t.textContent = 'Загрузка…';
+    b.innerHTML = '<div class="status" role="status">Загружаю гайд…</div>';
     let md;
-    try { const r = await fetch(`guides/${name}.md`, { cache: 'no-cache' }); if (!r.ok) throw 0; md = await r.text(); }
-    catch (e) { try { const r = await fetch(`https://raw.githubusercontent.com/${REPO}/master/guides/${name}.md`); if (!r.ok) throw new Error('Guide unavailable'); md = await r.text(); } catch (e2) { b.innerHTML = '<div class="status err">Гайд не найден.</div>'; return; } }
+    try {
+      md = await readLibraryFile(`guides/${name}.md`, 'text', 8000);
+    } catch (localError) {
+      if (token !== guideRequestToken) return;
+      try {
+        md = await readLibraryFile(`https://raw.githubusercontent.com/${REPO}/master/guides/${name}.md`, 'text', 8000);
+      } catch (remoteError) {
+        if (token !== guideRequestToken) return;
+        const missing = localError.message === 'HTTP 404' && remoteError.message === 'HTTP 404';
+        t.textContent = 'Гайд';
+        b.innerHTML = '<div class="status err item-detail-status" role="alert"><b>' +
+          (missing ? 'Гайд не найден.' : 'Гайд не загрузился.') +
+          '</b><button type="button" class="retry-detail">Повторить</button></div>';
+        b.querySelector('.retry-detail').addEventListener('click', () => openGuide(name));
+        return;
+      }
+    }
+    if (token !== guideRequestToken) return;
     const m = md.match(/^#\s+(.+)$/m);
     t.textContent = m ? m[1].replace(/[#*\x60]/g, '').replace(/\p{Extended_Pictographic}/gu, '').trim() : name;
     b.innerHTML = mdToHtml(md); buildGuideToc(b); v.scrollTop = 0;
   }
-  function closeGuide() { const v = $('#guideView'); if (v.hidden) return; v.hidden = true; document.body.classList.remove('noscroll'); if (guideTocObs) { guideTocObs.disconnect(); guideTocObs = null; } }
+  function closeGuide() {
+    ++guideRequestToken;
+    const v = $('#guideView');
+    if (v.hidden) return;
+    v.hidden = true;
+    document.body.classList.remove('noscroll');
+    if (guideTocObs) { guideTocObs.disconnect(); guideTocObs = null; }
+  }
   function route() {
     const h = location.hash;
+    function decodePart(start) {
+      try { return decodeURIComponent(h.slice(start)); } catch { return ''; }
+    }
     if (!window.EclipseLearningGameView.leave(h)) return;
     if (/^#learn\/courses(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.close(); window.EclipseLearningCourseView.open(h); return; }
     window.EclipseLearningCourseView.close();
     if (/^#learn\/games(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.close(); window.EclipseLearningGameView.open(h); return; }
     if (/^#learn(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.open(h); return; }
     window.EclipseLearningView.close();
-    if (/^#guide\//.test(h)) { openGuide(decodeURIComponent(h.slice(7))); return; }
-    if (/^#item\//.test(h)) { openItem(decodeURIComponent(h.slice(6))); return; }
+    if (/^#guide\//.test(h)) { openGuide(decodePart(7)); return; }
+    if (/^#item\//.test(h)) { openItem(decodePart(6)); return; }
     if (h === '#projects') { closeGuide(); closeItem(); closeCompare(); clearTopicRoute(); setView('projects'); window.scrollTo({ top: 0 }); return; }
-    if (/^#browse\//.test(h)) { setView('catalog'); closeGuide(); closeItem(); applyTopicRoute(decodeURIComponent(h.slice(8))); return; }
     clearTopicRoute();
     setView('catalog');
     closeGuide();
     closeItem();
+    if (/^#browse\//.test(h)) { applyTopicRoute(decodePart(8)); return; }
     if (h === '#catalog') { window.scrollTo({ top: 0 }); return; }
-    if (h.length > 1) { const t = document.getElementById(decodeURIComponent(h.slice(1))); if (t) t.scrollIntoView(); }
+    if (h === '#guidesFeat') $('#guidesFeat').hidden = false;
+    if (h.length > 1) { const t = document.getElementById(decodePart(1)); if (t) t.scrollIntoView(); }
   }
 
   // ---- boot ----
-  async function load() {
+  async function loadGuides() {
+    const band = $('#guidesFeat');
+    const retry = band.contains(document.activeElement);
+    band.innerHTML = '<div class="guides-loading" role="status">Загружаю гайды…</div>';
     try {
-      await Promise.all([
+      const manifest = await readLibraryFile(GUIDES_URL);
+      if (manifest?.schemaVersion !== 1 || !Array.isArray(manifest.guides)
+          || manifest.totals?.guides !== manifest.guides.length) throw new Error('Invalid guides manifest');
+      if (!manifest.guides.length) {
+        band.innerHTML = '<div class="guides-loading" role="status">Гайды пока не добавлены.</div>';
+        return;
+      }
+      renderGuides(manifest.guides);
+      if (retry && document.activeElement === document.body) band.querySelector('input')?.focus({ preventScroll: true });
+    } catch {
+      band.innerHTML = '<div class="guides-loading" role="alert">Список гайдов не загрузился. <button class="load-more" type="button" data-retry>Повторить загрузку гайдов</button></div>';
+      band.querySelector('button').addEventListener('click', loadGuides, { once: true });
+    }
+  }
+
+  async function load() {
+    const status = $('#status');
+    const retry = status.contains(document.activeElement);
+    status.hidden = false;
+    status.className = 'status';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Загружаю библиотеку…';
+    try {
+      // Wait for this attempt's metadata requests before offering another attempt.
+      const [summary] = await Promise.allSettled([
         (async () => {
-          const response = await fetch(SUMMARY_URL, { cache: 'no-cache' });
-          if (!response.ok) throw new Error('catalog-summary.json: HTTP ' + response.status);
-          const catalog = await response.json();
-          if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.items)) throw new Error('catalog-summary.json имеет неверный формат');
+          const catalog = await readLibraryFile(SUMMARY_URL);
+          if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.items) || !catalog.items.length
+              || !/^[a-f0-9]{64}$/.test(catalog.sourceHash)
+              || !catalog.items.every((item) => item?.id && item.url && item.title && item.access)
+              || new Set(catalog.items.map((item) => item.id)).size !== catalog.items.length) {
+            throw new Error('catalog-summary.json имеет неверный формат');
+          }
           if (catalog.totals?.all !== catalog.items.length || catalog.totals?.verified + catalog.totals?.inferred !== catalog.totals?.all) throw new Error('catalog-summary.json содержит неверные счётчики');
           if (catalog.policy?.directInstallForbidden !== true) throw new Error('catalog-summary.json не содержит fail-closed install policy');
           if (catalog.details?.shards !== DETAIL_SHARD_COUNT || catalog.details?.baseUrl !== DETAIL_BASE_URL) throw new Error('catalog-summary.json содержит неверный detail shard contract');
@@ -1974,17 +2079,8 @@
           detailsByUrl = new Map(catalog.items.map((detail) => [canonicalUrl(detail.url), detail]));
         })(),
         (async () => {
-          const response = await fetch(GUIDES_URL, { cache: 'no-cache' });
-          if (!response.ok) throw new Error(`guides.json: HTTP ${response.status}`);
-          const manifest = await response.json();
-          if (manifest?.schemaVersion !== 1 || !Array.isArray(manifest.guides) || manifest.totals?.guides !== manifest.guides.length) throw new Error('guides.json имеет неверный формат');
-          guidesManifest = manifest.guides;
-        })(),
-        (async () => {
           try {
-            const response = await fetch(LINK_HEALTH_URL, { cache: 'no-cache' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const snapshot = await response.json();
+            const snapshot = await readLibraryFile(LINK_HEALTH_URL, 'json', 6000);
             const statuses = new Set(Object.keys(LINK_HEALTH).filter((status) => status !== 'unchecked'));
             const totalFields = ['checked', ...statuses];
             const validTotals = totalFields.every((field) => Number.isInteger(snapshot?.totals?.[field]) && snapshot.totals[field] >= 0);
@@ -2003,9 +2099,7 @@
         })(),
         (async () => {
           try {
-            const response = await fetch(GITHUB_METADATA_URL, { cache: 'no-cache' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const snapshot = await response.json();
+            const snapshot = await readLibraryFile(GITHUB_METADATA_URL, 'json', 6000);
             const states = new Set(Object.keys(REPOSITORY_STATE));
             const validRepositories = Array.isArray(snapshot?.repositories) && snapshot.repositories.every((repo) =>
               /^[a-z0-9_.-]+\/[a-z0-9_.-]+$/.test(repo?.key || '') && states.has(repo?.state),
@@ -2021,9 +2115,7 @@
         })(),
         (async () => {
           try {
-            const response = await fetch(MCP_AUDIT_URL, { cache: 'no-cache' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const snapshot = await response.json();
+            const snapshot = await readLibraryFile(MCP_AUDIT_URL, 'json', 6000);
             const statuses = new Set(Object.keys(MCP_AUDIT));
             const validServers = Array.isArray(snapshot?.servers) && snapshot.servers.every((server) => {
               try {
@@ -2039,9 +2131,7 @@
         })(),
         (async () => {
           try {
-            const response = await fetch(PROJECTS_URL, { cache: 'no-cache' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data = await response.json();
+            const data = await readLibraryFile(PROJECTS_URL, 'json', 6000);
             if (data.schemaVersion !== 1 || !Array.isArray(data.projects)) throw new Error('Некорректный каталог проектов');
             projects = data.projects;
           } catch (error) {
@@ -2049,18 +2139,24 @@
           }
         })(),
       ]);
+      if (summary.status === 'rejected') throw summary.reason;
       render(categoriesFromStructuredCatalog(structuredItems));
-      renderGuides(guidesManifest);
+      // A direct link opens an overlay. Its Back button must reveal the actual results.
+      if (/^#(?:guide|item)\//.test(location.hash)) setView('catalog');
+      if (retry && document.activeElement === document.body) search.focus({ preventScroll: true });
       requestAnimationFrame(() => {
-        // The local lesson can already be open while catalogue requests settle.
+        // Standalone guides and lessons can open before the catalogue is ready.
+        if (location.hash.startsWith('#guide/') && !$('#guideView').hidden) return;
         if (/^#learn(?:\/|$)/.test(location.hash) && document.body.classList.contains('learning-mode')) return;
         route();
       });
     }
     catch (e) {
-      const status = $('#status');
+      status.hidden = false;
       status.className = 'status err';
-      status.innerHTML = `Не удалось загрузить structured catalog. <a href="${REPO_URL}" target="_blank" rel="noopener">Открыть данные на GitHub →</a>`;
+      status.setAttribute('role', 'alert');
+      status.innerHTML = `<p>Каталог не загрузился. Проверьте соединение и повторите попытку.</p><button type="button" class="load-more" data-retry>Загрузить каталог ещё раз</button> <a href="${REPO_URL}" target="_blank" rel="noopener">Открыть данные на GitHub →</a>`;
+      status.querySelector('button').addEventListener('click', load, { once: true });
       console.error(e);
     }
   }
@@ -2177,12 +2273,13 @@
   $('#compareClearTop').addEventListener('click', clearCompare);
   $('#clearRecent').addEventListener('click', () => {
     recentKeys = [];
-    try { localStorage.setItem(RECENT_KEY, '[]'); } catch (error) {}
     renderPersonalPanel();
+    try { localStorage.setItem(RECENT_KEY, '[]'); }
+    catch { showFeedback('История скрыта до перезагрузки. Очистить её в браузере не удалось.'); return; }
     showFeedback('История просмотров очищена.');
   });
   $('#personalSaved').addEventListener('click', () => {
-    if (!favorites.size) return;
+    if (!visibleFavoriteCount()) return;
     activeFavorites = true;
     updateFavoritesUI();
     applyFilters();
@@ -2293,6 +2390,7 @@
   }, { rootMargin: '-600px 0px 0px 0px' });
   topObserver.observe($('#hero'));
 
-  if (/^#learn(?:\/|$)/.test(location.hash)) route();
+  if (/^#learn(?:\/|$)/.test(location.hash) || location.hash.startsWith('#guide/')) route();
+  loadGuides();
   load();
 })();
