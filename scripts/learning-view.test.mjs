@@ -103,17 +103,25 @@ test('delayed import is ignored after navigation, including delayed errors', asy
   }
 });
 
-test('direct learning starts before catalog load and async load does not rerender it', () => {
+test('a direct lesson or guide opens before the catalogue and is not opened twice', () => {
   const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
   const boot = app.slice(app.lastIndexOf('  if (/^#learn'), app.lastIndexOf('})();'));
-  const calls = [];
-  vm.runInNewContext(boot, { location: { hash: '#learn/practice-form' }, route: () => calls.push('route'), load: () => calls.push('load') });
-  assert.deepEqual(calls, ['route', 'load']);
-  const start = app.indexOf('      requestAnimationFrame(() => {', app.indexOf('      renderGuides(guidesManifest);'));
+  const start = app.indexOf('      requestAnimationFrame(() => {', app.indexOf('      render(categoriesFromStructuredCatalog('));
+  assert.ok(start > 0);
   const end = app.indexOf('      });', start) + '      });'.length;
   const finish = app.slice(start, end);
-  vm.runInNewContext(finish, { location: { hash: '#learn/practice-form' }, document: { body: { classList: { contains: () => true } } }, requestAnimationFrame: fn => fn(), route: () => calls.push('rerender') });
-  assert.deepEqual(calls, ['route', 'load']);
+  for (const hash of ['#learn/practice-form', '#guide/local-example', '#item/example']) {
+    const calls = [];
+    const context = {
+      location: { hash }, route: () => calls.push('route'),
+      load: () => calls.push('load'), loadGuides: () => calls.push('guides'),
+      document: { body: { classList: { contains: () => hash.startsWith('#learn/') } } },
+      $: () => ({ hidden: !hash.startsWith('#guide/') }), requestAnimationFrame: fn => fn(),
+    };
+    vm.runInNewContext(boot, context);
+    vm.runInNewContext(finish, context);
+    assert.deepEqual(calls, hash.startsWith('#item/') ? ['guides', 'load', 'route'] : ['route', 'guides', 'load']);
+  }
 });
 
 const practice = content.courses.find(c => c.id === 'practice-form');
