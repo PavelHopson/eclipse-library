@@ -67,17 +67,19 @@ export function assertMobileGuideTocGuard(appSource) {
 }
 
 export function assertTopicRouteResetOrder(appSource) {
-  const browseBranch = "if (/^#browse\\//.test(h))";
-  const browseStart = appSource.indexOf(browseBranch);
-  assert.notEqual(browseStart, -1, 'Browse topic route is missing.');
-
-  const browseEnd = appSource.indexOf('return; }', browseStart);
-  assert.notEqual(browseEnd, -1, 'Browse topic route is malformed.');
-
-  const clearStart = appSource.indexOf('clearTopicRoute();', browseEnd);
-  const catalogViewStart = appSource.indexOf("setView('catalog');", browseEnd);
-  assert.notEqual(clearStart, -1, 'Topic reset after the browse route is missing.');
-  assert.notEqual(catalogViewStart, -1, 'Catalog view restoration after the browse route is missing.');
+  // The shared catalog path can run before the browse branch. Ignore calls
+  // inside early-return branches and in handlers outside route().
+  const router = appSource.match(/^([ \t]*)function route\(\) \{([\s\S]*?)^\1\}/m);
+  assert.ok(router, 'Catalog router is missing.');
+  const lines = router[2].split(/\r?\n/);
+  const browse = lines.find(line => line.trimStart().startsWith("if (/^#browse\\//.test(h))"));
+  assert.ok(browse, 'Browse topic route is missing.');
+  assert.match(browse, /\bapplyTopicRoute\(.*\);\s*return;\s*\}/, 'Browse topic route is malformed.');
+  const indent = browse.slice(0, browse.length - browse.trimStart().length);
+  const clearStart = lines.findIndex(line => line.trimEnd() === indent + 'clearTopicRoute();');
+  const catalogViewStart = lines.findIndex(line => line.trimEnd() === indent + "setView('catalog');");
+  assert.notEqual(clearStart, -1, 'Topic reset in the catalog router is missing.');
+  assert.notEqual(catalogViewStart, -1, 'Catalog view restoration in the router is missing.');
   assert.ok(
     clearStart < catalogViewStart,
     'Topic state must be cleared before the catalog reapplies filters for a normal category route.',

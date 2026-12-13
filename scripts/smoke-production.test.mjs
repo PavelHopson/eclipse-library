@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import {
   assertMobileScrollGuard,
@@ -72,16 +73,30 @@ test('keeps guide TOC auto-reveal on desktop and collapses the mobile menu after
 
 test('clears a browse topic before restoring the normal catalog filters', () => {
   const validSource = `
+  function route() {
     if (/^#browse\\//.test(h)) { setView('catalog'); applyTopicRoute('verified'); return; }
     clearTopicRoute();
     setView('catalog');
+  }
   `;
   assert.doesNotThrow(() => assertTopicRouteResetOrder(validSource));
 
   const regressedSource = `
+  function route() {
     if (/^#browse\\//.test(h)) { setView('catalog'); applyTopicRoute('verified'); return; }
     setView('catalog');
     clearTopicRoute();
+  }
   `;
   assert.throws(() => assertTopicRouteResetOrder(regressedSource), /must be cleared before/);
+});
+
+test('checks the shipped router and rejects a late or missing reset even with other routes present', async () => {
+  const app = await readFile(new URL('../web/app.js', import.meta.url), 'utf8');
+  assert.doesNotThrow(() => assertTopicRouteResetOrder(app));
+  const reset = /^(\s*)clearTopicRoute\(\);\s*setView\('catalog'\);/m;
+  const late = app.replace(reset, "$1setView('catalog');\n$1clearTopicRoute();");
+  assert.throws(() => assertTopicRouteResetOrder(late), /must be cleared before/);
+  const missing = app.replace(reset, "$1setView('catalog');");
+  assert.throws(() => assertTopicRouteResetOrder(missing), /reset.*missing/);
 });
