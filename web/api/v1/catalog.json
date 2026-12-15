@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "sourceHash": "73f8fbe9960ccb2783e80422b5e588bcbc1e9ac37022364485e9b3e4fc545d28",
+  "sourceHash": "1607029f202b6196145042cd2fe71d4cec969e155687ee0546513462009491c4",
   "policy": {
     "directInstallForbidden": true
   },
   "totals": {
-    "all": 981,
-    "verified": 615,
+    "all": 982,
+    "verified": 616,
     "inferred": 366,
-    "licenseReviewRequired": 222,
-    "agentSafe": 871,
+    "licenseReviewRequired": 223,
+    "agentSafe": 872,
     "agentExcluded": 110,
     "grey": 92,
-    "withAddedAt": 702
+    "withAddedAt": 703
   },
   "items": [
     {
@@ -63309,6 +63309,131 @@
           "kind": "docs",
           "label": "Официальная документация по subagents",
           "url": "https://antigravity.google/docs/subagents/"
+        }
+      ],
+      "agentEligibility": {
+        "eligible": true,
+        "reasons": [],
+        "installAllowed": false
+      }
+    },
+    {
+      "id": "designbookmark-motion",
+      "url": "https://designbookmark.com/motion",
+      "title": "DesignBookmark Motion — анимации интерфейса с промптом для Claude и Codex",
+      "type": "reference",
+      "category": "Сайты-находки",
+      "subcategory": "Фронтенд и анимация",
+      "simpleDescription": "Коллекция анимаций для интерфейса. Посмотрите, как реагируют на ввод кнопки, поля, меню и карточки. У части примеров доступны код и промпты для Codex и Claude.",
+      "useCases": [
+        "Подобрать микроанимацию для кнопки, поля, меню или карточки и отдать её агенту одним промптом",
+        "Элементы AI-интерфейса: поле промпта, потоковый ответ, подсказка-призрак, индикатор размышления",
+        "Текстовые эффекты для лендингов: scramble, word roll, weight wave",
+        "Быстро показать заказчику варианты интерактива для сайта"
+      ],
+      "platforms": [
+        "Web",
+        "Claude",
+        "Codex"
+      ],
+      "license": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "DesignBookmark — Terms",
+          "url": "https://designbookmark.com/terms"
+        },
+        {
+          "kind": "source",
+          "label": "DesignBookmark Motion",
+          "url": "https://designbookmark.com/motion"
+        }
+      ],
+      "pricing": "Просмотр бесплатный. Для 45 компонентов бесплатно доступны код и промпты. Остальные примеры могут требовать Pro.",
+      "access": {
+        "cost": "freemium",
+        "signup": "optional",
+        "runtime": "cloud"
+      },
+      "trust": "verified",
+      "trustReason": "14.12.2026 проверены описание и категории на официальной странице Motion. Код из каталога не запускался.",
+      "projects": [
+        "Eclipse Forge Landing",
+        "Eclipse Chat",
+        "Eclipse Library"
+      ],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Лицензия на код не указана — не переносить чужой код один в один в продукты заказчиков, собирать свою реализацию по промпту",
+        "Проверять у собранного элемента reduced-motion, клавиатуру и подписи для читалок: в карточках этого не гарантируют",
+        "Похожие паттерны уже есть в разделе «Анимации» библиотеки — сначала смотреть свои оригиналы"
+      ],
+      "verifiedAt": "2026-12-14",
+      "addedAt": "2026-11-14",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Откройте раздел Motion и выберите категорию",
+        "Посмотрите анимацию и проверьте доступность кода и промпта",
+        "Опишите нужное поведение в терминах своей дизайн-системы",
+        "Проверьте фокус, режим уменьшенного движения и работу на телефоне"
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "designbookmark-motion",
+        "legacy": {
+          "file": "catalog/resources.json",
+          "key": "designbookmark-motion",
+          "category": "Сайты-находки",
+          "subcategory": "Фронтенд и анимация"
+        }
+      },
+      "verification": {
+        "scope": "Official Motion listing, preview and free access limits checked. No component installed or executed.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://designbookmark.com/motion"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-11-14",
+          "change": "Добавлена карточка по рекламному посту о DesignBookmark Motion."
+        }
+      ],
+      "catalogOrder": 982,
+      "licenseInfo": {
+        "label": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+        "original": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+        "spdx": null,
+        "kind": "unknown",
+        "status": "unverified",
+        "requiresReview": true,
+        "evidence": [
+          {
+            "kind": "terms",
+            "label": "DesignBookmark — Terms",
+            "url": "https://designbookmark.com/terms"
+          },
+          {
+            "kind": "source",
+            "label": "DesignBookmark Motion",
+            "url": "https://designbookmark.com/motion"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://designbookmark.com/motion"
+        },
+        {
+          "kind": "terms",
+          "label": "DesignBookmark — Terms",
+          "url": "https://designbookmark.com/terms"
         }
       ],
       "agentEligibility": {

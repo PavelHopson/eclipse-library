@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "consumer": "Eclipse AI",
-  "catalogVersion": "73f8fbe9960ccb2783e80422b5e588bcbc1e9ac37022364485e9b3e4fc545d28",
+  "catalogVersion": "1607029f202b6196145042cd2fe71d4cec969e155687ee0546513462009491c4",
   "generatedAt": null,
   "policy": {
     "greyResourcesExcluded": true,
@@ -9,7 +9,7 @@
     "externalMutationsRequireHumanApproval": true
   },
   "totals": {
-    "items": 871
+    "items": 872
   },
   "items": [
     {
@@ -37553,6 +37553,77 @@
           "kind": "docs",
           "label": "Официальная документация по subagents",
           "url": "https://antigravity.google/docs/subagents/"
+        }
+      ],
+      "actions": {
+        "openOfficialSource": true,
+        "installFromCatalog": false,
+        "mutateExternalSystems": false
+      }
+    },
+    {
+      "id": "designbookmark-motion",
+      "title": "DesignBookmark Motion — анимации интерфейса с промптом для Claude и Codex",
+      "url": "https://designbookmark.com/motion",
+      "type": "reference",
+      "category": "Сайты-находки",
+      "subcategory": "Фронтенд и анимация",
+      "addedAt": "2026-11-14",
+      "description": "Коллекция анимаций для интерфейса. Посмотрите, как реагируют на ввод кнопки, поля, меню и карточки. У части примеров доступны код и промпты для Codex и Claude.",
+      "useCases": [
+        "Подобрать микроанимацию для кнопки, поля, меню или карточки и отдать её агенту одним промптом",
+        "Элементы AI-интерфейса: поле промпта, потоковый ответ, подсказка-призрак, индикатор размышления",
+        "Текстовые эффекты для лендингов: scramble, word roll, weight wave",
+        "Быстро показать заказчику варианты интерактива для сайта"
+      ],
+      "platforms": [
+        "Web",
+        "Claude",
+        "Codex"
+      ],
+      "license": {
+        "label": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+        "original": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+        "spdx": null,
+        "kind": "unknown",
+        "status": "unverified",
+        "requiresReview": true,
+        "evidence": [
+          {
+            "kind": "terms",
+            "label": "DesignBookmark — Terms",
+            "url": "https://designbookmark.com/terms"
+          },
+          {
+            "kind": "source",
+            "label": "DesignBookmark Motion",
+            "url": "https://designbookmark.com/motion"
+          }
+        ]
+      },
+      "access": {
+        "cost": "freemium",
+        "signup": "optional",
+        "runtime": "cloud"
+      },
+      "trust": "verified",
+      "decision": "now",
+      "riskLevel": "low",
+      "projects": [
+        "Eclipse Forge Landing",
+        "Eclipse Chat",
+        "Eclipse Library"
+      ],
+      "evidence": [
+        {
+          "kind": "official-source",
+          "label": "Официальный источник",
+          "url": "https://designbookmark.com/motion"
+        },
+        {
+          "kind": "terms",
+          "label": "DesignBookmark — Terms",
+          "url": "https://designbookmark.com/terms"
         }
       ],
       "actions": {
