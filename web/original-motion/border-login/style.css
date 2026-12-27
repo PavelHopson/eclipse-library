@@ -45,7 +45,7 @@ body {
     --a: 0deg;
   }
 
-  0% {
+  100% {
     --a: 360deg;
   }
 }
@@ -78,16 +78,16 @@ body {
   border: 8px solid #25252b;
 }
 
-.box:hover {
+.box:is(:hover, :focus-within) {
   width: 450px;
   height: 500px;
 }
 
-.box:hover .login {
+.box:is(:hover, :focus-within) .login {
   inset: 40px;
 }
 
-.box:hover .loginBx {
+.box:is(:hover, :focus-within) .loginBx {
   transform: translateY(0px);
 }
 
@@ -174,4 +174,17 @@ input[type="submit"]:hover {
 .group a:nth-child(2) {
   color: #ff2770;
   font-weight: 600;
+}
+
+body { margin: 0; }
+.box { max-width: calc(100vw - 20px); }
+.loginBx h2 { white-space: nowrap; }
+input:focus-visible { outline: 2px solid #45f3ff; outline-offset: 3px; }
+@media (hover: none), (max-width: 470px) {
+  .box, .box:is(:hover, :focus-within) { height: min(500px, 96vh); min-height: 350px; }
+  .box .login, .box:is(:hover, :focus-within) .login { inset: 20px; }
+  .box .loginBx { transform: none; width: min(88%, 300px); gap: 14px; }
+  .loginBx h2 { font-size: clamp(16px, 5vw, 22px); margin-block: 4px; }
+  .loginBx input { box-sizing: border-box; padding: 10px 12px; }
+  .group { gap: 8px; flex-wrap: wrap; font-size: 13px; }
 }

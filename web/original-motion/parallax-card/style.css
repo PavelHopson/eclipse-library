@@ -72,8 +72,8 @@ body {
   transition: 0.5s;
 }
 
-.container .box:hover::after,
-.container .box:hover::before {
+.container .box:is(:hover:where(html:not(.tap-mode) *), [data-lit])::after,
+.container .box:is(:hover:where(html:not(.tap-mode) *), [data-lit])::before {
   opacity: 0.04;
 }
 
@@ -91,7 +91,7 @@ body {
   z-index: 10;
 }
 
-.container .box:hover .name {
+.container .box:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .name {
   top: 40px;
   opacity: 1;
 }
@@ -112,7 +112,7 @@ body {
   z-index: 10;
 }
 
-.container .box:hover .buy {
+.container .box:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .buy {
   bottom: 30px;
   opacity: 1;
 }
@@ -132,7 +132,7 @@ body {
   transform: translate3d(-50%, -50%, 0px);
 }
 
-.container .box:hover .circle {
+.container .box:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .circle {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -159,7 +159,7 @@ body {
   transform: translate3d(-50%, -50%, 0px) rotate(-15deg);
 }
 
-.container .box:hover .product {
+.container .box:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .product {
   transform: translate3d(-50%, -50%, 100px) rotate(-15deg);
 }
 
@@ -228,4 +228,14 @@ body {
 
 .green:before {
   background: linear-gradient(45deg, var(--box-bg), var(--box-bg), var(--box-bg), var(--box-bg), #9bdc28) border-box;
+}
+
+.box:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+.container .box { touch-action: pan-y pinch-zoom; }
+@media (max-width: 760px) {
+  .container { width: 100%; gap: 34px; padding: 48px 0; }
+  .container .box { width: min(300px, 85vw); margin: 0; }
+  .container .box .product { max-width: min(300px, 82vw); }
+  .mode-switch { position: fixed; top: 8px; left: 8px; z-index: 3; }
 }

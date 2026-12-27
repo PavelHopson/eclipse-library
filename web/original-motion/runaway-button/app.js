@@ -25,7 +25,7 @@ let lastTime = 0;
 let keyboardHold = false;
 let completed = false;
 let lastInteraction = 'pointer';
-const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function showToast(text) {
   toast.textContent = text;
@@ -62,20 +62,20 @@ function updateCopy() {
   chip.textContent = `${count}/2 полей заполнено`;
 
   if (count === 0) {
-    leadCopy.textContent = 'Пустая форма? Кнопка уходит от курсора на полной скорости.';
-    line1.textContent = 'Пустая форма — кнопка убегает.';
-    line2.textContent = 'Подведите мышь ближе, и она резко отскочит.';
-    line3.textContent = 'Но Tab всегда добирается до неё, а Enter всегда отправляет.';
+    leadCopy.textContent = 'Попробуйте поймать кнопку до заполнения полей.';
+    line1.textContent = 'В пустой форме кнопка убегает.';
+    line2.textContent = 'Подведите курсор или коснитесь кнопки, и она отскочит.';
+    line3.textContent = 'Выберите кнопку клавишей Tab и нажмите Enter.';
     btn.classList.remove('ready', 'locked', 'success');
   } else if (count === 1) {
-    leadCopy.textContent = 'Уже лучше. Одно поле заполнено — кнопка замедлилась вдвое.';
+    leadCopy.textContent = 'Заполните второе поле, чтобы остановить кнопку.';
     line1.textContent = 'Один шаг сделан.';
     line2.textContent = 'Скорость снижается, интерфейс успокаивается.';
     line3.textContent = 'Заполните второе поле, и кнопка останется с вами.';
     btn.classList.add('ready');
     btn.classList.remove('locked', 'success');
   } else {
-    leadCopy.textContent = 'Доступ заслужен. Кнопка зафиксирована до перезагрузки страницы.';
+    leadCopy.textContent = 'Пока оба поля заполнены, кнопка остаётся на месте.';
     line1.textContent = 'Два поля заполнены.';
     line2.textContent = 'Кнопка мгновенно фиксируется и больше не убегает.';
     line3.textContent = 'Теперь остаётся только нажать Enter или кликнуть.';
@@ -105,7 +105,7 @@ function computeTarget() {
   const count = filledCount();
   const { rect, left, right, range } = runwayMetrics();
 
-  if (isCoarse || completed || count >= 2 || keyboardHold) {
+  if (reduceMotion.matches || completed || count >= 2 || keyboardHold) {
     targetX = left;
     return;
   }
@@ -129,7 +129,7 @@ function computeTarget() {
   const relativeX = pointerX - rect.left;
   const normalized = Math.min(1, Math.max(0, relativeX / rect.width));
   const desired = normalized < 0.5 ? right : left;
-  const jitter = count === 0 ? Math.sin(performance.now() / 180) * 12 : Math.sin(performance.now() / 240) * 5;
+  const jitter = lastInteraction === 'touch' ? 0 : count === 0 ? Math.sin(performance.now() / 180) * 12 : Math.sin(performance.now() / 240) * 5;
   const offset = range * (0.52 + power * 0.48 * speedFactor);
 
   if (desired === right) {
@@ -150,8 +150,7 @@ function animate(time) {
 
   computeTarget();
   const count = filledCount();
-  const baseEase = count === 0 ? 0.2 : count === 1 ? 0.11 : 0.25;
-  const ease = isCoarse ? 0.22 : baseEase;
+  const ease = count === 0 ? 0.2 : count === 1 ? 0.11 : 0.25;
   btnX += (targetX - btnX) * ease * (dt / 16.67 * 1.05);
   if (Math.abs(targetX - btnX) < 0.15) btnX = targetX;
 
@@ -169,10 +168,17 @@ function animate(time) {
   requestAnimationFrame(animate);
 }
 
+reduceMotion.addEventListener('change', updateAll);
 function updateAll() {
   updateFieldStates();
   updateCopy();
   computeTarget();
+  if (reduceMotion.matches) {
+    leadCopy.textContent = 'Движение отключено в системе. Кнопка остаётся на месте.';
+    line1.textContent = 'Для пробы заполните поля вымышленными данными.';
+    line2.textContent = 'Перейдите к кнопке клавишей Tab или коснитесь её.';
+    line3.textContent = 'Данные остаются внутри демонстрации.';
+  }
 }
 
 function focusButtonForKeyboard() {
@@ -193,6 +199,7 @@ window.addEventListener('resize', () => {
 });
 
 window.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
   lastInteraction = 'pointer';
   keyboardHold = false;
   pointerX = e.clientX;
@@ -226,8 +233,15 @@ btn.addEventListener('blur', () => {
 });
 
 runway.addEventListener('pointerdown', e => {
+  if (!e.isPrimary) return;
+  lastInteraction = e.pointerType === 'touch' ? 'touch' : 'pointer';
+  keyboardHold = false;
   pointerX = e.clientX;
   pointerY = e.clientY;
+});
+
+runway.addEventListener('pointercancel', () => {
+  pointerX = pointerY = -1000;
 });
 
 function handleSubmit() {

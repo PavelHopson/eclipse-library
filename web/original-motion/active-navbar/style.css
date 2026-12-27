@@ -137,4 +137,10 @@ nav.before .active-element {
   transform: rotateY(180deg);
 }
 
-
+body { margin: 0; }
+nav ul li button { min-height: 44px; }
+nav .active-element { pointer-events: none; top: 41px; }
+@media (max-width: 559px) {
+  nav ul { gap: clamp(9px, 4vw, 22px); }
+  nav ul li button { font-size: clamp(12px, 4vw, 16px); }
+}

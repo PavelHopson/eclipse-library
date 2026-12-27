@@ -365,75 +365,69 @@ body {
     opacity: 1;
   }
 }
-.btn8:focus .top {
+.btn8.playing .top {
   -webkit-animation: ufo 2s linear forwards;
           animation: ufo 2s linear forwards;
 }
 
-.btn8:focus .bottom {
+.btn8.playing .bottom {
   -webkit-animation: ufo 2s linear forwards;
           animation: ufo 2s linear forwards;
 }
 
-.btn8:focus .bottom::before {
+.btn8.playing .bottom::before {
   -webkit-animation: beam 2s linear 2s forwards;
           animation: beam 2s linear 2s forwards;
 }
 
-.btn8:focus .bottom::after {
+.btn8.playing .bottom::after {
   -webkit-animation: beam 2s linear 2s forwards;
           animation: beam 2s linear 2s forwards;
 }
 
-.btn8:focus .sub {
+.btn8.playing .sub {
   -webkit-animation: word-sub 2s linear 3s forwards;
           animation: word-sub 2s linear 3s forwards;
 }
 
-.btn8:focus .mit {
+.btn8.playing .mit {
   -webkit-animation: word-mit 2s linear 3s forwards;
           animation: word-mit 2s linear 3s forwards;
 }
 
-.btn8:focus .thank {
+.btn8.playing .thank {
   -webkit-animation: thanks 3s linear 5s forwards;
           animation: thanks 3s linear 5s forwards;
 }
 
-@media only screen and (max-width: 600px) {
-
-  .btn8:hover .top {
-    -webkit-animation: ufo 2s linear forwards;
-            animation: ufo 2s linear forwards;
-  }
-
-  .btn8:hover .bottom {
-    -webkit-animation: ufo 2s linear forwards;
-            animation: ufo 2s linear forwards;
-  }
-
-  .btn8:hover .bottom::before {
-    -webkit-animation: beam 2s linear 2s forwards;
-            animation: beam 2s linear 2s forwards;
-  }
-
-  .btn8:hover .bottom::after {
-    -webkit-animation: beam 2s linear 2s forwards;
-            animation: beam 2s linear 2s forwards;
-  }
-
-  .btn8:hover .sub {
-    -webkit-animation: word-sub 2s linear 3s forwards;
-            animation: word-sub 2s linear 3s forwards;
-  }
-
-  .btn8:hover .mit {
-    -webkit-animation: word-mit 2s linear 3s forwards;
-            animation: word-mit 2s linear 3s forwards;
-  }
-
-  .btn8:hover .thank {
-    -webkit-animation: thanks 3s linear 5s forwards;
-            animation: thanks 3s linear 5s forwards;
-  }
+body { margin: 0; }
+.btn8 {
+  position: relative;
+  inset: auto;
+  width: 10em;
+  height: 3.2em;
+  font: 600 clamp(16px, 4vw, 20px) system-ui, sans-serif;
+  cursor: pointer;
+  transform: none;
+  border: 1px solid #8eafbe;
+  border-radius: 12px;
 }
+.btn8:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+.btn8-first { left: calc(50% - 1em); width: 2em; top: -4em; pointer-events: none; }
+.btn8-first p {
+  margin: 0;
+  top: 5.6em;
+  font: inherit;
+  line-height: 1;
+  width: max-content;
+  height: auto;
+  white-space: nowrap;
+}
+.btn8-first .words, .btn8-first .thank {
+  position: absolute;
+  top: 5.6em;
+  left: 50%;
+  display: flex;
+  translate: -50% -50%;
+}
+.btn8-first .words p { position: static; }

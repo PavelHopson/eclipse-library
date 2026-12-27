@@ -421,3 +421,18 @@ code {
   .cursor-door { display: none; }
   .kbd-row { flex-direction: column; align-items: flex-start; }
 }
+
+@media (max-height: 880px), (max-width: 650px) {
+  .hero { display: none; }
+  .page-shell { padding-top: 10px; }
+  .login-card { padding: 14px; }
+  .brand-row { margin-bottom: 8px; }
+  .brand-name, .brand-mark { display: none; }
+  .title-wrap { margin-block: 10px; }
+  .title-wrap h2 { font-size: 24px; }
+  .title-wrap p { margin: 4px 0; font-size: 14px; line-height: 1.3; }
+  .field-group { margin-bottom: 10px; }
+  .field-shell { height: 48px; }
+  .runway { height: 94px; margin-top: 8px; }
+  .submit-btn { --btnW: min(154px, 52vw); --btnH: 50px; }
+}

@@ -1,4 +1,4 @@
-window.ORIGINAL_MOTION_VERSION = "e84083d9d8f5643d";
+window.ORIGINAL_MOTION_VERSION = "3d39369f2936ddf5";
 window.ORIGINAL_MOTION_ITEMS = [
   {
     "id": "active-navbar",
@@ -10,7 +10,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "342773bb150a9530468c47db160f9f9c201106ff911daa212c1451203e41feaf"
+    "renderSha256": "99cb32835495a7da7e933608333035b7383c0d6c6c0172f77a07f9c4ea41daf1",
+    "hint": "Нажмите на другую вкладку и следите за полоской под ней."
   },
   {
     "id": "add-to-cart",
@@ -22,7 +23,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "0bdd07c67d34bad1817a24e7a54e3d301f8f52ccf0c4a4aaf1ea594128310baa"
+    "renderSha256": "fad9b7f2f863433fe6739880cbcd1b734d3fda0424afd0358a09c2aecf155fc5",
+    "hint": "Нажмите «В корзину» на светлой или тёмной половине."
   },
   {
     "id": "animated-404",
@@ -34,7 +36,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": "Официальные GSAP/MorphSVG/CustomEase 3.13.0 вместо старой trial-сборки с внешним редиректом; совместимый alias addCallback → call. Графика и последовательность оригинала сохранены.",
-    "renderSha256": "a8ae74fd8e6869824245d461d587959e3ca84a539f96c5165d74802a212572d6"
+    "renderSha256": "a8ae74fd8e6869824245d461d587959e3ca84a539f96c5165d74802a212572d6",
+    "hint": "Сцена 404 проигрывается сама. Следите за персонажем."
   },
   {
     "id": "border-login",
@@ -46,7 +49,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "2dfb8b3feab262c2237cc6da0ef9b538f740707bfe24711c898da1a0e525ac59"
+    "renderSha256": "bf736ee425c6238da7cfea8fb05f3ff53b546014b5ddc0e259e2d1362039a472",
+    "hint": "Раскройте рамку курсором или клавишей Tab. На телефоне сразу коснитесь поля."
   },
   {
     "id": "delete-button",
@@ -58,7 +62,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "686b37ed633f60136dab7be0dbb737c7f1a56b0fbf066872fd698491059fc34b"
+    "renderSha256": "686b37ed633f60136dab7be0dbb737c7f1a56b0fbf066872fd698491059fc34b",
+    "hint": "Нажмите «Удалить». Через несколько секунд кнопка вернётся."
   },
   {
     "id": "parallax-card",
@@ -70,7 +75,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": "Отключён запрос акселерометра в изолированном iframe. Исходные параметры наклона и управление курсором сохранены.",
-    "renderSha256": "f125f62b6bb47b33ae6659df57eb8edaa6811f8733891c8a395ec7c3ca1a1ef5"
+    "renderSha256": "70dd3d2f0e3fdbf01d6beb4aacd2f19fab4baba346b6ea10c89cc8c3d34c7fe4",
+    "hint": "Проведите курсором или пальцем поперёк кроссовка."
   },
   {
     "id": "password-field",
@@ -82,7 +88,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "6017a3a0da9af9f0833e91b54043eb39639bbd8959b92d277ae59bd3c9ebd8c7"
+    "renderSha256": "1c6a9f556e3c2f99d8a700224ec783fd73cee188956757331850ce4708851680",
+    "hint": "Введите вымышленное слово и нажмите на глаз."
   },
   {
     "id": "caveman-404",
@@ -94,7 +101,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "bba47aa99301babe37f1f9866b88fb897dbc328ba690dfd4a061cf579e284a26"
+    "renderSha256": "bba47aa99301babe37f1f9866b88fb897dbc328ba690dfd4a061cf579e284a26",
+    "hint": "Анимация идёт сама. Проследите за движением персонажа."
   },
   {
     "id": "creative-login",
@@ -106,7 +114,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "17303438ef0a01ebdc6fd1285fdba0614825102f5a73b5e0d0603afa0f7ba748"
+    "renderSha256": "962c28fd93d850d8b8d03c45f97afbc7bed51f59e68b5b13e1a22fc55220d801",
+    "hint": "Введите вымышленное имя от четырёх букв и учебную почту. Поставьте галочку."
   },
   {
     "id": "submit-button",
@@ -118,7 +127,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "3cb039ca34f6a396bd9a4cd68a85b8461e68d7436c6b7f19d8b33dfa1d3c3026"
+    "renderSha256": "693fed32bbdad822a1787e09fb74652d190942883b3488e85dba93418eb773cc",
+    "hint": "Нажмите «Отправить» и дождитесь появления «Спасибо»."
   },
   {
     "id": "dark-light",
@@ -130,7 +140,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "fd8526c56b71329ce8dcc5a52e17817f595fec599ef475d41f2d17fe7dd6305a"
+    "renderSha256": "fd8526c56b71329ce8dcc5a52e17817f595fec599ef475d41f2d17fe7dd6305a",
+    "hint": "Нажмите на переключатель, чтобы сменить день и ночь."
   },
   {
     "id": "dd",
@@ -142,7 +153,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "cce48ff778248d5622a04c63796907f1179916f0bc7ead31f44bbb1dc96a0af2"
+    "renderSha256": "8391cbd8a14db55128911e797ad2359f776ca31a87185db5cd7ea1c7fabd4780",
+    "hint": "Нарисуйте линию курсором или пальцем и остановитесь."
   },
   {
     "id": "deadline",
@@ -154,7 +166,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": "jQuery 2.2.4 заменена официальной 3.7.1 с сохранённой лицензией и закреплённым SHA-256. Исходные SVG, CSS, script.js и 20-секундный цикл не изменены; security/behavior regression проверяются отдельно.",
-    "renderSha256": "4fb4b75f38468f093619f581b8c241e7a48e3240415ce80fb48773684bd9b7b6"
+    "renderSha256": "4fb4b75f38468f093619f581b8c241e7a48e3240415ce80fb48773684bd9b7b6",
+    "hint": "Шкала заполняется сама. Дождитесь начала нового отсчёта."
   },
   {
     "id": "electric-border",
@@ -166,7 +179,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "5398920f9241150980b3370a11a881dbf725fe3e8a07b228cad43d2ac40a90a8"
+    "renderSha256": "9764292acc28864872f55a1aa6abf60df6f9c1010fe62acda63096c9f47d4e70",
+    "hint": "Наведите курсор или коснитесь рамки. Коснитесь ещё раз, чтобы погасить её."
   },
   {
     "id": "lightbulb",
@@ -178,7 +192,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "2b7c6a1faee572e317e22c7cea6d2d23ac9dcb6bcdee4cf36389601e78df8f70"
+    "renderSha256": "2b7c6a1faee572e317e22c7cea6d2d23ac9dcb6bcdee4cf36389601e78df8f70",
+    "hint": "Потяните шнур лампочки вниз и отпустите."
   },
   {
     "id": "galaxy",
@@ -190,7 +205,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "fb5eb258a49a1a3b4b7415fcb640ed524f3cff412c6ecc3179f74da9b9d0dad3"
+    "renderSha256": "fb5eb258a49a1a3b4b7415fcb640ed524f3cff412c6ecc3179f74da9b9d0dad3",
+    "hint": "Поверните галактику пальцем или с зажатой кнопкой мыши."
   },
   {
     "id": "interactive-logout",
@@ -202,7 +218,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "d2237d42b2717d40cd686db819d889fb6dbd5e0a6d61def350b0631755eba9eb"
+    "renderSha256": "d2237d42b2717d40cd686db819d889fb6dbd5e0a6d61def350b0631755eba9eb",
+    "hint": "Нажмите «Выйти» на любой половине сцены."
   },
   {
     "id": "spider-clock",
@@ -214,7 +231,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "f609cfea78469cd8b91558ad4c9d07c457b18523b4f0551870603a1b6a9ff0ba"
+    "renderSha256": "f609cfea78469cd8b91558ad4c9d07c457b18523b4f0551870603a1b6a9ff0ba",
+    "hint": "Часы идут сами. Следите за движением стрелок."
   },
   {
     "id": "login-signup",
@@ -226,7 +244,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "064e12ae6be70d2599b485acf38de954f23882346611d7d78869d5a667a3ca48"
+    "renderSha256": "d40d77be4ecba95295260e10a118dad351aeea5e79cde7acd72d0214dadfc8b3",
+    "hint": "Нажмите «Регистрация» на цветной панели, затем «Войти»."
   },
   {
     "id": "logout",
@@ -238,7 +257,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "b43ed776151eb72f5df42d8cb898f0fa1005f2c6cd2ac0d8834c8332d5e9cae9"
+    "renderSha256": "3833af532b91e8b046ec76a89d40e3a3e63c12668aded026ae3eb97efe300efa",
+    "hint": "Нажмите «Выйти» и дождитесь, пока закроется дверь."
   },
   {
     "id": "order-button",
@@ -250,7 +270,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "31b700732be5d9e57fd31a77caf933ce759fe62259f6ddbffe121bb6f104f3fc"
+    "renderSha256": "31b700732be5d9e57fd31a77caf933ce759fe62259f6ddbffe121bb6f104f3fc",
+    "hint": "Нажмите «Оформить» и дождитесь подтверждения."
   },
   {
     "id": "runaway-button",
@@ -262,7 +283,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "dbfa71751bd5e93f0388d870e54082e2673d21c0aded5343c7ad84b1308e4501"
+    "renderSha256": "8cc1b59069b62bafe67412ab1d15f3de34fa68c9ea4794de059dc798a4f44eed",
+    "hint": "Подведите курсор или коснитесь «Войти» в пустой форме. Заполните оба поля вымышленными данными."
   },
   {
     "id": "black-hole",
@@ -278,7 +300,8 @@ window.ORIGINAL_MOTION_ITEMS = [
       "file": "script.bundle.js",
       "sha256": "4a09088417dd4525a1d9995273215302dfd7813d21ba31772f26d90604c5502e"
     },
-    "renderSha256": "5ad76a1071ed647a0b8307e3bb67cc76c4cb44d13337a6b863f257be84bcc156"
+    "renderSha256": "5ad76a1071ed647a0b8307e3bb67cc76c4cb44d13337a6b863f257be84bcc156",
+    "hint": "Выберите цвет внизу. После приближения перетащите сцену для поворота."
   },
   {
     "id": "flip-card",
@@ -290,7 +313,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": "Восемь исходных PNG-слоёв восстановлены из сохранённого публичного экспорта той же карточки. Закреплён коммит a54f8ceed9c479138ea4b7fc49d43baf6c54264e, проверены Git blob SHA-1 и PNG-сигнатуры. Новые изображения не создавались; код стороннего приложения не переносился.",
-    "renderSha256": "8794103a9eaeb7eb03fc91d35e6584359c8559013aae28ab10ba6e020bfd7420"
+    "renderSha256": "e08bfdbae115414719e08d708a86cd94022deeb23a007a5ec7caf300ca93522f",
+    "hint": "Нажмите на переключатель над карточкой, чтобы сменить вид отдыха."
   },
   {
     "id": "border-card",
@@ -302,19 +326,21 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "1a837896a5857f845d7ab47796e821182a1a7c71caf2eeb84d338dbf8bd392e3"
+    "renderSha256": "b9f303fd8d7981451de5f91d3889a3fec3b25d4d925aa308d61dbddc5eeb42ff",
+    "hint": "Наведите курсор на профиль или коснитесь его. Повторное касание свернёт карточку."
   },
   {
     "id": "card-opening",
     "title": "Кинематографичные путешествия",
     "category": "Сцены",
-    "action": "click",
+    "action": "auto",
     "path": "original-motion/card-opening/index.html",
     "sourceFolder": "Animated Card Opening",
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "2c75bd1b6796c526349bde31c5542788c93cbcaf8d2f95c7bd06352e693babe9"
+    "renderSha256": "dd44c81b08ec7e826e7839e69092cba7f571eeef3d95bc45e3c3ffbbc293a635",
+    "hint": "Пейзажи сменяются сами. Следите за миниатюрами внизу."
   },
   {
     "id": "cart-button",
@@ -326,7 +352,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "af7ec3bc382e173a1484336c7bbaef3eccca6becdd2e561be9c3ecbc2d2c23b0"
+    "renderSha256": "934dfc5ba05e8c0c40c982d51499a6c0849893f02dc07f4802db622cee42d937",
+    "hint": "Нажмите «В корзину» и проследите за упаковкой посылки."
   },
   {
     "id": "favorite-button",
@@ -338,7 +365,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "7cf59984dbb88aaf550020dfea8dd4ebcf9beb31c0e01cbc01deaea8be06aeec"
+    "renderSha256": "7797bb5096bd27723f171cfb7d8a554852b2b137709a6e3182da45789a659023",
+    "hint": "Нажмите на звезду. Когда она остановится, нажмите ещё раз."
   },
   {
     "id": "panda-login",
@@ -350,7 +378,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "95d915386f96945833103d6542583ab37c0204098c439275c848f78eb7067b44"
+    "renderSha256": "cb5744972766a6c370af42c22a2ae0dc74302692644efede8060f5ca3901fa03",
+    "hint": "Коснитесь поля имени, затем поля пароля. Посмотрите на лапы панды."
   },
   {
     "id": "neon-button",
@@ -362,7 +391,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "4b3d501751db9b941a4feb282758af454beced3bbeeb1dd4903690884eba50fa"
+    "renderSha256": "fc83cc47255bf12d9b7b1fd7d59b63d3adb490e5562367dd34bab0f8af914fcc",
+    "hint": "Наведите курсор на кнопку или коснитесь её. Сравните цвета свечения."
   },
   {
     "id": "avatar",
@@ -374,7 +404,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "7e6bb8f705420c544fa4eb9dc99faf9c5813e32fcf012e127b6c97de025d6a3b"
+    "renderSha256": "23b8665fd8088167ee957d27454cf8957b93f429be0b502c481b89144171d671",
+    "hint": "Выберите портрет или проведите по сцене в сторону."
   },
   {
     "id": "shadow-comparison",
@@ -399,7 +430,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "5197d065425dac89bc3801be5d11fe35fcc572a7396bebef31393f7a2ae0d4f8"
+    "renderSha256": "c31757b2f00dd21f04afa3d610fe8cedd07a0e4fee4ef32dca4980f3f79e0a8f",
+    "hint": "Наведите курсор на обложку или коснитесь её. Повторное касание вернёт обложку."
   },
   {
     "id": "water-cursor",
@@ -411,7 +443,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "ab9562a5cf07d0b2b5d81037bf064020b3b455d23dd054842608eb3698c85b3e"
+    "renderSha256": "0076d8152091fbc9dfab66142d707e23e1cae30f4242efd7999b8fc8a921f3bd",
+    "hint": "Ведите пальцем или курсором по экрану. Нажмите для всплеска воды."
   },
   {
     "id": "fire-cursor",
@@ -423,7 +456,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "3a6e8c1df741a18f54762e873de9a20c5750a17690f4aa8a3d1c8f97e143a696"
+    "renderSha256": "9fea8075d9a6f1d7354b807f0531db6fb87aff84a338fe95ac264024fe98c2fb",
+    "hint": "Ведите пальцем или курсором по экрану. Нажмите для вспышки огня."
   },
   {
     "id": "force-switch",
@@ -435,7 +469,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": "Убрано недоступное внешнее подключение KKxvdPq.js. Локальные script.js и CSS содержат всю проверенную механику переключения и автопоказа; их логика сохранена. Исходная SVG-маска встроена в CSS без изменения байтов, чтобы работать в opaque iframe без CORS-разрешений. Содержимое внешнего файла получить не удалось, поэтому полная эквивалентность его дополнительных эффектов не подтверждена.",
-    "renderSha256": "c4cd3dd51ab4af58f612710f5c8db6d338eee2e1d45a0ded8a1d091a3629221d"
+    "renderSha256": "c4cd3dd51ab4af58f612710f5c8db6d338eee2e1d45a0ded8a1d091a3629221d",
+    "hint": "Нажмите на переключатель. После первого нажатия сменой темы управляете вы."
   },
   {
     "id": "galaxy-animation",
@@ -451,7 +486,8 @@ window.ORIGINAL_MOTION_ITEMS = [
       "file": "script.bundle.js",
       "sha256": "113d716369f495dd10b64381653501e943fe9fe9049426ca3252baacd3039583"
     },
-    "renderSha256": "9d85d3aa842ec97979debdfb5855fe715235a6387d0ca0621cd4fa9589388f1b"
+    "renderSha256": "9d85d3aa842ec97979debdfb5855fe715235a6387d0ca0621cd4fa9589388f1b",
+    "hint": "Перетащите звёзды вверх или вниз, чтобы изменить ракурс."
   },
   {
     "id": "gradient-border",
@@ -467,7 +503,8 @@ window.ORIGINAL_MOTION_ITEMS = [
       "file": "script.bundle.js",
       "sha256": "d3ce8da7d7a510796cdde85cca42246c1869b4f69275aab882858c7e47395759"
     },
-    "renderSha256": "1feb21b4e6af2a71858050ff63f10f4f5e44f071d7caeb791fdcaa96bbd355f6"
+    "renderSha256": "bf5daf97131e1f84c4c74c69c64422987831fa4fb7e87e0041ac907444169625",
+    "hint": "Проведите курсором или пальцем вдоль края карточки."
   },
   {
     "id": "image-slider",
@@ -479,7 +516,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": "Пять исходных фотографий получены через официальный DNS CNAME images.unsplash.com → unsplash.imgix.net с неизменными путями и параметрами. Сохранены локально; изображения и timeline не заменялись.",
-    "renderSha256": "3d0f3fe3c428274d684549d0c13da39a325f080f598976aee9c57010d1209c8d"
+    "renderSha256": "155a7e588b0758aeea32ae9666d6ad6fdf7950fc9d76a49c544650c5c4685e05",
+    "hint": "Слайды сменяются сами. Нажмите на меню справа вверху и закройте его тем же значком."
   },
   {
     "id": "scrolling",
@@ -491,7 +529,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "b47075585029b100ff95150d8b1fa861ec78c05dbd70514bd321ed6fc5bd4d33"
+    "renderSha256": "b47075585029b100ff95150d8b1fa861ec78c05dbd70514bd321ed6fc5bd4d33",
+    "hint": "Прокрутите сцену колёсиком или проведите пальцем вверх. Затем вернитесь к началу."
   },
   {
     "id": "product-card",
@@ -503,7 +542,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "4f7149e49173096398b488af9fe9cf210ab73c3da3a5f499dce80996ddf6266e"
+    "renderSha256": "fe498fc0c71799286b811e696d3550061e41414d35809c526dc76fd0acb178d7",
+    "hint": "Наведите курсор на кроссовок или коснитесь карточки. Коснитесь ещё раз, чтобы скрыть размеры."
   },
   {
     "id": "spooky-login",
@@ -515,7 +555,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "44d276e68cee3cadc75eb2bc13144d112637bce2e355f84134abbdbea585da0e"
+    "renderSha256": "fb0f86720337d8b99b65d610c157db5e9215eedad59a90c825aa4e2ef6cebbdf",
+    "hint": "Нажмите «Войти» с пустыми полями. Для повторной попытки используйте вымышленные данные."
   },
   {
     "id": "tshirt-order",
@@ -527,6 +568,7 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "84cfdbc7d3d0375006ba2676af74ff57d00a378af869a5d74e4a37fcf1c6e8e5"
+    "renderSha256": "84cfdbc7d3d0375006ba2676af74ff57d00a378af869a5d74e4a37fcf1c6e8e5",
+    "hint": "Нажмите «Заказать». После анимации нажмите ещё раз для сброса."
   }
 ];

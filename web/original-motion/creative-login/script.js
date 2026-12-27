@@ -46,15 +46,11 @@ scaleToFit();
 window.onresize = scaleToFit;
 
 function scaleToFit() {
-    const h = 800;
-
-    if (window.innerHeight < h) {
-        gsap.set(containerEl, {
-            scale: window.innerHeight / h,
-            transformOrigin: "50% 75%"
-        })
-    }
-
+    // The gears extend beyond the form. Fit the working part of the drawing.
+    gsap.set(containerEl, {
+        scale: Math.min(1, innerHeight / 800, innerWidth / 500),
+        transformOrigin: "50% 75%"
+    });
 }
 
 

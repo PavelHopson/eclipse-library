@@ -38,6 +38,25 @@ async function checkShadow(page, selector) {
   }
 }
 
+async function checkTouchCards(page, origin) {
+  for (const id of ['parallax-card','electric-border','border-card','neon-button','card-hover','product-card']) {
+    await page.goto(origin+'/exhibits.html?example='+id);
+    const frame = page.frameLocator('iframe.ex-ready');
+    const target = frame.locator('[aria-pressed]').first();
+    const pressed = value => frame.locator('[aria-pressed="'+value+'"]').first().waitFor();
+    assert.equal(await target.getAttribute('aria-pressed'), 'false', id);
+    await target.tap();
+    await pressed('true');
+    await target.evaluate(el => Promise.all(el.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished)));
+    await target.tap();
+    await frame.locator('[aria-pressed="true"]').waitFor({state:'detached'});
+    await target.press('Enter');
+    await pressed('true');
+    await target.press('Escape');
+    assert.equal(await target.getAttribute('aria-pressed'), 'false', id);
+  }
+}
+
 async function checkStudio(page, url) {
   const {origin, hostname, protocol} = new URL(url);
   assert(protocol === 'http:' && hostname === '127.0.0.1', 'A loopback preview is required');
@@ -194,8 +213,13 @@ async function checkStudio(page, url) {
   await click('#start-scene');
   await wait('.is-ready #demo-frame');
   const inner = page.frameLocator('#demo-frame');
-  await inner.locator('body').waitFor();
-  assert(await inner.locator('body').evaluate(() => innerWidth >= 540), 'Fixed desktop navigation is clipped');
+  await inner.locator('nav button').first().waitFor();
+  assert(await inner.locator('nav button').evaluateAll(buttons => buttons.every(button => {
+    const {left,right,height} = button.getBoundingClientRect();
+    return left >= 0 && right <= innerWidth && height >= 44;
+  })), 'Navigation buttons must fit the frame and remain tappable');
+  await inner.locator('nav button').last().click();
+  await inner.locator('nav li:last-child.active').waitFor();
   assert(await fit());
   for (const [code,n] of [['35mm',75],['backlight',36],['anamorphic',23]]) {
     await page.goto(origin+'/images.html');
@@ -207,6 +231,7 @@ async function checkStudio(page, url) {
 }
 module.exports = checkStudio;
 module.exports.checkShadow = checkShadow;
+module.exports.checkTouchCards = checkTouchCards;
 
 if (require.main === module) {
   (async () => {
@@ -220,6 +245,11 @@ if (require.main === module) {
       page.on('pageerror',err=>errors.push(err.message));
       await page.route('**/*',r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
       await checkStudio(page,origin);
+      const mobile = await browser.newPage({locale:'ru-RU',serviceWorkers:'block',hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
+      mobile.setDefaultTimeout(10000);
+      mobile.on('pageerror',err=>errors.push(err.message));
+      await mobile.route('**/*',r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
+      await checkTouchCards(mobile,origin);
       assert.deepEqual(errors,[]);
       console.log('Library studio passed');
     } finally { await browser.close(); }

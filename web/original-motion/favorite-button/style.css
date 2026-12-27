@@ -171,3 +171,10 @@ body {
   --background-default: #f4f7ff;
   --text-color-default: #1f2335;
 }
+
+body { margin: 0; }
+.box1, .box2 { padding: 0; }
+@media (max-width: 340px) {
+  body { flex-direction: column; }
+  .box1, .box2 { width: 100%; }
+}

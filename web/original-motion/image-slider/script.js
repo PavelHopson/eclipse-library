@@ -15,16 +15,18 @@ overlay.style.display = "none";
 
 burger.addEventListener("click", (e) => {
   showMenu = !showMenu;
+  gsap.killTweensOf(overlay);
+  burger.setAttribute('aria-expanded', String(showMenu));
   if (showMenu) {
     burger.classList.add("active");
     overlay.style.display = "block";
-    gsap.to(overlay, 1, {
+    gsap.to(overlay, 0.42, {
       clipPath: "polygon(0% 0%, 100% 0, 100% 100%, 0% 100%)",
-      ease: "expo.in"
+      ease: "power2.out"
     });
   } else {
     burger.classList.remove("active");
-    gsap.to(overlay, 1, {
+    gsap.to(overlay, 0.42, {
       clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
       ease: "expo.out",
       onComplete: () => (overlay.style.display = "none")
@@ -98,3 +100,15 @@ while (i < 5) {
 
   i++;
 }
+burger.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    burger.click();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (showMenu && e.key === 'Escape') {
+    burger.click();
+    burger.focus();
+  }
+});

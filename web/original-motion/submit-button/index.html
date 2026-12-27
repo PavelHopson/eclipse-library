@@ -12,25 +12,32 @@
 <link href="../vendor/da6b4e4681993f98c634.css" rel="stylesheet">
 <link href="../vendor/be7efc3191bf340d8578.css" rel="stylesheet">
 <link href="../vendor/9141e84c6628d1105cbc.css" rel="stylesheet"><link rel="stylesheet" href="../vendor/0559f418b7caebcc2c8b.css">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=3f248fe95e">
 
+<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
-   </button>
+
   <!--button -->
-<button class="btn8">
+<button class="btn8" aria-label="Отправить">
   <div class="btn8-first">
     <div class="top">
       <div class="dome"></div>
     </div>
     <div class="bottom"></div>
-    <p class='sub'>Отпра</p>
-    <p class='mit'>вить</p>
+    <div class="words"><p class='sub'>Отпра</p><p class='mit'>вить</p></div>
     <p class='thank'>Спасибо</p> 
   </div>
 </button>
-</div>
+<script>
+  const submit = document.querySelector('.btn8');
+  submit.addEventListener('click', () => {
+    submit.classList.remove('playing');
+    void submit.offsetWidth;
+    submit.classList.add('playing');
+  });
+</script>
 <!-- partial -->
   
 </body>

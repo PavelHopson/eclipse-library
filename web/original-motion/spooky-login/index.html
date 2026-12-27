@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -195,8 +195,15 @@
             }
             
             .image-panel {
-                min-height: 200px;
+                min-height: clamp(124px, 28vh, 200px);
             }
+        }
+        @media (max-width: 768px) {
+            .login-panel { padding: 18px 22px; }
+            .login-panel h2 { font-size: 24px; }
+            .login-panel p { margin-bottom: 12px; }
+            .message { margin-bottom: 0; padding: 10px; }
+            .message:empty { display: none; }
         }
     </style>
 </head>

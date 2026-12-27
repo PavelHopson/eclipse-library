@@ -237,3 +237,15 @@ form{ width: 100%; }
 
     .toggle-panel h1{font-size: 30px; }
 }
+
+@media (max-width: 650px) {
+  .container { min-height: 490px; height: calc(100vh - 16px); margin: 8px; }
+  .container h1 { margin: 0; font-size: clamp(20px, 6vw, 26px); line-height: 1.15; }
+  .container p { margin: 8px 0; font-size: 13px; }
+  .form-box { padding: 10px 16px; }
+  .input-box { margin: 10px 0; }
+  .input-box input { padding: 10px 40px 10px 14px; line-height: 20px; }
+  .forgot-link { margin: -2px 0 8px; }
+  .form-box .btn { height: 42px; }
+  .social-icons a { padding: 8px; font-size: 18px; margin: 0 5px; }
+}

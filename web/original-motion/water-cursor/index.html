@@ -61,7 +61,8 @@
         pointer-events: none;
       }
     </style>
-  </head>
+  <style>body { touch-action: pinch-zoom; }</style>
+</head>
   <body>
     <div class="bg"></div>
     <div class="giyu-bg" id="tbg"></div>
@@ -223,6 +224,7 @@
           },
           { passive: true },
         );
+        addEventListener("touchcancel", () => document.body.classList.remove("aura-active"));
         addEventListener("touchend", () =>
           document.body.classList.remove("aura-active"),
         );

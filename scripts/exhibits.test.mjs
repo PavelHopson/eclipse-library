@@ -8,6 +8,19 @@ const web = new URL('../web/', import.meta.url);
 const read = file => readFileSync(new URL(file,web), 'utf8');
 const inventory = JSON.parse(read('exhibit-list.js').trim().replace(/^window\.ECLIPSE_EXHIBITS = /, '').replace(/;$/, ''));
 
+test('the gallery and animation player show the same gesture for each original', () => {
+  const raw = read('original-motion-manifest.js');
+  const player = JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1));
+  for (const scene of JSON.parse(read('original-motion/manifest.json')).items) {
+    const card = inventory.find(c => c.id === scene.id);
+    const demo = player.find(c => c.id === scene.id);
+    assert.ok(scene.hint?.trim().length >= 15, scene.id);
+    assert.equal(demo?.hint, scene.hint, scene.id);
+    assert.equal(card?.tryIt, scene.hint, scene.id);
+    if (scene.check) assert.equal(card.check, scene.check, scene.id);
+  }
+});
+
 test('the published collection list is reproducible and links only to shipped demos', () => {
   execFileSync(process.execPath,[fileURLToPath(new URL('build-exhibit.mjs',import.meta.url)), '--check'], {windowsHide:true});
   const ids = new Set(inventory.map(c=>c.id));

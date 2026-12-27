@@ -251,6 +251,25 @@ nav > div:last-child > .active:after {
   top: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #fff;
+  background-color: #151921;
+  background-image: linear-gradient(90deg, #0006, transparent), url("../vendor/435641865cb8716ede02.jpg");
+  background-size: cover;
+  background-position: center;
   z-index: 100;
+}
+
+@media (orientation: portrait) {
+  .details { top: 26vh; text-shadow: 0 2px 18px #000; }
+  .details .place-box { height: 80px; }
+  .details .place-box .text { font-size: 44px; }
+  .details .desc { width: 82vw; font-size: 38px; }
+  .details .cta, nav { display: none; }
+  .details::before {
+    content: "";
+    position: absolute;
+    inset: -130px;
+    background: linear-gradient(90deg, #000b, #0000);
+    z-index: -1;
+    filter: blur(40px);
+  }
 }

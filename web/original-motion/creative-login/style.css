@@ -88,3 +88,8 @@ svg {
     stroke: #000000;
     fill: none
 }
+
+@media (pointer: coarse) {
+    .form-container .form-row input:not([type="checkbox"]) { height: 44px; font-size: 18px; }
+    .form-container .form-row input[type="checkbox"] { width: 30px; height: 30px; }
+}

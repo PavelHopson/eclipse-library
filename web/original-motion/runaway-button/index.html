@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="../vendor/0dc7f285796ae2dab2d6.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1affecff8e" />
 </head>
 <body>
   <div class="noise"></div>
@@ -15,7 +15,7 @@
     <header class="hero">
       <div class="eyebrow">КОМПОНЕНТ · 95</div>
       <h1><span>Убегающий</span><br><strong>Логин</strong></h1>
-      <p class="hero-copy">Кнопка «Войти» убегает, пока вы её не заслужите. Но только от курсора — клавиатура всегда побеждает.</p>
+      <p class="hero-copy">Подведите курсор или коснитесь «Войти». С клавиатуры кнопка остаётся на месте.</p>
     </header>
 
     <section class="card login-card">
@@ -27,7 +27,7 @@
 
       <div class="title-wrap">
         <h2>Войти</h2>
-        <p id="leadCopy">Пустая форма? Кнопка уходит от курсора на полной скорости.</p>
+        <p id="leadCopy">Попробуйте поймать кнопку до заполнения полей.</p>
       </div>
 
       <form id="loginForm" autocomplete="off" novalidate>
@@ -58,7 +58,7 @@
         </div>
 
         <div class="runaway-section">
-          <div class="runway" id="runway" aria-hidden="true">
+          <div class="runway" id="runway">
             <div class="runway-outline"></div>
             <div class="cursor-door">У курсора всегда есть дверь</div>
             <button type="submit" id="submitBtn" class="submit-btn">
@@ -73,9 +73,9 @@
         <div class="info-box" id="infoBox">
           <div class="info-icon">i</div>
           <div>
-            <p id="statusLine1">Пустая форма — кнопка убегает.</p>
+            <p id="statusLine1">В пустой форме кнопка убегает.</p>
             <p id="statusLine2">Одно поле — вдвое медленнее.</p>
-            <p id="statusLine3">Два поля — кнопка фиксируется навсегда.</p>
+            <p id="statusLine3">Два заполненных поля останавливают кнопку.</p>
           </div>
         </div>
 
@@ -114,11 +114,11 @@
       </article>
     </section>
 
-    <footer class="micro-footer">Только курсор · Tab + Enter всегда работают · Нулевые зависимости</footer>
+    <footer class="micro-footer">Для проверки используйте вымышленные данные</footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=eea6ece4ed"></script>
 </body>
 </html>

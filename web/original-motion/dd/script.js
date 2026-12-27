@@ -88,7 +88,7 @@ function onMousemove(e) {
         e.touches
             ? ((pos.x = e.touches[0].pageX), (pos.y = e.touches[0].pageY))
             : ((pos.x = e.clientX), (pos.y = e.clientY)),
-            e.preventDefault();
+            e.cancelable && e.preventDefault();
     }
 
     function l(e) {
@@ -99,7 +99,7 @@ function onMousemove(e) {
     document.removeEventListener('mousemove', onMousemove),
     document.removeEventListener('touchstart', onMousemove),
     document.addEventListener('mousemove', c),
-    document.addEventListener('touchmove', c),
+    document.addEventListener('touchmove', c, {passive: false}),
     document.addEventListener('touchstart', l),
     c(e),
     o(),
@@ -160,7 +160,7 @@ const renderCanvas = function () {
         offset: 285,
     });
     document.addEventListener('mousemove', onMousemove);
-    document.addEventListener('touchstart', onMousemove);
+    document.addEventListener('touchstart', onMousemove, {passive: false});
     document.body.addEventListener('orientationchange', resizeCanvas);
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('focus', () => {

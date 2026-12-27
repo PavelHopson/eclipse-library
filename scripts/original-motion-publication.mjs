@@ -42,7 +42,7 @@ export function inspect(base=path.join(root,'web')){
   const html=fs.readFileSync(path.join(base,page),'utf8');assert.match(html,/sandbox="allow-scripts"/);assert.doesNotMatch(html,/allow-same-origin|allow-forms|allow-popups|allow-top-navigation/);
   assert.ok(html.includes('original-motion-manifest.js?v='+manifest.buildVersion),'Stale version: '+page);
  }
- const names=['motion-viewer.css','motion-fit.js','animations.html','animation-original.html','original-motion.js','original-motion.css','original-motion-standalone.js','original-motion-manifest.js',...[...expected].map(name=>'original-motion/'+name)].sort();
+ const names=['motion-viewer.css','motion-fit.js','motion-touch.js','animations.html','animation-original.html','original-motion.js','original-motion.css','original-motion-standalone.js','original-motion-manifest.js',...[...expected].map(name=>'original-motion/'+name)].sort();
  const publishedNames=new Set(names);
  for(const item of manifest.items)checkImageReferences(fs.readFileSync(path.join(base,item.path),'utf8'),item.path,publishedNames);
  const entries=names.map(name=>{safePath(name);const file=path.join(base,name);assert.ok(!fs.lstatSync(file).isSymbolicLink());const bytes=canonical(name,fs.readFileSync(file));assert.ok(bytes.length>0&&bytes.length<16e6,name+' size');if(textExtensions.has(path.extname(name)))checkText(bytes.toString('utf8'),name);assert.ok(!bytes.subarray(0,160).toString().includes('jQuery v2.2.4'),'Retired jQuery');return {path:name,bytes:bytes.length,sha256:sha256(bytes)}});

@@ -39,7 +39,7 @@ body {
     z-index: -1;
     border-radius: 5px;
 }
-.card:hover .wrapper{
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .card .wrapper{
     transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
     box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
     -webkit-box-shadow:2px 35px 32px -8px rgba(0, 0, 0, 0.75);
@@ -79,18 +79,18 @@ body {
     );
     border-radius: 5px;
 }
-.card:hover .wrapper::before,
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .card .wrapper::before,
 .wrapper::after{
     opacity: 1;
 }
-.card:hover .wrapper::after{
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .card .wrapper::after{
     height: 120px;
 }
 .title {
     width: 100%;
     transition: transform 0.5s;
 }
-.card:hover .title {
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .card .title {
     transform: translate3d(0%, -50px, 100px);
 }
   .character {
@@ -100,8 +100,14 @@ body {
     position: absolute;
     z-index: -1;
   }
-  .card:hover .character {
+  a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .card .character {
     opacity: 1;
     transform: translate3d(0%, -30%, 100px);
   }
-  
+
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+@media (max-width: 643px) {
+  :root { --card-height: min(44vh, 60vw); }
+  .card { padding-inline: 5vw; margin-inline: 4vw; }
+}

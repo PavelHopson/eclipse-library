@@ -211,3 +211,8 @@ body .twitter svg {
 
 /* CSS Coding END... */
 
+body { margin: 0; }
+@media (max-width: 370px) {
+  body { flex-direction: column; }
+  .white, .dark { min-height: 50vh; }
+}

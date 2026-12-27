@@ -486,3 +486,10 @@ h2 {
   inset: calc(var(--border-size) * -1);
   border-width: calc(var(--border-size) * 1);
 }
+
+article[data-glow] { touch-action: pinch-zoom; }
+
+@media (max-width: 360px) {
+  .dg.ac .dg.main, .dg.ac .close-button { max-width: 100vw; margin-right: 0; }
+  article[data-glow] { max-width: calc(100vw - 28px); }
+}

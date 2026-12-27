@@ -293,3 +293,11 @@ section {
     grid-row: 4/5;
   }
 }
+
+@media (max-width: 450px) {
+  nav { padding: 1em; margin-top: 0; }
+  section { padding: 96px 1em 2em; max-height: 100vh; box-sizing: border-box; overflow-y: auto; }
+  #burger { padding: 10px; box-sizing: content-box; }
+}
+
+#burger:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }

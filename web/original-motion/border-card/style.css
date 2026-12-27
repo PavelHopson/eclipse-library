@@ -38,7 +38,7 @@ body{
 
 }
 
-.card:hover{
+.card:is(:hover:where(html:not(.tap-mode) *), [data-lit]){
 
     height: 450px;
 
@@ -132,7 +132,7 @@ body{
 
 }
 
-.card:hover .imgBx{
+.card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .imgBx{
 
     width: 250px;
 
@@ -242,7 +242,7 @@ body{
 
 }
 
-.card:hover .content .details{
+.card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .content .details{
 
     transform: translateY(0);
 
@@ -348,4 +348,18 @@ body{
 
     opacity: 1;
 
+}
+
+.card:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+@media (max-width: 375px) {
+  .card { width: 92vw; }
+  .card .content .details { padding: 24px 12px; }
+  .card .content .details .actionBtn { gap: 8px; }
+  .card .content .details .actionBtn button { padding: 10px 12px; }
+}
+
+body { min-height: max(100vh, 518px); padding-top: 50px; }
+@media (max-width: 390px) {
+  .card .content .details .data { font-size: 14px; }
 }

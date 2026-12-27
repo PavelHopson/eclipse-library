@@ -8,15 +8,15 @@ const web=fileURLToPath(new URL('../web/',import.meta.url));
 const read=f=>fs.readFileSync(path.join(web,f),'utf8');
 const originals=JSON.parse(read('original-motion/manifest.json')).items;
 const cards=[];
-function add(id,file,title,group,category,hint,keywords=''){
+function add(id,file,title,group,category,hint,keywords='',lesson){
   assert(/^[a-z0-9-]+$/.test(id)&&!cards.some(c=>c.id===id),id);
   assert(/^[\w/-]+\.html(?:\?scene=[\w-]+)?$/.test(file)&&fs.existsSync(path.join(web,file.split('?')[0])),file);
   const [tryIt,check]=exerciseFor(id,group);
-  cards.push({id,file,title,group,category,hint,keywords,tryIt,check});
+  cards.push({id,file,title,group,category,hint,keywords,tryIt:lesson?.hint||tryIt,check:lesson?.check||check});
 }
 const family={files:'Файлы',feedback:'Эффекты',auth:'Авторизация',navigation:'Навигация',commerce:'Коммерция',payment:'Оплата'};
 const actions={click:'Нажмите на элемент внутри сцены',pointer:'Ведите курсор по сцене',auto:'Анимация запускается сама',input:'Используйте вымышленные данные',scroll:'Прокрутите внутри сцены'};
-for(const m of originals) if(!m.missing?.length) add(m.id,m.path,m.title,'Оригиналы',m.category,m.hint||actions[m.action]||actions.click,m.sourceFolder.split('/').pop());
+for(const m of originals) if(!m.missing?.length) add(m.id,m.path,m.title,'Оригиналы',m.category,m.hint||actions[m.action]||actions.click,m.sourceFolder.split('/').pop(),m);
 const data=read('animation-demos.js');
 const labs=JSON.parse(data.slice(data.indexOf('['),data.lastIndexOf(']')+1));
 for(const m of labs) add('lab-'+m.id,m.file,m.label,'Интерфейсы',family[m.category],m.description,[m.title,...m.tags].join(' '));

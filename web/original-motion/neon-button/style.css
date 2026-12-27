@@ -30,7 +30,7 @@ a{
     transition: 0.5s;
 }
 
-a:hover{
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]){
     background: var(--clr);
     color: var(--clr);
     letter-spacing: 0.25em;
@@ -67,7 +67,7 @@ a i::before{
     transition: 0.5s;
 }
 
-a:hover i::before{
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) i::before{
     width: 20px;
     left: 20%;
 }
@@ -84,7 +84,14 @@ a i::after{
     transition: 0.5s;
 }
 
-a:hover i::after{
+a:is(:hover:where(html:not(.tap-mode) *), [data-lit]) i::after{
     width: 20px;
     left: 80%;
+}
+
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+@media (max-width: 659px) {
+  body { flex-direction: column; gap: clamp(22px, 6vh, 42px); }
+  a { text-align: center; min-width: 210px; }
 }

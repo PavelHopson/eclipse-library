@@ -40,7 +40,7 @@ body{
   transition: 0.5s ease-in-out;
 }
 
-.container .card:hover:before{
+.container .card:is(:hover:where(html:not(.tap-mode) *), [data-lit]):before{
   clip-path: circle(300px at 80% -20%);
 }
 
@@ -70,7 +70,7 @@ body{
   transition: 0.5s;
 }
 
-.container .card:hover .imgBx{
+.container .card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .imgBx{
   top: 0%;
   transform: translateY(0%);
     
@@ -94,7 +94,7 @@ body{
   z-index: 10;
 }
 
-.container .card:hover .contentBx{
+.container .card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx{
   height: 210px;
 }
 
@@ -117,13 +117,13 @@ body{
   padding-bottom: 0;
 }
 
-.container .card:hover .contentBx .size{
+.container .card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx .size{
   opacity: 1;
   visibility: visible;
   transition-delay: 0.5s;
 }
 
-.container .card:hover .contentBx .color{
+.container .card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx .color{
   opacity: 1;
   visibility: visible;
   transition-delay: 0.6s;
@@ -197,7 +197,7 @@ body{
   margin-top: 0;
 }
 
-.container .card:hover .contentBx a{
+.container .card:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx a{
   opacity: 1;
   transform: translateY(0px);
   transition-delay: 0.75s;
@@ -234,7 +234,7 @@ body{
   transition: 0.5s ease-in-out;
 }
 
-.container1 .card1:hover:before{
+.container1 .card1:is(:hover:where(html:not(.tap-mode) *), [data-lit]):before{
   clip-path: circle(300px at 80% -20%);
 }
 
@@ -260,7 +260,7 @@ body{
   transition: 0.5s;
 }
 
-.container1 .card1:hover .imgBx1{
+.container1 .card1:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .imgBx1{
   top: 0%;
   transform: translateY(0%);
     
@@ -284,7 +284,7 @@ body{
   z-index: 10;
 }
 
-.container1 .card1:hover .contentBx1{
+.container1 .card1:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx1{
   height: 210px;
 }
 
@@ -307,13 +307,13 @@ body{
   padding-bottom: 0;
 }
 
-.container1 .card1:hover .contentBx1 .size1{
+.container1 .card1:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx1 .size1{
   opacity: 1;
   visibility: visible;
   transition-delay: 0.5s;
 }
 
-.container1 .card1:hover .contentBx1 .color1{
+.container1 .card1:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx1 .color1{
   opacity: 1;
   visibility: visible;
   transition-delay: 0.6s;
@@ -383,9 +383,17 @@ body{
   margin-top: 0;
 }
 
-.container1 .card1:hover .contentBx1 a{
+.container1 .card1:is(:hover:where(html:not(.tap-mode) *), [data-lit]) .contentBx1 a{
   opacity: 1;
   transform: translateY(0px);
   transition-delay: 0.75s;
   
+}
+
+.card:focus-visible, .card1:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+body { margin: 0; }
+@media (max-width: 759px) {
+  body { flex-direction: column; gap: 32px; padding-block: 36px; box-sizing: border-box; }
+  .container .card, .container1 .card1 { width: min(320px, 92vw); }
 }
