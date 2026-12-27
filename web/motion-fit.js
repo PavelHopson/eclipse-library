@@ -13,14 +13,14 @@
     if (!frame) return;
     const id = /^original-motion\/([\w-]+)\//.exec(frame.getAttribute('src'))?.[1];
     const width = minimum.get(id);
-    const bar = box?.querySelector('.browser-bar');
-    const height = solo ? innerHeight - solo.offsetTop : box.clientHeight - (bar?.offsetHeight || 0);
+    const bar = solo ? document.querySelector('header') : box.querySelector('.browser-bar');
+    const height = (solo ? innerHeight : box.clientHeight) - (bar?.offsetHeight || 0);
     const available = solo ? innerWidth : box.clientWidth;
     const fitWidth = width && available ? Math.min(1, available / width) : 1;
-    const scale = id === 'card-opening' && height ? Math.min(fitWidth,height / 800) : fitWidth;
+    const scale = id === 'card-opening' && height > 0 ? Math.min(fitWidth,height / 800) : fitWidth;
     frame.style.zoom = scale < 1 ? String(scale) : '';
     // The title bar has an unscaled height.
-    if (bar) frame.style.height = scale < 1 ? (height/scale)+'px' : '';
+    if (bar) frame.style.height = scale < 1 && height > 0 ? (height/scale)+'px' : '';
   }
   new ResizeObserver(fit).observe(box || document.documentElement);
   new MutationObserver(fit).observe(box || solo, {childList:true,subtree:true,attributes:true,attributeFilter:['src']});
