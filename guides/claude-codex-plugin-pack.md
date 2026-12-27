@@ -46,8 +46,8 @@ $skill-creator
 Codex-install:
 
 ```powershell
-git clone https://github.com/obra/superpowers.git C:\Users\garaa\.codex\superpowers
-New-Item -ItemType Junction -Path C:\Users\garaa\.agents\skills\superpowers -Target C:\Users\garaa\.codex\superpowers\skills
+git clone https://github.com/obra/superpowers.git "$HOME\.codex\superpowers"
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\superpowers" -Target "$HOME\.codex\superpowers\skills"
 ```
 
 Когда применять:
@@ -104,8 +104,8 @@ args = ["-y", "context-mode"]
 Codex-install:
 
 ```powershell
-git clone https://github.com/AgriciDaniel/claude-seo.git C:\Users\garaa\.codex\claude-seo
-New-Item -ItemType Junction -Path C:\Users\garaa\.agents\skills\claude-seo -Target C:\Users\garaa\.codex\claude-seo\skills
+git clone https://github.com/AgriciDaniel/claude-seo.git "$HOME\.codex\claude-seo"
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\claude-seo" -Target "$HOME\.codex\claude-seo\skills"
 ```
 
 Когда применять:

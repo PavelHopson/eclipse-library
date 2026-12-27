@@ -1,4 +1,4 @@
-/* Local, fail-closed review surface for Webclaw knowledge.candidate.v1 files. */
+/* Local review only. Editorial imports never become Webclaw evidence. */
 export const MAX_MARKDOWN_BYTES = 512 * 1024;
 export const MAX_FILE_BYTES = 2 * 1024 * 1024;
 export const REVIEW_GATES = Object.freeze([
@@ -41,6 +41,7 @@ function isBlockedHost(hostname) {
 }
 
 function isPublicSource(rawUrl, errors) {
+  if (typeof rawUrl !== 'string') { errors.push('source.url must be a URL string'); return null; }
   let parsed;
   try { parsed = new URL(rawUrl); } catch { errors.push('source.url must be a valid URL'); return null; }
   if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.hash || isBlockedHost(parsed.hostname)) {
@@ -62,15 +63,27 @@ export async function sha256Hex(value) {
 export async function validateCandidateForReview(candidate) {
   const errors = [];
   exactKeys(candidate, TOP_LEVEL, 'candidate', errors);
-  if (candidate?.schemaVersion !== 'knowledge.candidate.v1') errors.push('schemaVersion must be knowledge.candidate.v1');
+  const editorial = candidate?.schemaVersion === 'eclipse.editorial-candidate.v1';
+  if (!editorial && candidate?.schemaVersion !== 'knowledge.candidate.v1') errors.push('Unsupported schemaVersion');
   if (!/^[a-f0-9]{64}$/.test(candidate?.candidateId || '')) errors.push('candidateId must be lowercase SHA-256 hex');
-  if (!Number.isInteger(candidate?.createdAtEpochMs) || candidate.createdAtEpochMs < 1) errors.push('createdAtEpochMs must be a positive integer');
+  if (!Number.isSafeInteger(candidate?.createdAtEpochMs) || candidate.createdAtEpochMs < 1
+      || candidate.createdAtEpochMs > 8640000000000000) errors.push('createdAtEpochMs must be a valid timestamp');
 
   exactKeys(candidate?.source, SOURCE_LEVEL, 'source', errors);
   const sourceUrl = isPublicSource(candidate?.source?.url, errors);
   if (candidate?.source?.title !== null && typeof candidate?.source?.title !== 'string') errors.push('source.title must be string or null');
   if (!/^[a-f0-9]{64}$/.test(candidate?.source?.contentHashSha256 || '')) errors.push('source.contentHashSha256 must be lowercase SHA-256 hex');
-  if (candidate?.source?.extractor !== 'eclipse-claw') errors.push('source.extractor must be eclipse-claw');
+  if (editorial) {
+    const { extractor, title, url } = candidate.source ?? {};
+    if (!['hermes', 'library-archive'].includes(extractor)) errors.push('Unknown editorial source');
+    if (typeof title !== 'string' || !title.trim() || title.length > 300 || /[\r\n\0]/.test(title)) errors.push('Invalid editorial title');
+    if (typeof url !== 'string' || sourceUrl?.protocol !== 'https:' || sourceUrl.search || sourceUrl.port
+        || /[?#\s\\]/.test(url) || !sourceUrl.hostname.includes('.') || /^\d+\.\d+\.\d+\.\d+$/.test(sourceUrl.hostname)) {
+      errors.push('Editorial source must use a public HTTPS domain without query parameters');
+    }
+    if (extractor === 'hermes' && !['openai.com', 'www.openai.com', 'huggingface.co', 'deepmind.google',
+      'github.com', 'github.blog', 'blog.github.com'].includes(sourceUrl?.hostname)) errors.push('Unknown Hermes source');
+  } else if (candidate?.source?.extractor !== 'eclipse-claw') errors.push('source.extractor must be eclipse-claw');
   if (candidate?.source?.publicOnly !== true) errors.push('source.publicOnly must be true');
 
   exactKeys(candidate?.content, CONTENT_LEVEL, 'content', errors);
@@ -95,7 +108,11 @@ export async function validateCandidateForReview(candidate) {
   if (typeof markdown === 'string' && /^[a-f0-9]{64}$/.test(candidate?.source?.contentHashSha256 || '')) {
     const contentHash = await sha256Hex(markdown);
     if (candidate.source.contentHashSha256 !== contentHash) errors.push('source.contentHashSha256 does not match markdown');
-    if (sourceUrl && candidate.candidateId !== await sha256Hex(`${sourceUrl.toString()}\n${contentHash}`)) errors.push('candidateId does not match source URL and content hash');
+    if (sourceUrl) {
+      const { extractor, url, title } = candidate.source;
+      const identity = editorial ? [extractor, url, title, contentHash].join('\n') : `${sourceUrl.toString()}\n${contentHash}`;
+      if (candidate.candidateId !== await sha256Hex(identity)) errors.push('candidateId does not match source URL and content hash');
+    }
   }
   return Object.freeze({ ok: errors.length === 0, errors: Object.freeze(errors) });
 }
@@ -151,7 +168,7 @@ function renderMeta(root, candidate) {
     ['Кандидат ID', candidate.candidateId || '—', false],
     ['Контент SHA-256', candidate.source?.contentHashSha256 || '—', false],
     ['Получен', Number.isInteger(candidate.createdAtEpochMs) ? new Date(candidate.createdAtEpochMs).toISOString() : '—', false],
-    ['Извлекатель', candidate.source?.extractor || '—', false],
+    ['Происхождение', ({ hermes: 'Черновик Hermes', 'library-archive': 'Архив Library', 'eclipse-claw': 'Webclaw' })[candidate.source?.extractor] || '—', false],
   ];
   rows.forEach(([label, value, link]) => {
     const item = document.createElement('div');
@@ -178,7 +195,38 @@ function downloadPacket(packet) {
   anchor.href = url;
   anchor.download = `eclipse-library-candidate-${id}-${packet.decision}.json`;
   anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// The browser persists a digest and a receipt only. The imported text and notes
+// belong to the downloaded file. Reopening that text cannot create a new draft.
+function localReceipt(digest, packet = null) {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('eclipse.review.receipts', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('drafts');
+    req.onerror = req.onblocked = () => reject(new Error('storage'));
+    req.onsuccess = () => {
+      const db = req.result;
+      try {
+        const tx = db.transaction('drafts', packet ? 'readwrite' : 'readonly');
+        const entries = tx.objectStore('drafts');
+        const read = entries.get(digest);
+        tx.oncomplete = () => resolve(read.result);
+        tx.onabort = () => reject(new Error('storage'));
+        read.onsuccess = () => {
+          if (packet && !read.result) entries.add(packet, digest);
+        };
+        db.close();
+      } catch (error) { db.close(); reject(error); }
+    };
+  });
+}
+
+function comparableURL(value) {
+  try {
+    const url = new URL(value);
+    return url.hostname.toLowerCase().replace(/^www\./, '') + url.port + url.pathname.replace(/\/+$/, '') + url.search;
+  } catch { return ''; }
 }
 
 if (typeof document !== 'undefined') {
@@ -199,6 +247,7 @@ if (typeof document !== 'undefined') {
   const rejectCandidate = document.querySelector('#rejectCandidate');
   const gateInputs = [...document.querySelectorAll('[data-gate]')];
   let candidate = null;
+  let importSequence = 0;
   let validation = { ok: false, errors: ['Файл ещё не проверен.'] };
 
   const setStatus = (root, message, state = 'neutral') => {
@@ -206,23 +255,75 @@ if (typeof document !== 'undefined') {
     root.className = `status status-${state}`;
   };
   const currentGates = () => Object.fromEntries(gateInputs.map((input) => [input.dataset.gate, input.checked]));
-  const updateActions = () => {
-    const draftReady = canSaveDraft(validation, currentGates());
-    const hasValidCandidate = validation.ok === true && candidate;
-    saveDraft.disabled = !draftReady;
-    rejectCandidate.disabled = !hasValidCandidate;
-    if (!hasValidCandidate) {
-      decisionState.textContent = 'Сначала загрузите корректный кандидат';
-      decisionHint.textContent = 'JSON должен пройти все структурные проверки.';
-    } else if (draftReady) {
-      decisionState.textContent = 'Кандидат готов к локальному draft';
-      decisionHint.textContent = 'Пакет будет скачан и не изменит каталог.';
-    } else {
-      const passed = REVIEW_GATES.filter(({ id }) => currentGates()[id]).length;
-      decisionState.textContent = `${passed} из ${REVIEW_GATES.length} gates пройдено`;
-      decisionHint.textContent = 'Отметьте все пункты после отдельной проверки evidence и лицензии.';
+  const catalogInput = document.querySelector('#localCatalog');
+  const duplicateGate = document.querySelector('#duplicateGate');
+  const matchHint = document.querySelector('#matchHint');
+  const revise = document.querySelector('#reviseCandidate');
+  let receipt, conflict, unavailable, checking, saving;
+  let snapshot, lookup = 0;
+  function compareCatalog() {
+    conflict = null;
+    if (!candidate) return;
+    if (!snapshot) {
+      setStatus(matchHint, 'Сверьте каталог вручную или выберите локальный catalog-index.json для проверки адреса и названия.');
+      return;
     }
-  };
+    const clean = s => s.trim().toLowerCase().replace(/\s+/g,' ');
+    const url = comparableURL(candidate.source.url);
+    conflict = snapshot.find(x => comparableURL(x.url) === url);
+    const sameName = snapshot.find(x => clean(x.title) === clean(candidate.source.title || ''));
+    if (conflict) setStatus(matchHint, 'Этот адрес уже есть в каталоге. Верните правку к карточке «' + conflict.title + '».', 'error');
+    else if (sameName) setStatus(matchHint, 'Совпало название «' + sameName.title + '». Проверьте прежний адрес и содержание вручную.');
+    else setStatus(matchHint, 'Совпадений по адресу и названию нет. Проверено записей ' + snapshot.length + '. Проверьте содержание вручную.');
+  }
+  catalogInput.addEventListener('change', async () => {
+    const file = catalogInput.files?.[0];
+    if (!file) return;
+    const token = ++lookup;
+    duplicateGate.checked = false;
+    checking = true;
+    updateActions();
+    try {
+      if (file.size > 12 * 1024 * 1024) throw Error();
+      const data = JSON.parse(await file.text());
+      if (token !== lookup) return;
+      if (data?.schemaVersion !== 2 || !Array.isArray(data.items) || !data.items.length ||
+          data.totals?.all !== data.items.length ||
+          !data.items.every(r => typeof r?.title === 'string' && typeof r.url === 'string' && comparableURL(r.url))) throw Error();
+      snapshot = data.items;
+      compareCatalog();
+    } catch {
+      if (token !== lookup) return;
+      setStatus(matchHint, 'Не удалось прочитать каталог. Выберите catalog-index.json ещё раз. Прежняя сверка не сброшена.', 'error');
+    } finally {
+      if (token === lookup) {
+        catalogInput.value = '';
+        checking = false;
+        updateActions();
+      }
+    }
+  });
+  duplicateGate.addEventListener('change',updateActions);
+  function updateActions() {
+    const hasValidCandidate = validation.ok === true && candidate;
+    const ready = canSaveDraft(validation, currentGates()) && duplicateGate.checked && !conflict && !unavailable;
+    saveDraft.disabled = !ready || saving || checking || !!(receipt && receipt.id !== candidate?.candidateId);
+    rejectCandidate.disabled = revise.disabled = !hasValidCandidate || saving || !note.value.trim();
+    duplicateGate.disabled = !!conflict || checking;
+    saveDraft.textContent = receipt ? 'Повторить скачивание' : 'Сохранить черновик';
+    if (!hasValidCandidate) {
+      decisionState.textContent = 'Сначала загрузите корректный файл';
+      decisionHint.textContent = 'JSON должен пройти все структурные проверки.';
+    } else if (unavailable || conflict || receipt) {
+      decisionState.textContent = unavailable ? 'Проверка дублей недоступна' : conflict ? 'Адрес занят' : 'Этот текст уже был сохранён как черновик';
+      decisionHint.textContent = unavailable ? 'Разрешите локальное хранилище и заново откройте файл.' : conflict || receipt.id !== candidate.candidateId ?
+        'Передайте изменения в существующую запись.' : 'Для повторного скачивания подтвердите проверки и введите ту же заметку.';
+    } else {
+      const passed = REVIEW_GATES.filter(({ id }) => currentGates()[id]).length + Number(duplicateGate.checked);
+      decisionState.textContent = ready ? 'Черновик готов к сохранению' : passed + ' из 5 проверок пройдено';
+      decisionHint.textContent = ready ? 'Браузер предложит скачать файл с решением.' : 'Для отказа или возврата укажите причину.';
+    }
+  }
   const showValidation = () => {
     badge.dataset.state = validation.ok ? 'valid' : 'invalid';
     badge.textContent = validation.ok ? 'Структура подтверждена' : 'Проверка не пройдена';
@@ -237,8 +338,15 @@ if (typeof document !== 'undefined') {
   };
   const resetReview = () => {
     candidate = null;
+    receipt = conflict = null;
+    unavailable = checking = false;
+    lookup++;
+    duplicateGate.checked = false;
     validation = { ok: false, errors: ['Файл ещё не проверен.'] };
     panel.hidden = true;
+    metaRoot.replaceChildren();
+    contentRoot.textContent = '';
+    contentCount.textContent = '';
     fileInput.value = '';
     gateInputs.forEach((input) => { input.checked = false; });
     note.value = '';
@@ -249,6 +357,7 @@ if (typeof document !== 'undefined') {
   };
   const parseFile = async (file) => {
     if (!file) return;
+    const sequence = ++importSequence;
     resetReview();
     if (file.size > MAX_FILE_BYTES) {
       setStatus(importStatus, 'Файл больше 2 МБ и не был открыт.', 'error');
@@ -256,8 +365,21 @@ if (typeof document !== 'undefined') {
     }
     setStatus(importStatus, 'Читаю файл локально и проверяю хэш…');
     try {
-      candidate = JSON.parse(await file.text());
-      validation = await validateCandidateForReview(candidate);
+      const parsed = JSON.parse(await file.text());
+      const checked = await validateCandidateForReview(parsed);
+      if (sequence !== importSequence) return;
+      if (checked.ok) {
+        let local = null;
+        let failed = false;
+        try { local = await localReceipt(parsed.source.contentHashSha256); }
+        catch { failed = true; }
+        if (sequence !== importSequence) return;
+        receipt = local;
+        unavailable = failed;
+      }
+      candidate = checked.ok ? parsed : null;
+      compareCatalog();
+      validation = checked;
       panel.hidden = false;
       if (candidate && typeof candidate === 'object') {
         renderMeta(metaRoot, candidate);
@@ -268,6 +390,7 @@ if (typeof document !== 'undefined') {
       setStatus(importStatus, validation.ok ? 'Кандидат проверен локально. Сеть не использовалась.' : `Кандидат отклонён валидатором: ${validation.errors.length} проблем.`, validation.ok ? 'success' : 'error');
       updateActions();
     } catch (error) {
+      if (sequence !== importSequence) return;
       candidate = null;
       validation = { ok: false, errors: [error instanceof SyntaxError ? 'Файл не является корректным JSON.' : 'Не удалось проверить файл локально.'] };
       panel.hidden = false;
@@ -279,16 +402,47 @@ if (typeof document !== 'undefined') {
 
   fileInput.addEventListener('change', () => parseFile(fileInput.files?.[0]));
   gateInputs.forEach((input) => input.addEventListener('change', updateActions));
-  note.addEventListener('input', () => { noteCount.textContent = `${note.value.length} / 1600`; });
-  rejectCandidate.addEventListener('click', () => {
-    if (!candidate || !validation.ok) return;
-    downloadPacket(createDecisionPacket(candidate, currentGates(), 'rejected', note.value));
-    setStatus(decisionStatus, 'Кандидат отклонён. Скачан локальный rejection-пакет; каталог не изменён.', 'success');
-  });
-  saveDraft.addEventListener('click', () => {
-    if (!candidate || !canSaveDraft(validation, currentGates())) return;
-    downloadPacket(createDecisionPacket(candidate, currentGates(), 'draft', note.value));
-    setStatus(decisionStatus, 'Draft-пакет скачан. Для каталога потребуется отдельное ручное согласование.', 'success');
+  note.addEventListener('input', () => { noteCount.textContent = note.value.length + ' / 1600'; updateActions(); });
+  function refuse(revision) {
+    if (!candidate || !validation.ok || !note.value.trim() || saving) return;
+    // v1 only permits draft and rejected. Revision is a reason for rejection.
+    const reason = (revision ? 'На доработку. ' : '') + note.value.trim();
+    if (reason.length > 1600) {
+      setStatus(decisionStatus, 'Сократите причину до 1 586 символов, чтобы поместилась пометка о доработке.', 'error');
+      return;
+    }
+    downloadPacket(createDecisionPacket(candidate, currentGates(), 'rejected', reason));
+    setStatus(decisionStatus, revision ? 'Файл замечаний передан браузеру. Исправленный материал проверьте заново.' : 'Файл с причиной отказа передан браузеру. Каталог не изменён.', 'success');
+  }
+  rejectCandidate.addEventListener('click', () => refuse(false));
+  revise.addEventListener('click', () => refuse(true));
+  saveDraft.addEventListener('click', async () => {
+    if (!candidate || saveDraft.disabled || !duplicateGate.checked || !canSaveDraft(validation, currentGates())) return;
+    saving = true;
+    fileInput.disabled = catalogInput.disabled = true;
+    document.querySelector('.evidence-gates').disabled = note.disabled = true;
+    updateActions();
+    try {
+      const id = candidate.candidateId;
+      const signature = await sha256Hex(JSON.stringify([id, note.value.trim(), candidate]));
+      const digest = candidate.source.contentHashSha256;
+      const entry = { id, signature, createdAt: new Date().toISOString() };
+      const previous = await localReceipt(digest, entry);
+      const known = !!receipt;
+      receipt = previous || entry;
+      if (receipt.signature !== signature || previous && !known) {
+        setStatus(decisionStatus, 'Этот текст уже проверили. Вторая запись не создана. Проверьте исходный файл и заметку.', 'error');
+        return;
+      }
+      downloadPacket(createDecisionPacket(candidate, currentGates(), 'draft', note.value.trim(), receipt.createdAt));
+      setStatus(decisionStatus, 'Файл передан браузеру. Проверьте загрузки. Каталог не изменён.', 'success');
+    } catch {
+      setStatus(decisionStatus, 'Не удалось подготовить файл. Проверьте доступ к локальному хранилищу и повторите.', 'error');
+    } finally {
+      saving = fileInput.disabled = catalogInput.disabled = false;
+      document.querySelector('.evidence-gates').disabled = note.disabled = false;
+      updateActions();
+    }
   });
   updateActions();
 }

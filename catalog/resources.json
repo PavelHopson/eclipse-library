@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "migratedAt": "2026-08-03",
   "totals": {
-    "items": 796,
-    "all": 811
+    "items": 978,
+    "all": 978
   },
   "items": [
     {
@@ -426,7 +426,7 @@
       "type": "oss",
       "category": "Frontend и дизайн",
       "subcategory": "Интерактивные маскоты",
-      "simpleDescription": "Готовая коллекция: 53 персонажа и 5 дополнительных стилей лисы, 116 WebP-листов. Предпросмотр, скачивание и инструкция по подключению. Исходный React-компонент реагирует на курсор и нажатия.",
+      "simpleDescription": "Готовая коллекция: 52 персонажа и 5 дополнительных стилей лисы, 114 WebP-листов. Предпросмотр, скачивание и инструкция по подключению. Исходный React-компонент реагирует на курсор и нажатия.",
       "useCases": [
         "Персонаж рядом с приветствием или поиском",
         "Маскот на странице портфолио или ссылок",
@@ -492,10 +492,10 @@
           "https://github.com/nilbuild/page-mascot/blob/76a44ed9180063bf4852b9dd724b656f4a828ac7/LICENSE"
         ],
         "assetCollection": {
-          "variants": 58,
-          "baseCharacters": 53,
-          "images": 116,
-          "bytes": 21440188,
+          "variants": 57,
+          "baseCharacters": 52,
+          "images": 114,
+          "bytes": 21026550,
           "allBlobHashesVerified": true,
           "browserDecodeVerified": true,
           "archiveDownloadVerified": true,
@@ -506,7 +506,7 @@
           "production": false,
           "checks": [
             "search and categories",
-            "58 selectable variants",
+            "57 selectable variants",
             "9 directions and 9 reactions",
             "real downloads and matching hashes",
             "keyboard and touch",
@@ -838,7 +838,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Материалы 2R можно цитировать со ссылкой. Для копирования, переработки и распространения нужно предварительное разрешение администратора.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -866,7 +866,15 @@
         "category": "Подборка Eclipse (10–16.06.2026)",
         "subcategory": "Промпт-коллекции (вынесено в prompts/)"
       },
-      "addedAt": "2026-06-10"
+      "addedAt": "2026-06-10",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://2r.ru/terms-of-use"
+        }
+      ]
     },
     {
       "id": "6-промптов-для-языка-github-com",
@@ -992,7 +1000,7 @@
         "Android",
         "CLI"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код AB Download Manager доступен по Apache-2.0. При распространении приложить лицензию, сохранить требуемые уведомления, обозначить изменения и учесть NOTICE при наличии.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -1020,7 +1028,20 @@
         "category": "️ Dev Tools & CLI",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/amir1376/ab-download-manager/blob/7d7c936248930637f304193ccf2af14e39d4ee31/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/amir1376/ab-download-manager/blob/7d7c936248930637f304193ccf2af14e39d4ee31/README.md"
+        }
+      ]
     },
     {
       "id": "ace-step-1-5-github-com",
@@ -1082,7 +1103,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В Adventure AI пользователь сохраняет права на сгенерированные изображения с учётом правил поставщика модели.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -1110,7 +1131,15 @@
         "category": "Подборка Eclipse (май 2026)",
         "subcategory": "Медиа, аватары, монтаж"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.adventuregen.ai/terms"
+        }
+      ]
     },
     {
       "id": "agent-orchestrator-github-com",
@@ -1249,7 +1278,7 @@
       "type": "skill",
       "category": "Подборка Eclipse",
       "subcategory": "Агенты, скиллы, dev-инструменты",
-      "simpleDescription": "agent-skills (tech-leads-club) — Библиотека ПРОВЕРЕННЫХ SKILL.md для код-агентов (Claude Code / Cursor / Cline / Codex). Упор на безопасность: авторы приводят, что >13% скиллов с маркетплейсов содержат критические уязвимости, а тут — static analysis + Snyk Agent Scan + ручная курация, без бинарников. Установка npx @tech-leads-club/agent-skills (интерактивный визард). MIT (движок) /…. Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
+      "simpleDescription": "Каталог навыков для Codex и других инструментов разработки. В нём есть файлы SKILL.md и утилита командной строки для работы с каталогом. Код утилиты и тексты навыков лицензируются отдельно.",
       "useCases": [
         "Разобраться, подходит ли agent-skills (tech-leads-club) для вашей задачи",
         "Проверить возможности на небольшом тестовом сценарии до интеграции"
@@ -1257,7 +1286,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "mit",
+      "license": "MIT для кода и CLI. Авторские SKILL.md по умолчанию под CC-BY-4.0. Для каталога нужна атрибуция Tech Leads Club. У сторонних навыков свои условия.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -1265,12 +1294,12 @@
         "runtime": "cloud"
       },
       "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
+      "trustReason": "Условия лицензии сверены по первоисточникам 27.12.2026. Остальные сведения из первоначального описания требуют отдельной проверки.",
       "projects": [],
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
+        "У отдельных навыков могут быть свои требования. Перед копированием откройте нужный SKILL.md и сохраните указание авторства."
       ],
       "verifiedAt": null,
       "quickStart": [
@@ -1285,7 +1314,25 @@
         "category": "Подборка Eclipse (23–27.06.2026)",
         "subcategory": "Агенты, скиллы, dev-инструменты"
       },
-      "addedAt": "2026-06-23"
+      "addedAt": "2026-06-23",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "LICENSE · 5f4930b7",
+          "url": "https://github.com/tech-leads-club/agent-skills/blob/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "README.md · 5f4930b7",
+          "url": "https://github.com/tech-leads-club/agent-skills/blob/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/README.md"
+        }
+      ],
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0",
+        "terms": "MIT для кода и CLI. Авторские SKILL.md по умолчанию под CC-BY-4.0. Для каталога нужна атрибуция Tech Leads Club. У сторонних навыков свои условия.",
+        "observedSpdx": "NOASSERTION"
+      }
     },
     {
       "id": "agentic-project-management-github-com",
@@ -1651,7 +1698,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "На странице курса указана MIT. Перед использованием отдельных примеров сверить их состав и сторонние материалы.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -1683,7 +1730,15 @@
         "category": "Подборка Eclipse (18–19.07.2026)",
         "subcategory": "Learning / education"
       },
-      "addedAt": "2026-07-18"
+      "addedAt": "2026-07-18",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://aiengineeringfromscratch.com/"
+        }
+      ]
     },
     {
       "id": "ai-file-sorter-github-com",
@@ -1835,7 +1890,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "AI Stupid Level сохраняет права на тестовые задания, данные и оформление. У исходников веб-приложения и SDK отдельные лицензии.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -1863,7 +1918,15 @@
         "category": "Подборка Eclipse (23–27.06.2026)",
         "subcategory": "Мониторинг моделей и роутинг"
       },
-      "addedAt": "2026-06-23"
+      "addedAt": "2026-06-23",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://aistupidlevel.info/terms"
+        }
+      ]
     },
     {
       "id": "ai-website-cloner-template-github-com",
@@ -2065,7 +2128,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Репозиторий перенесён с forrestchang на multica-ai. До распространения нужно уточнить исходное уведомление об авторстве.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -2093,7 +2156,20 @@
         "category": "AI & Claude Code",
         "subcategory": "Оркестрация и агенты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md#L169-L171"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "animegen",
@@ -2665,7 +2741,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана Apache-2.0. Файл LICENSE по ссылке из README в этой ревизии не найден. Условия подписки Apify и сторонних Actors проверяют отдельно.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -2693,7 +2769,20 @@
         "category": "AI & Claude Code",
         "subcategory": "Парсинг и данные"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/apify/agent-skills/blob/64aa987a6c6d1609a09aa6ed717c5ba8687e1392/README.md#L171-L173"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ]
     },
     {
       "id": "apple-design-skill",
@@ -2880,7 +2969,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "alphaXiv предназначен для личного использования. Коммерческое воспроизведение материалов сервиса требует отдельного разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -2910,7 +2999,15 @@
         "category": "Подборка Eclipse (23–27.06.2026)",
         "subcategory": "Агенты, скиллы, dev-инструменты"
       },
-      "addedAt": "2026-06-23"
+      "addedAt": "2026-06-23",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.alphaxiv.org/terms"
+        }
+      ]
     },
     {
       "id": "astro-astro-build",
@@ -3049,7 +3146,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Собственные постеры Audio Guide разрешено публиковать, в том числе в монетизируемых материалах. Сохранять все подписи и указывать источник с активной ссылкой на страницу при технической возможности.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -3079,7 +3176,15 @@
         "category": "Подборка Eclipse (02.07.2026)",
         "subcategory": "Product UX / hardware references"
       },
-      "addedAt": "2026-07-02"
+      "addedAt": "2026-07-02",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://audio-guide.ykj13.ru/license/"
+        }
+      ]
     },
     {
       "id": "audio-transcriber-ai-audiotranscriber-io",
@@ -3096,7 +3201,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Пользователь сохраняет права на загруженное аудио и расшифровку. Обработка требует необходимых разрешений и согласий.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -3128,7 +3233,15 @@
         "category": "Подборка Eclipse (05.07.2026)",
         "subcategory": "Voice / transcription / calls"
       },
-      "addedAt": "2026-07-05"
+      "addedAt": "2026-07-05",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://audiotranscriber.io/terms-of-service/"
+        }
+      ]
     },
     {
       "id": "auto-claude-github-com",
@@ -3176,58 +3289,6 @@
       "addedAt": null
     },
     {
-      "id": "auto-prompt-github-com",
-      "url": "https://github.com/AIDotNet/auto-prompt",
-      "title": "Auto Prompt",
-      "type": "prompt",
-      "category": "AI & Claude Code",
-      "subcategory": "Промпт-коллекции",
-      "simpleDescription": "Auto Prompt — Оптимизатор промптов — классифицирует, переписывает, переводит, добавляет reasoning-команды, сотни готовых шаблонов. Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
-      "useCases": [
-        "Разобраться, подходит ли Auto Prompt для вашей задачи",
-        "Проверить возможности на небольшом тестовом сценарии до интеграции"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "license": "LGPL-3.0-or-later",
-      "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
-      "access": {
-        "cost": "free",
-        "signup": "unknown",
-        "runtime": "cloud"
-      },
-      "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
-      "projects": [],
-      "decision": "reference",
-      "riskLevel": "medium",
-      "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
-      ],
-      "verifiedAt": "2026-08-17",
-      "quickStart": [
-        "Откройте официальный источник и проверьте владельца, лицензию и дату обновления.",
-        "Не передавайте secrets или рабочие данные; начните с пустого тестового проекта.",
-        "Сравните результат с текущим способом работы и только потом решайте об интеграции."
-      ],
-      "reviewStatus": "verified",
-      "source": {
-        "file": "README.md",
-        "line": 233,
-        "category": "AI & Claude Code",
-        "subcategory": "Промпт-коллекции"
-      },
-      "addedAt": null,
-      "licenseEvidence": [
-        {
-          "kind": "license",
-          "label": "Official repository license file reviewed 2026-08-17",
-          "url": "https://github.com/AIDotNet/auto-prompt/blob/main/LICENSE"
-        }
-      ]
-    },
-    {
       "id": "autoresearch-github-com",
       "url": "https://github.com/karpathy/autoresearch",
       "title": "autoresearch",
@@ -3242,7 +3303,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Лицензия проекта сама по себе не подтверждает права на скачиваемые обучающие данные.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -3270,7 +3331,20 @@
         "category": "AI & Claude Code",
         "subcategory": "ML Training & Research"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/README.md#L90-L92"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "autoskill-github-com",
@@ -3959,7 +4033,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Базовый код Bagisto под MIT. Модули сторонних разработчиков и размещение проверяются отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -3987,7 +4061,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Headless-движки (для разработчиков · self-host · бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/bagisto/bagisto/blob/4be81120c8b133a7732ff1cf1f28c74ea7b8d7e3/LICENSE"
+        }
+      ]
     },
     {
       "id": "baidu-unlimited-ocr-github-com",
@@ -4101,7 +4183,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. MIT также указана в package.json плагина. Лицензия самого OpenClaw проверяется отдельно.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -4129,7 +4211,25 @@
         "category": "AI & Claude Code",
         "subcategory": "OpenClaw экосистема"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/ThisIsJeron/openclaw-better-gateway/blob/a927b08b1e8f4291f718efee0b187e1b970c1bde/README.md#L146-L148"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/ThisIsJeron/openclaw-better-gateway/blob/a927b08b1e8f4291f718efee0b187e1b970c1bde/package.json#L25"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "blender-buddy-superhivemarket-com",
@@ -4191,7 +4291,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Открытые проекты можно смотреть и скачивать. Изменение, распространение и производство по проекту зависят от его лицензии.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -4221,7 +4321,15 @@
         "category": "Подборка Eclipse (02.07.2026)",
         "subcategory": "Product UX / hardware references"
       },
-      "addedAt": "2026-07-02"
+      "addedAt": "2026-07-02",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://boardrepo.com/terms"
+        }
+      ]
     },
     {
       "id": "bolt-slides",
@@ -4581,7 +4689,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Burner Mail есть пользовательское соглашение. Сервис и обработка почты не покрываются свободной лицензией на код.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -4609,7 +4717,15 @@
         "category": "Подборка Eclipse (28.05–05.06.2026)",
         "subcategory": "Privacy / OPSEC"
       },
-      "addedAt": "2026-05-28"
+      "addedAt": "2026-05-28",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://burnermail.io/terms-and-conditions"
+        }
+      ]
     },
     {
       "id": "buzz-github-com",
@@ -4655,51 +4771,6 @@
         "subcategory": "Медиа, 3D, монтаж, транскрипция"
       },
       "addedAt": null
-    },
-    {
-      "id": "bypass-paywalls-chrome-clean-magnolia1234-github-com",
-      "url": "https://github.com/csns1/bypass-paywalls-chrome-clean-magnolia1234",
-      "title": "bypass-paywalls-chrome-clean-magnolia1234",
-      "type": "grey",
-      "category": "Подборка Eclipse",
-      "subcategory": "Privacy / OPSEC",
-      "simpleDescription": "bypass-paywalls-chrome-clean-magnolia1234 — Chromium extension · Обход pay-wall на сотнях news / academic / paid-content sites одним кликом. Без трекинга, без телеметрии, не мешает uBlock Origin. Все Chromium-браузеры. Grey-zone: морально/юридически спорно (publishers теряют revenue). Личное использование на свой риск; не использовать в продуктовых пайплайнах как content-source. Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
-      "useCases": [
-        "Разобраться, подходит ли bypass-paywalls-chrome-clean-magnolia1234 для вашей задачи",
-        "Проверить возможности на небольшом тестовом сценарии до интеграции"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "license": "Нужно проверить в официальном источнике",
-      "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
-      "access": {
-        "cost": "freemium",
-        "signup": "unknown",
-        "runtime": "cloud"
-      },
-      "trust": "caution",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
-      "projects": [],
-      "decision": "reference",
-      "riskLevel": "high",
-      "risks": [
-        "Есть признаки повышенного security, privacy или legal риска; не запускайте без ручного аудита и sandbox."
-      ],
-      "verifiedAt": null,
-      "quickStart": [
-        "Откройте официальный источник и проверьте владельца, лицензию и дату обновления.",
-        "Не передавайте secrets или рабочие данные; начните с пустого тестового проекта.",
-        "Сравните результат с текущим способом работы и только потом решайте об интеграции."
-      ],
-      "reviewStatus": "inferred",
-      "source": {
-        "file": "README.md",
-        "line": 1075,
-        "category": "Подборка Eclipse (27.05.2026)",
-        "subcategory": "Privacy / OPSEC"
-      },
-      "addedAt": "2026-05-27"
     },
     {
       "id": "bytedance-seed-audio-1-0-fal-ai",
@@ -5082,7 +5153,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "ChatCut допускает коммерческую публикацию собственных роликов из материалов, на которые у пользователя есть права.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -5112,7 +5183,20 @@
         "category": "Подборка Eclipse (09–13.07.2026)",
         "subcategory": "Media / voice / content"
       },
-      "addedAt": "2026-07-09"
+      "addedAt": "2026-07-09",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://chatcut.io/terms"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://chatcut.io/docs/usage-policy"
+        }
+      ]
     },
     {
       "id": "claude-ads",
@@ -5231,7 +5315,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Claude различаются частные и коммерческие условия. Для API и рабочих аккаунтов проверить договор своей организации.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -5259,7 +5343,15 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "🤖 Собрать лендинг нейросетью (Claude · Codex · Kimi)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.anthropic.com/legal/consumer-terms"
+        }
+      ]
     },
     {
       "id": "claude-code-action-anthropic-github-com",
@@ -6433,7 +6525,7 @@
         "Self-host",
         "Cloud"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. MIT также указана в package.json. В README отмечено заимствование из claude-code-proxy. Перед распространением нужно проверить его условия и уведомления.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -6461,7 +6553,25 @@
         "category": "AI & Claude Code",
         "subcategory": "LLM роутинг и оптимизация"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/MadAppGang/claudish/blob/bd73ae51719c06f3074372bdb71a5dde5e3f3ac1/README.md#L1584-L1590"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/MadAppGang/claudish/blob/bd73ae51719c06f3074372bdb71a5dde5e3f3ac1/package.json#L58"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "clawrouter-github-com",
@@ -6572,7 +6682,7 @@
         "Cloud",
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Cloudflare Drop проверить условия Cloudflare и ограничения публичной раздачи файлов. Права на загружаемые материалы нужны отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -6602,7 +6712,15 @@
         "category": "Подборка Eclipse (09–13.07.2026)",
         "subcategory": "Deploy / web ops"
       },
-      "addedAt": "2026-07-09"
+      "addedAt": "2026-07-09",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.cloudflare.com/terms/"
+        }
+      ]
     },
     {
       "id": "cloudflare-is-it-agent-ready-isitagentready-com",
@@ -6685,7 +6803,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Cloudflare Pages подпадает под договор об использовании сервиса. Для конкретного аккаунта уточнить тариф и обработку данных.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -6713,7 +6831,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "База данных + хостинг (бесплатный старт)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.cloudflare.com/terms/"
+        }
+      ]
     },
     {
       "id": "cloudflare-workers-ai",
@@ -6928,7 +7054,7 @@
       "platforms": [
         "CLI"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для использования Codex учитывать договор OpenAI с владельцем аккаунта, тип подписки и регион. Условия клиентского кода проверять отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -6956,7 +7082,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "🤖 Собрать магазин нейросетью (Claude · Codex · Kimi) — главный путь"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://openai.com/policies/terms-of-use/"
+        }
+      ]
     },
     {
       "id": "cohere-platform",
@@ -7378,7 +7512,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Исходный навык discovery-interview в репозитории Continuous-Claude-v3 доступен по MIT. Сохранять уведомления об авторстве и текст разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -7408,7 +7542,20 @@
         "category": "Скиллы для Claude",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/parcadei/Continuous-Claude-v3/blob/d07ff4b06b62f43771bc0c927d0211b734d6149e/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/parcadei/Continuous-Claude-v3/blob/d07ff4b06b62f43771bc0c927d0211b734d6149e/.claude/skills/discovery-interview/SKILL.md"
+        }
+      ]
     },
     {
       "id": "conversation-steganography-github-com",
@@ -7472,7 +7619,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код Coolify под Apache-2.0. Облачный тариф и внешние образы требуют отдельной проверки.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -7500,7 +7647,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "База данных + хостинг (бесплатный старт)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/coollabsio/coolify/blob/1b40338690b2c8d85d45d699b0cd5be6c87853c5/LICENSE"
+        }
+      ]
     },
     {
       "id": "cosyvoice-3-github-com",
@@ -8059,7 +8214,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "DeepSeek передаёт пользователю свои права на его результаты в пределах закона и договора. Для входных данных нужны необходимые разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -8087,7 +8242,15 @@
         "category": "Подборка Eclipse (апрель 2026)",
         "subcategory": "Skills, маркетинг, агенты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
+        }
+      ]
     },
     {
       "id": "deja-view",
@@ -8388,7 +8551,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "mit",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Для данных финансовых провайдеров и доступа к API нужны отдельные основания.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -8416,7 +8579,25 @@
         "category": "AI & Claude Code",
         "subcategory": "Финансовый AI"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md#L190-L192"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md#L30-L70"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "director-s-console-github-com",
@@ -8659,7 +8840,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Draper даёт непередаваемое право пользоваться сервисом в пределах заказа. Права на ввод и результат не заявляет, но клиент сам оценивает возможность применения отчётов.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -8689,7 +8870,15 @@
         "category": "Подборка Eclipse (05.07.2026)",
         "subcategory": "Operational tables / business validation"
       },
-      "addedAt": "2026-07-05"
+      "addedAt": "2026-07-05",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://draper.chat/terms"
+        }
+      ]
     },
     {
       "id": "dreamina-seedream-entry-dreamina-capcut-com",
@@ -8706,7 +8895,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Сверить общие правила CapCut, региональные дополнения и условия Dreamina для конкретной генерации. Не считать все материалы доступными коммерчески.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -8734,7 +8923,15 @@
         "category": "Подборка Eclipse (08.07.2026)",
         "subcategory": "Media / image generation"
       },
-      "addedAt": "2026-07-08"
+      "addedAt": "2026-07-08",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.capcut.com/clause/terms-of-service"
+        }
+      ]
     },
     {
       "id": "duoguodizhi-duoguodizhi-com",
@@ -9157,7 +9354,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Ecwid действует договор Lightspeed. Проверить подключённые продукты и приложения, условия обработки данных и оплаты.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -9185,7 +9382,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "No-code / без программирования (запасной вариант — если не хочешь даже нейросеть)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.ecwid.com/terms-of-service"
+        }
+      ]
     },
     {
       "id": "edit-banana-github-com",
@@ -9559,7 +9764,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Копирование учебных материалов, публикация на других сайтах и передача третьим лицам требуют согласия Engoo.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -9587,7 +9792,15 @@
         "category": "Обучение IT (бесплатно)",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://engoo.com/terms_of_use"
+        }
+      ]
     },
     {
       "id": "entryconditions-com-entryconditions-com",
@@ -9741,7 +9954,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Перед распространением нужно проверить уведомления об авторстве используемых навыков и материалов других авторов.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -9769,7 +9982,20 @@
         "category": "AI & Claude Code",
         "subcategory": "Оркестрация и агенты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/WorldFlowAI/everything-claude-code/blob/432485ba6b92c14fb357276a98957f348bcff9ee/README.md#L386-L388"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "fable-5-system-prompt-leak-github-com",
@@ -10190,7 +10416,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Xservus Limited сохраняет все права на Fingerprint Detector. Для распространения, изменений и коммерческого использования требуется её явное письменное разрешение.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -10220,7 +10446,15 @@
         "category": "Подборка Eclipse (02.07.2026)",
         "subcategory": "Privacy / security / workstation"
       },
-      "addedAt": "2026-07-02"
+      "addedAt": "2026-07-02",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/mr-r3b00t/fingerprintdetector/blob/5f689e29b3011e0048653bf9fca97b4b0145c0b5/README.md#L105-L109"
+        }
+      ]
     },
     {
       "id": "firecrawl-github-com",
@@ -10293,7 +10527,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Общие правила Fish Audio ограничивают бесплатное использование. Для платного приложения есть коммерческое исключение. Для API и конкретного голоса условия уточнять отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -10328,7 +10562,15 @@
         "category": "Подборка Eclipse (05.07.2026)",
         "subcategory": "Voice / transcription / calls"
       },
-      "addedAt": "2026-07-05"
+      "addedAt": "2026-07-05",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://fish.audio/terms/"
+        }
+      ]
     },
     {
       "id": "flashpoint-archive-flashpointarchive-org",
@@ -10390,7 +10632,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "У Flowbite открытый код под MIT, документация под CC BY 3.0, версия Pro по отдельной EULA.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -10418,7 +10660,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Дизайн / UI (бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://flowbite.com/docs/getting-started/license/"
+        }
+      ]
     },
     {
       "id": "fluenttweaker",
@@ -10566,7 +10816,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Без письменного соглашения Foglamp запрещает перепродавать облачный сервис или выдавать его за собственный. Передавать можно только данные, на обработку которых есть права.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -10598,7 +10848,15 @@
         "category": "Подборка Eclipse (18–19.07.2026)",
         "subcategory": "AI models / coding / research"
       },
-      "addedAt": "2026-07-18"
+      "addedAt": "2026-07-18",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.foglamp.dev/terms"
+        }
+      ]
     },
     {
       "id": "footrue-toolbox",
@@ -10782,7 +11040,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Использование сайта регулируют условия freeCodeCamp. Лицензии отдельных учебных материалов и исходников проверять отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -10810,7 +11068,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Обучение / гайды (бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.freecodecamp.org/news/terms-of-service/"
+        }
+      ]
     },
     {
       "id": "freedomain-github-com",
@@ -10985,7 +11251,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Google разрешает использовать код отслеживания и SDK в необходимом для Analytics объёме. Лицензия ограничена и не допускает сублицензирования.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -11013,7 +11279,15 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Аналитика и скорость"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://marketingplatform.google.com/about/analytics/terms/us/"
+        }
+      ]
     },
     {
       "id": "gemini-3-5-flash-gemini-google",
@@ -11031,7 +11305,7 @@
         "CLI",
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Gemini применяются правила Google и конкретного продукта. Версия модели, регион и доступ через API влияют на применимые условия.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -11059,7 +11333,15 @@
         "category": "Подборка Eclipse (май 2026)",
         "subcategory": "AI, навыки, ресёрч"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://policies.google.com/terms"
+        }
+      ]
     },
     {
       "id": "gemini-gemini-google-com",
@@ -11076,7 +11358,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Google не заявляет прав на оригинальные результаты генерации. Пользователь отвечает за соблюдение чужих прав.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -11106,7 +11388,15 @@
         "category": "Подборка Eclipse (02.07.2026)",
         "subcategory": "Learning / knowledge systems"
       },
-      "addedAt": "2026-07-02"
+      "addedAt": "2026-07-02",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://policies.google.com/terms"
+        }
+      ]
     },
     {
       "id": "gemini-omni-gemini-google",
@@ -11123,7 +11413,7 @@
       "platforms": [
         "Cloud"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для видео в приложении Gemini действуют условия Google. Сервис не претендует на оригинальный результат генерации.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -11151,7 +11441,15 @@
         "category": "AI & Claude Code",
         "subcategory": "Видеопродакшн и VFX"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://policies.google.com/terms"
+        }
+      ]
     },
     {
       "id": "gemini-voyager-nagi-ovo-github-com",
@@ -11827,7 +12125,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для AI Studio и Gemini API действуют особые условия. В бесплатный режим нельзя отправлять конфиденциальную, личную или чувствительную информацию.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -11860,7 +12158,15 @@
         "category": "Подборка Eclipse (05.07.2026)",
         "subcategory": "Prompting / coding / content"
       },
-      "addedAt": "2026-07-05"
+      "addedAt": "2026-07-05",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://ai.google.dev/gemini-api/terms"
+        }
+      ]
     },
     {
       "id": "google-ai-studio-apps-aistudio-google-com",
@@ -11879,7 +12185,7 @@
         "API",
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "У AI Studio и Gemini API дополнительные условия Google. Проверить режим использования данных для платных и бесплатных запросов.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -11910,7 +12216,15 @@
         "category": "Подборка Eclipse (27.05.2026)",
         "subcategory": "Native apps generation"
       },
-      "addedAt": "2026-05-27"
+      "addedAt": "2026-05-27",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://ai.google.dev/gemini-api/terms"
+        }
+      ]
     },
     {
       "id": "google-antigravity-2-0-antigravity-google",
@@ -11927,7 +12241,7 @@
       "platforms": [
         "CLI"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Правила Antigravity отдельно описывают использование взаимодействий для развития продукта и настройки управления этим использованием.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -11955,7 +12269,15 @@
         "category": "AI & Claude Code",
         "subcategory": "AI Coding Agents"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://antigravity.google/terms"
+        }
+      ]
     },
     {
       "id": "google-drive-pdf-drive-google-com",
@@ -12074,7 +12396,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В AI Studio и Gemini API Google не претендует на оригинальные результаты. Может требоваться указание источников.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "paid",
@@ -12107,7 +12429,15 @@
         "category": "Подборка Eclipse (30.06–01.07.2026)",
         "subcategory": "LLM routing / model access"
       },
-      "addedAt": "2026-06-30"
+      "addedAt": "2026-06-30",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://ai.google.dev/gemini-api/terms"
+        }
+      ]
     },
     {
       "id": "gpt-5-5-prompt-guide-openai-developers-openai-com",
@@ -12465,7 +12795,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Действуют условия площадки Gumroad. Лицензию на каждую покупку предоставляет её продавец.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "paid",
@@ -12493,7 +12823,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "No-code / без программирования (запасной вариант — если не хочешь даже нейросеть)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://gumroad.com/terms"
+        }
+      ]
     },
     {
       "id": "hackingtool-github-com",
@@ -12622,7 +12960,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Автор ссылается на отсутствующий файл. Для внешних моделей и наборов данных проверяют собственные условия.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -12653,7 +12991,20 @@
         "category": "Подборка Eclipse (10–16.06.2026)",
         "subcategory": "Обучение / гайды"
       },
-      "addedAt": "2026-06-10"
+      "addedAt": "2026-06-10",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/f583971942064486ab474ceb2c472469558ef8e6/README.md#L171-L173"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "handwritinggeneration-nastyboget-github-com",
@@ -12716,7 +13067,7 @@
         "Self-host",
         "Cloud"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В Hearica права на загруженный материал, расшифровки и переводы остаются у пользователя. Нужны разрешения и согласия на запись и обработку.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -12744,7 +13095,15 @@
         "category": "Media & Download",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://hearica.com/terms-of-service"
+        }
+      ]
     },
     {
       "id": "hermes-agent",
@@ -12938,7 +13297,7 @@
     },
     {
       "id": "hide-my-email-apple-support-apple-com",
-      "url": "https://support.apple.com/en-us/105078",
+      "url": "https://support.apple.com/ru-ru/guide/icloud/mme38e1602db/icloud",
       "title": "Hide My Email (Apple)",
       "type": "privacy",
       "category": "Privacy / OPSEC",
@@ -12951,7 +13310,7 @@
       "platforms": [
         "Cloud"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Hide My Email относится к сервисам iCloud. Условия зависят от аккаунта и подписки.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -12979,7 +13338,15 @@
         "category": "Privacy / OPSEC",
         "subcategory": "Email-алиасы и одноразовые контакты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.apple.com/legal/internet-services/icloud/en/terms.html"
+        }
+      ]
     },
     {
       "id": "higgsfield-virality-predictor-higgsfield-ai",
@@ -12996,7 +13363,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Higgsfield получает лицензию на обработку. Для анализа и публикации чужого ролика нужны собственные основания. Сервис не претендует на права на пользовательский ввод и результат.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -13024,7 +13391,20 @@
         "category": "SEO & Маркетинг",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://higgsfield.ai/terms-of-use-agreement"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially"
+        }
+      ]
     },
     {
       "id": "how-to-ai-ruben-hassid-substack-ruben-substack-com",
@@ -13762,7 +14142,7 @@
         "Self-host",
         "Cloud"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "При соблюдении договора Inworld передаёт пользователю свои права на результат. Права на загруженный материал остаются у пользователя.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -13790,7 +14170,15 @@
         "category": "Media & Download",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://inworld.ai/terms"
+        }
+      ]
     },
     {
       "id": "jan-local-ai",
@@ -14752,7 +15140,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Права на размещённые работы сохраняют авторы. Коммерческое переиспользование данных Landbook и обучение моделей требуют письменного согласия.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -14780,7 +15168,15 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Дизайн-инспирация и ассеты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://land-book.com/terms-of-service"
+        }
+      ]
     },
     {
       "id": "language-model-builder",
@@ -14923,7 +15319,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Lazyweb запрещает массовый сбор и систематическую раздачу библиотеки вне работы над собственным продуктом. Нельзя перепродавать сервис или копировать его для конкурирующего продукта.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -14951,7 +15347,20 @@
         "category": "Подборка Eclipse (май 2026)",
         "subcategory": "Дизайн и UI для агентов"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.lazyweb.com/terms"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://www.lazyweb.com/copyright"
+        }
+      ]
     },
     {
       "id": "learn-git-branching-learngitbranching-js-org",
@@ -15536,7 +15945,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Веб-клиент LocalSend под Apache-2.0. Сеть и передаваемые данные требуют собственной проверки.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -15564,7 +15973,15 @@
         "category": "Подборка Eclipse (28.05–05.06.2026)",
         "subcategory": "Dev-утилиты"
       },
-      "addedAt": "2026-05-28"
+      "addedAt": "2026-05-28",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/localsend/web/blob/8fd3e7f6522f2ddc7c4cb0d237bb995ed95313c0/LICENSE"
+        }
+      ]
     },
     {
       "id": "longcat-video-avatar-1-5-huggingface-co",
@@ -15898,7 +16315,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Decart передаёт пользователю свои права на результат и допускает коммерческое использование при соблюдении договора. Нужны права на входные материалы.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -15929,7 +16346,15 @@
         "category": "Подборка Eclipse (18–19.07.2026)",
         "subcategory": "Media / image / audio"
       },
-      "addedAt": "2026-07-18"
+      "addedAt": "2026-07-18",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://decart.ai/terms"
+        }
+      ]
     },
     {
       "id": "lyra-prompt-optimizer-github-com",
@@ -16002,7 +16427,7 @@
         "Self-host",
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. В README правообладателем указан Maddyrampant. Лицензии сторонних компонентов проверяют отдельно.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -16035,7 +16460,20 @@
         "category": "Подборка Eclipse (18–19.07.2026)",
         "subcategory": "Media / image / audio"
       },
-      "addedAt": "2026-07-18"
+      "addedAt": "2026-07-18",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/Maddyrampant/MaddyPix/blob/6227f017b81c04c1a849cc5e14e2857456ab41cf/README.md#L204-L206"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "maestro-github-com",
@@ -16194,7 +16632,7 @@
       "platforms": [
         "Windows"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Это заявление из README. Оно не подтверждает права на сторонние файлы и безопасность программы.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -16222,7 +16660,20 @@
         "category": "Privacy / OPSEC",
         "subcategory": "AppSec / Security tooling (defensive)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/belrinn/MatrixDefender-4.2/blob/48ad9940d54ff21ee9a0e35e900edd83d8d2a821/README.md#L27"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "maxfusion-maxfusion-ai",
@@ -16239,7 +16690,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Maxfusion разрешает показывать и распространять готовые видео по неисключительной непередаваемой лицензии, допускает ограниченный монтаж. Извлекать и раздавать исходные видеошаблоны нельзя.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -16270,7 +16721,15 @@
         "category": "Подборка Eclipse (09–13.07.2026)",
         "subcategory": "Media / voice / content"
       },
-      "addedAt": "2026-07-09"
+      "addedAt": "2026-07-09",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://maxfusion.ai/terms"
+        }
+      ]
     },
     {
       "id": "medusa-docs-docs-medusajs-com",
@@ -16333,7 +16792,7 @@
         "Self-host",
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Базовая часть Medusa под MIT. Материалы Enterprise Edition исключены и лицензируются отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -16361,7 +16820,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Headless-движки (для разработчиков · self-host · бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/medusajs/medusa/blob/1405d3df4ba82d04732b9192aeda8a1492996e1b/LICENSE"
+        }
+      ]
     },
     {
       "id": "medusa-next-js-storefront-docs-medusajs-com",
@@ -16378,7 +16845,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код шаблона Next.js Starter Medusa под MIT. Иллюстрации, данные и платные модули магазина отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -16406,7 +16873,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Готовые витрины / стартеры (Next.js · React · free)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/medusajs/nextjs-starter-medusa/blob/9818886f06e493cb2249733d114d339aa216ef00/LICENSE"
+        }
+      ]
     },
     {
       "id": "memory-lancedb-github-com",
@@ -16934,7 +17409,7 @@
         "Self-host",
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код MiroTalk P2P доступен по GNU AGPLv3. Пользователям изменённой сетевой версии нужно предложить соответствующие исходники. Для закрытых продуктов автор предлагает отдельные лицензии.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -16962,7 +17437,30 @@
         "category": "Self-hosted Платформы",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/miroslavpejic85/mirotalk/blob/44606ba87f8b2f749e0362459d26f9a883f02698/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/miroslavpejic85/mirotalk/blob/44606ba87f8b2f749e0362459d26f9a883f02698/README.md"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/miroslavpejic85/mirotalk/blob/44606ba87f8b2f749e0362459d26f9a883f02698/package.json"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://docs.mirotalk.com/license/"
+        }
+      ]
     },
     {
       "id": "misotts-8b-misolabs-github-com",
@@ -16971,7 +17469,7 @@
       "type": "drop",
       "category": "Подборка Eclipse",
       "subcategory": "Голос / TTS (для Hopson Sentinel · Eclipse Chat voice)",
-      "simpleDescription": "MisoTTS 8B (MisoLabs) — Python / Local · 8B эмотивный TTS (RVQ Transformer на Llama-3.2 + Sesame CSM), one-shot клон с ~10 сек, латентность 110 мс, modified MIT. Под аудиокниги/озвучки/подкасты. Только английский на 28.05–05.06 → для RU остаётся GPT-SoVITS / CosyVoice. На радар как самый «человечный» по эмоциям (HF demo). Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
+      "simpleDescription": "Модель синтеза речи с локальным запуском. Для работы нужны основные веса и дополнительные компоненты. Требования к памяти зависят от выбранной точности.",
       "useCases": [
         "Разобраться, подходит ли MisoTTS 8B (MisoLabs) для вашей задачи",
         "Проверить возможности на небольшом тестовом сценарии до интеграции"
@@ -16979,7 +17477,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "mit",
+      "license": "Modified MIT для кода и основных весов. Для коммерческого продукта с более чем 50 млн активных пользователей за месяц или месячной выручкой свыше 10 млн долларов США требуется заметная надпись «Miso Labs» в интерфейсе.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -16987,7 +17485,7 @@
         "runtime": "cloud"
       },
       "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
+      "trustReason": "Условия лицензии сверены по первоисточникам 27.12.2026. Остальные сведения из первоначального описания требуют отдельной проверки.",
       "projects": [
         "Eclipse Chat",
         "Hopson Sentinel"
@@ -16995,7 +17493,7 @@
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
+        "У токенизатора, кодека и других зависимостей отдельные условия. Проверяйте права на их распространение отдельно от основных весов."
       ],
       "verifiedAt": null,
       "quickStart": [
@@ -17010,7 +17508,30 @@
         "category": "Подборка Eclipse (28.05–05.06.2026)",
         "subcategory": "Голос / TTS (для Hopson Sentinel · Eclipse Chat voice)"
       },
-      "addedAt": "2026-05-28"
+      "addedAt": "2026-05-28",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "LICENSE · cd7dde13",
+          "url": "https://github.com/MisoLabsAI/MisoTTS/blob/cd7dde13dbfec33fd8321e6c34a43f86724a8bad/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "README.md · cd7dde13",
+          "url": "https://github.com/MisoLabsAI/MisoTTS/blob/cd7dde13dbfec33fd8321e6c34a43f86724a8bad/README.md"
+        },
+        {
+          "kind": "license",
+          "label": "Условия для основных весов MisoTTS",
+          "url": "https://huggingface.co/MisoLabs/MisoTTS/blob/main/LICENSE"
+        }
+      ],
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "cd7dde13dbfec33fd8321e6c34a43f86724a8bad",
+        "terms": "Modified MIT для кода и основных весов. Для коммерческого продукта с более чем 50 млн активных пользователей за месяц или месячной выручкой свыше 10 млн долларов США требуется заметная надпись «Miso Labs» в интерфейсе.",
+        "observedSpdx": "NOASSERTION"
+      }
     },
     {
       "id": "mistral-la-plateforme",
@@ -17354,7 +17875,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код Motion и framer-motion доступен по MIT. В копиях и существенных фрагментах сохранять уведомления об авторских правах и текст разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -17382,7 +17903,25 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Анимации (premium-ощущение)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/LICENSE.md"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/framer-motion/LICENSE.md"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://motion.dev/terms"
+        }
+      ]
     },
     {
       "id": "mws-tables-mws-ru",
@@ -17491,7 +18030,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Neon действует отдельное приложение к договору Databricks. Уточнить тариф, регион и условия обработки данных.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -17519,7 +18058,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "База данных + хостинг (бесплатный старт)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://neon.tech/terms-of-service"
+        }
+      ]
     },
     {
       "id": "neuform-ai-neuform-ai",
@@ -17636,7 +18183,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "NopCommerce Public License 4.0 основана на AGPLv3 с дополнительными условиями. Одна метка AGPL их не описывает.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -17664,7 +18211,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Классические open-source движки («магазин из коробки» · self-host)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.nopcommerce.com/vi/license"
+        }
+      ]
     },
     {
       "id": "notion-opus-4-8-free-app-notion-com",
@@ -17921,7 +18476,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "По общим условиям NVIDIA разрешена одна копия доступных для скачивания материалов на одном компьютере для личного некоммерческого использования.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -17949,7 +18504,20 @@
         "category": "Обучение IT (бесплатно)",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/terms-of-service/"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://www.nvidia.com/en-us/training/dli-faq/"
+        }
+      ]
     },
     {
       "id": "nvidia-skillspector",
@@ -18551,7 +19119,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "mit",
+      "license": "MIT на странице обозначает университет. Единой лицензии на каталог и все курсы нет в проверенных материалах. Условия нужно сверять у авторов каждого курса.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -18581,7 +19149,15 @@
         "category": "Подборка Eclipse (23–27.06.2026)",
         "subcategory": "Обучение, курсы, сертификаты"
       },
-      "addedAt": "2026-06-23"
+      "addedAt": "2026-06-23",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://www.openculture.com/faq"
+        }
+      ]
     },
     {
       "id": "open-design-codex-пошаговая-шпаргалка-github-com",
@@ -18754,7 +19330,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Ссылка из README на LICENSE не подтверждается в этой ревизии. Для сервисов Firecrawl и Anthropic действуют отдельные условия.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -18782,7 +19358,25 @@
         "category": "AI & Claude Code",
         "subcategory": "AI-поиск и исследования"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/firecrawl/open-researcher/blob/b57c0fcb9ab451d3fc5b73c0c450597213cb74c0/README.md#L125-L127"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/firecrawl/open-researcher/blob/b57c0fcb9ab451d3fc5b73c0c450597213cb74c0/README.md#L61-L68"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "openai-api-credits-data-sharing-platform-openai-com",
@@ -19080,7 +19674,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В проверенной ревизии OpenCart размещён текст GPL версии 3. Сторонние расширения нужно сверять отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -19108,7 +19702,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Классические open-source движки («магазин из коробки» · self-host)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/opencart/opencart/blob/edca0405343832a989cb67b7a52bd4d421a5feb0/LICENSE.md"
+        }
+      ]
     },
     {
       "id": "openclaw-mobile-apps-apple-com",
@@ -19125,7 +19727,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "MIT указана для исходного кода OpenClaw. У готового приложения из App Store свои условия и правила магазина.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -19156,7 +19758,25 @@
         "category": "Подборка Eclipse (30.06–01.07.2026)",
         "subcategory": "Agent memory / operator layer"
       },
-      "addedAt": "2026-06-30"
+      "addedAt": "2026-06-30",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/openclaw/openclaw/blob/01c5d782a1a9641febb921fb2f1d243aa9474463/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/openclaw/openclaw/blob/01c5d782a1a9641febb921fb2f1d243aa9474463/apps/ios/README.md"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+        }
+      ]
     },
     {
       "id": "opencode-github-com",
@@ -19697,7 +20317,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для поставщика действует договор Paddle. Сверить условия продажи продукта, права третьих лиц и ответственность за возвраты.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -19725,7 +20345,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Платежи"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.paddle.com/legal/terms"
+        }
+      ]
     },
     {
       "id": "pairdrop",
@@ -19947,7 +20575,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Корневой код Payload под MIT. Проверить зависимости и сторонние материалы конкретного шаблона.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -19975,7 +20603,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Готовые витрины / стартеры (Next.js · React · free)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/payloadcms/payload/blob/c3bb921197a77055b2870b1f63206c935adb3893/LICENSE.md"
+        }
+      ]
     },
     {
       "id": "pclink-github-com",
@@ -20201,7 +20837,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "По оферте PLAY-CS покупатель не вправе передавать приобретённые электронные товары третьим лицам, публично распространять их или копировать для дальнейшей раздачи.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -20229,7 +20865,15 @@
         "category": "GameDev",
         "subcategory": "Концепты и эмуляторы"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://play-cs.com/ru/terms"
+        }
+      ]
     },
     {
       "id": "playwright-microsoft-github-com",
@@ -20403,7 +21047,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Preline UI действуют MIT и дополнительные условия Fair Use. Нельзя создавать прямой аналог. При распространении нужны обе лицензии, авторство и ссылка на репозиторий.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -20431,7 +21075,20 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Фреймворки и UI-киты (бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/htmlstreamofficial/preline/blob/0dfbc35c10360c2608fd134021bc1dbc18d8c8eb/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://preline.co/license.html"
+        }
+      ]
     },
     {
       "id": "prestashop-prestashop-com",
@@ -20448,7 +21105,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "У PrestaShop Core лицензия OSL-3.0, у модулей проекта AFL-3.0. Для сторонних модулей и тем проверять собственные условия.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -20476,7 +21133,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Классические open-source движки («магазин из коробки» · self-host)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/PrestaShop/PrestaShop/blob/cb64d4b3436b31dbbdc342f7dff362eb87e59d02/LICENSE.md"
+        }
+      ]
     },
     {
       "id": "priceghost",
@@ -20844,7 +21509,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Tencent разрешает личное использование QClaw в пределах доступной территории. Лицензия ограничена, отзывна, не допускает передачу и сублицензирование.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -20872,7 +21537,15 @@
         "category": "AI & Claude Code",
         "subcategory": "OpenClaw экосистема"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://qclawsg.qq.com/terms.html"
+        }
+      ]
     },
     {
       "id": "qwen3-5-9b-claude-4-6-highiq-thinking-heretic-uncensored-huggingface-co",
@@ -21106,7 +21779,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Хостинг Railway регулируется пользовательским договором. Перед переносом приложения проверить тариф и требования к размещению данных.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -21134,7 +21807,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "База данных + хостинг (бесплатный старт)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://railway.com/legal/terms"
+        }
+      ]
     },
     {
       "id": "reclip-github-com",
@@ -21198,7 +21879,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Электронная книга предназначена для личного использования. Приложенные к ней файлы исходного кода имеют лицензию CC BY-NC-ND 4.0.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -21226,7 +21907,20 @@
         "category": "Обучение IT (бесплатно)",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://refactoring.guru/terms"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://refactoring.guru/ebook-license"
+        }
+      ]
     },
     {
       "id": "refero-styles-styles-refero-design",
@@ -21288,7 +21982,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "На использование Reflow распространяются условия сервиса. До подключения магазина сверить условия обработки заказов и выбранную подписку.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -21316,7 +22010,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Корзина / checkout как сервис (на статичную витрину без бэкенда)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://reflowhq.com/terms"
+        }
+      ]
     },
     {
       "id": "reiverr",
@@ -21386,7 +22088,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В README указана MIT. Корневой файл LICENSE не найден. Заявление относится к навыку. Для фреймворка Remotion действуют отдельные условия.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -21418,7 +22120,25 @@
         "category": "Скиллы для Claude",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/wshuyi/remotion-video-skill/blob/d16ebd9ca330d636cf82bfd33d48ae12df74fadd/README.md#L103-L105"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.remotion.dev/docs/license"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
+        }
+      ]
     },
     {
       "id": "removerized-github-com",
@@ -21802,7 +22522,7 @@
       "platforms": [
         "CLI"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для RevPDF заявлено ограниченное непередаваемое право личного и профессионального использования. Это не основание распространять редактор в составе своего продукта.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -21830,7 +22550,15 @@
         "category": "️ Dev Tools & CLI",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://revpdf.com/terms"
+        }
+      ]
     },
     {
       "id": "roadmap-sh-roadmap-sh",
@@ -21847,7 +22575,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Материалы roadmap.sh разрешены для личного использования. Можно делиться ссылками. Для публикации схем, текста или файлов на другой площадке требуется согласие.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -21875,7 +22603,20 @@
         "category": "Обучение IT (бесплатно)",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/nilbuild/developer-roadmap/blob/27ec4d87599f5684305bee9a3ee41f9a1da9bb50/license"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://roadmap.sh/terms"
+        }
+      ]
     },
     {
       "id": "robokassa-robokassa-com",
@@ -22077,7 +22818,7 @@
         "API",
         "Cloud"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код Saleor Core под BSD-3-Clause. Облачные услуги и расширения проверять отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -22105,7 +22846,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Headless-движки (для разработчиков · self-host · бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/saleor/saleor/blob/30e96205b5ec2045a8f298aea62f831a296eecfe/LICENSE"
+        }
+      ]
     },
     {
       "id": "saleor-storefront-github-com",
@@ -22174,7 +22923,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "На Sanity распространяются условия подписки. Для конкретного проекта проверить права пользователей и хранение материалов.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -22202,7 +22951,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Контент / Headless CMS (товары, страницы, блог)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.sanity.io/legal/tos"
+        }
+      ]
     },
     {
       "id": "sci-bot-sci-bot-ru",
@@ -22557,7 +23314,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Higgsfield допускает коммерческое использование собственных результатов по договору. На веса Seedream, чужие материалы и примеры это не распространяется. Уточнить условия модели.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -22589,7 +23346,20 @@
         "category": "Подборка Eclipse (08.07.2026)",
         "subcategory": "Media / image generation"
       },
-      "addedAt": "2026-07-08"
+      "addedAt": "2026-07-08",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://higgsfield.ai/terms-of-use-agreement"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially"
+        }
+      ]
     },
     {
       "id": "segazona-ru-segazona-ru",
@@ -22651,7 +23421,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код репозитория shadcn/ui распространяется по MIT. В копиях и существенных фрагментах сохранять авторское уведомление и текст разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -22679,7 +23449,15 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Фреймворки и UI-киты (бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/shadcn-ui/ui/blob/7d685c2bd1f478c9227ccf762c5724d98d15bbcd/LICENSE.md"
+        }
+      ]
     },
     {
       "id": "shelter-f-droid-org",
@@ -22696,7 +23474,7 @@
       "platforms": [
         "Android"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для приложения Shelter в F-Droid указана GNU GPL v3.0 only.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -22724,7 +23502,15 @@
         "category": "Privacy / OPSEC",
         "subcategory": "Антидетект и изоляция"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://f-droid.org/ru/packages/net.typeblog.shelter/"
+        }
+      ]
     },
     {
       "id": "shipper-anti-slop-guide-shipper-now",
@@ -22814,7 +23600,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Пока аккаунт активен, уроки и эталонные решения доступны для личного некоммерческого использования. Перепубликация и перепродажа запрещены.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -22844,7 +23630,15 @@
         "category": "Подборка Eclipse (09–13.07.2026)",
         "subcategory": "AI / RAG / learning"
       },
-      "addedAt": "2026-07-09"
+      "addedAt": "2026-07-09",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://shipthatcode.com/terms"
+        }
+      ]
     },
     {
       "id": "shopify-buy-button-www-shopify-com",
@@ -22861,7 +23655,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Кнопка покупки работает в рамках сервиса Shopify. Порядок использования зависит от магазина и подключённых функций.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -22889,7 +23683,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Корзина / checkout как сервис (на статичную витрину без бэкенда)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.shopify.com/legal/terms"
+        }
+      ]
     },
     {
       "id": "simplelogin-simplelogin-io",
@@ -22906,7 +23708,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Размещённый SimpleLogin регулируется пользовательскими условиями. Лицензия самостоятельной установки и политика обработки писем проверяются отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -22934,7 +23736,15 @@
         "category": "Privacy / OPSEC",
         "subcategory": "Email-алиасы и одноразовые контакты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://simplelogin.io/terms/"
+        }
+      ]
     },
     {
       "id": "simplex-chat-github-com",
@@ -23158,7 +23968,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "SliceYT допускает личное некоммерческое использование для своих видео или материалов с явным разрешением.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -23186,7 +23996,20 @@
         "category": "Media & Download",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://sliceyt.com/terms"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.youtube.com/t/terms"
+        }
+      ]
     },
     {
       "id": "snipcart-snipcart-com",
@@ -23203,7 +24026,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для встраивания Snipcart применимы условия сервиса. Проверить условия магазина, тарифа и обработки данных покупателей.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -23231,7 +24054,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Корзина / checkout как сервис (на статичную витрину без бэкенда)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://snipcart.com/terms-of-service"
+        }
+      ]
     },
     {
       "id": "sokuji-github-com",
@@ -23454,7 +24285,7 @@
         "Self-host",
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Базовый код Spree под BSD-3-Clause. Сверить лицензии используемых дополнений и платные условия.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -23482,7 +24313,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Классические open-source движки («магазин из коробки» · self-host)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/spree/spree/blob/a5d1874b046a4a658c4ee0ab5ff82c7631b1dc08/LICENSE"
+        }
+      ]
     },
     {
       "id": "square-online-squareup-com",
@@ -23499,7 +24338,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Проверены общие правила Square для США. Для другой страны нужен применимый договор и подтверждение доступности.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -23527,7 +24366,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "No-code / без программирования (запасной вариант — если не хочешь даже нейросеть)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://squareup.com/us/en/legal/general/ua"
+        }
+      ]
     },
     {
       "id": "sqz-github-com",
@@ -23536,7 +24383,7 @@
       "type": "agent",
       "category": "Подборка Eclipse",
       "subcategory": "Token-saving / agent safety",
-      "simpleDescription": "sqz — Token-saving слой для AI-сессий: дедупликация повторно прочитанных файлов/контекста, режимы shell hook / MCP server / browser extension / IDE extension. Канал заявляет экономию до 92%, но это надо проверять на наших задачах. Зачем нам: Codex/Claude workflows, oh-my-claudecode, Hopson Sentinel, Eclipse Chat AI agents. Правило: тестировать сначала на…. Карточка помогает понять назначение ресурса и начать с небольшой безопасной проверки; условия использования ещё нужно сверить с официальным источником.",
+      "simpleDescription": "sqz сокращает вывод команд перед передачей агенту и помогает уменьшить расход контекста. Экономию и полноту сохранённой информации стоит проверять на своих задачах.",
       "useCases": [
         "Разобраться, подходит ли sqz для вашей задачи",
         "Проверить возможности на небольшом тестовом сценарии до интеграции"
@@ -23544,7 +24391,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Elastic-2.0 (source-available; managed-service and license-key restrictions apply)",
+      "license": "MIT OR Apache-2.0",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -23552,7 +24399,7 @@
         "runtime": "cloud"
       },
       "trust": "community",
-      "trustReason": "Запись структурирована автоматически из опубликованного описания. Официальный источник, лицензия и условия ещё не прошли отдельную редакторскую проверку.",
+      "trustReason": "Переход с Elastic License 2.0 на выбор между MIT и Apache-2.0 подтверждается историей версий и обоими файлами лицензий. Экономия токенов отдельно не проверялась.",
       "projects": [
         "Eclipse Chat",
         "Hopson Sentinel",
@@ -23561,7 +24408,7 @@
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
-        "Лицензия, цена, permissions и обработка данных могут отличаться от краткого описания."
+        "Начиная с 2.1.0 можно выбрать MIT или Apache-2.0. Выпуски по 2.0.0 включительно распространялись под Elastic License 2.0."
       ],
       "verifiedAt": "2026-08-17",
       "quickStart": [
@@ -23580,10 +24427,31 @@
       "licenseEvidence": [
         {
           "kind": "license",
-          "label": "Official repository license file reviewed 2026-08-17",
-          "url": "https://github.com/ojuschugh1/sqz/blob/main/LICENSE"
+          "label": "LICENSE-MIT · 68cccfba",
+          "url": "https://github.com/ojuschugh1/sqz/blob/68cccfba8d7728905e35476a5a6b6e2c75e01f5c/LICENSE-MIT"
+        },
+        {
+          "kind": "license",
+          "label": "LICENSE-APACHE · 68cccfba",
+          "url": "https://github.com/ojuschugh1/sqz/blob/68cccfba8d7728905e35476a5a6b6e2c75e01f5c/LICENSE-APACHE"
+        },
+        {
+          "kind": "source",
+          "label": "README.md · 68cccfba",
+          "url": "https://github.com/ojuschugh1/sqz/blob/68cccfba8d7728905e35476a5a6b6e2c75e01f5c/README.md"
+        },
+        {
+          "kind": "source",
+          "label": "CHANGELOG.md · 68cccfba",
+          "url": "https://github.com/ojuschugh1/sqz/blob/68cccfba8d7728905e35476a5a6b6e2c75e01f5c/CHANGELOG.md"
         }
-      ]
+      ],
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "68cccfba8d7728905e35476a5a6b6e2c75e01f5c",
+        "terms": "MIT OR Apache-2.0",
+        "observedSpdx": "Apache-2.0"
+      }
     },
     {
       "id": "stabledaw-pinokio-pinokio-co",
@@ -23645,7 +24513,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для Stack AI применяются условия сервиса. Для использования внутренней базы знаний дополнительно уточнить договор обработки данных.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -23675,7 +24543,15 @@
         "category": "Подборка Eclipse (10–16.06.2026)",
         "subcategory": "Мультиагентные платформы"
       },
-      "addedAt": "2026-06-10"
+      "addedAt": "2026-06-10",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.stack-ai.com/terms-of-service"
+        }
+      ]
     },
     {
       "id": "stop-slop-skill-github-com",
@@ -23737,7 +24613,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Стандартная часть Strapi Community Edition под MIT. Содержимое каталогов ee и функции Enterprise Edition под отдельными условиями.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -23765,7 +24641,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Контент / Headless CMS (товары, страницы, блог)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/strapi/strapi/blob/7e5b6ac8b3c1f835d63aec1e935b19ab56f21590/LICENSE"
+        }
+      ]
     },
     {
       "id": "stripe-stripe-com",
@@ -23782,7 +24666,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "У Stripe действует соглашение об услугах с региональными и продуктовыми условиями. Подключение конкретного аккаунта не проверялось.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "paid",
@@ -23810,7 +24694,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Платежи"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://stripe.com/legal/ssa"
+        }
+      ]
     },
     {
       "id": "sulphur-2-base-huggingface-co",
@@ -23872,7 +24764,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Размещённый Supabase регулируется условиями сервиса. Для собственных сборок проверить лицензии компонентов по отдельности.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -23900,7 +24792,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "База данных + хостинг (бесплатный старт)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://supabase.com/terms"
+        }
+      ]
     },
     {
       "id": "superclaude-framework-github-com",
@@ -24124,7 +25024,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Для продавца действуют Merchant Terms of Service Swell. Применимые к магазину условия сторонних платёжных систем нужно проверить отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -24152,7 +25052,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Корзина / checkout как сервис (на статичную витрину без бэкенда)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.swell.is/terms"
+        }
+      ]
     },
     {
       "id": "sylius-sylius-com",
@@ -24169,7 +25077,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Базовый код Sylius под MIT. Лицензии расширений и коммерческих модулей отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -24197,7 +25105,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Headless-движки (для разработчиков · self-host · бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/Sylius/Sylius/blob/f7e0884f1bb149ea4e3a84097ec377acbb4bad22/LICENSE"
+        }
+      ]
     },
     {
       "id": "t3mp3st-github-com",
@@ -24261,7 +25177,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Проверять условия Tactiq и права на запись и перевод конкретной встречи. Согласие участников не следует из условий сервиса.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -24291,7 +25207,15 @@
         "category": "Подборка Eclipse (05.07.2026)",
         "subcategory": "Voice / transcription / calls"
       },
-      "addedAt": "2026-07-05"
+      "addedAt": "2026-07-05",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://tactiq.io/terms"
+        }
+      ]
     },
     {
       "id": "tada-huggingface-co",
@@ -24372,7 +25296,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код Tailwind CSS под MIT. Лицензия на отдельные платные наборы компонентов и шаблоны проверяется самостоятельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -24400,7 +25324,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Дизайн / UI (бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/LICENSE"
+        }
+      ]
     },
     {
       "id": "talk-normal-github-com",
@@ -24836,7 +25768,7 @@
       "platforms": [
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Библиотека и инструменты под MIT, иконки интерфейса под CC BY 4.0. Для сайта действует thesvg Site License. У логотипов и иконок AWS отдельные условия.",
       "pricing": "Исходный код доступен публично; hosting, модели и внешние API могут оплачиваться отдельно",
       "access": {
         "cost": "free",
@@ -24864,7 +25796,30 @@
         "category": "Подборка Eclipse (май 2026)",
         "subcategory": "Дизайн и UI для агентов"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/README.md#L401-L409"
+        },
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/licenses/thesvg-ui-icons-license.md#L1-L24"
+        },
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/licenses/thesvg-site-license.md#L58-L70"
+        }
+      ]
     },
     {
       "id": "tilda-tilda-cc",
@@ -24881,7 +25836,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "На Tilda распространяются условия платформы. Для экспорта сайтов и использования шрифтов нужно проверить тариф и права на контент.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -24909,7 +25864,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "No-code / без программирования (запасной вариант — если не хочешь даже нейросеть)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://tilda.cc/terms/"
+        }
+      ]
     },
     {
       "id": "tokenrouter",
@@ -25101,7 +26064,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Переходы и навыки Transitions.dev можно менять и включать в свои продукты. Запрещён выпуск конкурирующей библиотеки. Инструменты CLI и агент отдельно лицензированы по MIT.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -25129,7 +26092,20 @@
         "category": "Подборка Eclipse (27.05.2026)",
         "subcategory": "Media & content"
       },
-      "addedAt": "2026-05-27"
+      "addedAt": "2026-05-27",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/Jakubantalik/transitions.dev/blob/cc33d357f8b58122b30d722fd08468a16ca30716/LICENSE"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://transitions.dev/terms.html"
+        }
+      ]
     },
     {
       "id": "translatebookswithllms-github-com",
@@ -25336,7 +26312,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Trendshift разрешает использовать данные API и MCP в своих продуктах и делиться выводами. Публикация или перепродажа исходных данных и существенных копий требует письменного разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -25364,7 +26340,15 @@
         "category": "Подборка Eclipse (28.05–05.06.2026)",
         "subcategory": "Meta-каталоги"
       },
-      "addedAt": "2026-05-28"
+      "addedAt": "2026-05-28",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://trendshift.io/tos"
+        }
+      ]
     },
     {
       "id": "truelockmc-streambert-github-com",
@@ -25426,7 +26410,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Материалы TryHackMe предназначены для ознакомления и личного использования. Коммерческая перепубликация требует письменного разрешения, если нет явного исключения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -25454,7 +26438,15 @@
         "category": "Обучение IT (бесплатно)",
         "subcategory": null
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://tryhackme.com/legal/terms-of-use"
+        }
+      ]
     },
     {
       "id": "turbo-fieldfare",
@@ -25623,7 +26615,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "В Unity Editor 6.7 и ниже по правилам Unity AI права на ввод и результат принадлежат пользователю. Для генераторов применяются условия поставщика выбранной модели.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -25651,7 +26643,25 @@
         "category": "Подборка Eclipse (май 2026)",
         "subcategory": "GameDev / DnD inspiration"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unity.com/legal/unityai-guiding-principles"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unity.com/legal/third-party-ai-terms"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unity.com/legal/terms-of-service"
+        }
+      ]
     },
     {
       "id": "universal-android-debloater-ng-github-com",
@@ -25760,7 +26770,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Unsplash License допускает коммерческое использование бесплатных фото. Запрещены продажа без существенных изменений и создание конкурирующей фотобазы. У Unsplash+ и прав на изображённые объекты свои условия.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -25788,7 +26798,20 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Дизайн-инспирация и ассеты"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://unsplash.com/license"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unsplash.com/terms"
+        }
+      ]
     },
     {
       "id": "untitled-ui-www-untitledui-com",
@@ -25805,7 +26828,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "У лицензии Untitled UI есть ограничения на передачу, перепродажу и публикацию исходных ресурсов. Проверить купленный пакет и число пользователей.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -25833,7 +26856,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Дизайн / UI (бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.untitledui.com/license"
+        }
+      ]
     },
     {
       "id": "upstash-context7-mcp",
@@ -26043,7 +27074,7 @@
         "Self-host",
         "API"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Vendure Community Edition доступна под GPLv3 с оговорками проекта. Альтернативный коммерческий договор нужно подтверждать отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -26071,7 +27102,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Headless-движки (для разработчиков · self-host · бесплатно)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://github.com/vendurehq/vendure/blob/master/LICENSE.md"
+        }
+      ]
     },
     {
       "id": "vercel-next-js-commerce-github-com",
@@ -26133,7 +27172,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Действуют условия Vercel. До размещения коммерческого сайта сверить назначение и ограничения конкретного тарифа.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -26161,7 +27200,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "База данных + хостинг (бесплатный старт)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://vercel.com/legal/terms"
+        }
+      ]
     },
     {
       "id": "vibe-coding-мастер-промпты-для-сайтов-github-com",
@@ -26666,7 +27713,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Копировать, воспроизводить и распространять части платформы Web3Forms можно только с предварительного письменного согласия.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "freemium",
@@ -26694,7 +27741,15 @@
         "category": "Лендинги — учебный курс",
         "subcategory": "Формы заявок (без бэкенда)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://web3forms.com/terms"
+        }
+      ]
     },
     {
       "id": "wenware-wen-ware-com",
@@ -26711,7 +27766,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "WenWare запрещает копировать, клонировать, продавать, зеркалировать и коммерчески использовать игру без разрешения.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -26739,7 +27794,15 @@
         "category": "GameDev",
         "subcategory": "Концепты и эмуляторы"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://wen-ware.com/terms"
+        }
+      ]
     },
     {
       "id": "whatismyipaddress-security-check-whatismy-ipaddress-com",
@@ -26891,7 +27954,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Wispbyte запрещает размещать и передавать контент, нарушающий чужие права. Для хостинга Discord по умолчанию разрешён один бот на сервер, если тариф не допускает больше.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -26919,7 +27982,15 @@
         "category": "Подборка Eclipse (апрель 2026)",
         "subcategory": "Тесты регистраций, приватность, хостинг"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://wispbyte.com/terms"
+        }
+      ]
     },
     {
       "id": "witr-github-com",
@@ -26983,7 +28054,7 @@
       "platforms": [
         "Self-host"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Корневой файл лицензии WooCommerce содержит условия GNU GPL. Темы, плагины и размещённые услуги требуют отдельной проверки.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -27011,7 +28082,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Классические open-source движки («магазин из коробки» · self-host)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://github.com/woocommerce/woocommerce/blob/trunk/license.txt"
+        }
+      ]
     },
     {
       "id": "work-in-progress",
@@ -27081,7 +28160,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Код Your Next Store в проверенной ревизии под MIT. Внешние интеграции и размещение проверять отдельно.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "free",
@@ -27109,7 +28188,15 @@
         "category": "Разработка интернет-магазинов",
         "subcategory": "Готовые витрины / стартеры (Next.js · React · free)"
       },
-      "addedAt": null
+      "addedAt": null,
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/yournextstore/yournextstore/blob/830dbbdce31ff6807a5fe0d90d4b0e0e40938b04/LICENSE.md"
+        }
+      ]
     },
     {
       "id": "youtube-youtu-be",
@@ -27171,7 +28258,7 @@
       "platforms": [
         "Web"
       ],
-      "license": "Нужно проверить в официальном источнике",
+      "license": "Без отдельного соглашения или оплаченной подходящей подписки ZCode и результаты генерации разрешены только для личных некоммерческих исследований и учёбы.",
       "pricing": "Актуальную стоимость нужно проверить на официальной странице",
       "access": {
         "cost": "unknown",
@@ -27203,7 +28290,15 @@
         "category": "Подборка Eclipse (02.07.2026)",
         "subcategory": "Agent / dev productivity"
       },
-      "addedAt": "2026-07-02"
+      "addedAt": "2026-07-02",
+      "licenseScope": "partial",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://zcode.z.ai/en/terms"
+        }
+      ]
     },
     {
       "id": "веб-утилиты-кураторский-каталог-github-com",
@@ -28653,17 +29748,17 @@
       "type": "tool",
       "category": "DnD & Games",
       "subcategory": "Tabletop RPG discovery",
-      "simpleDescription": "Молодой community-каталог настольных ролевых систем с краткими описаниями и оценками, помогающий выбрать игру под группу. Repository существует, но отдельная лицензия не указана, поэтому данные, тексты и код нельзя переносить в коммерческий продукт без разрешения.",
+      "simpleDescription": "Каталог настольных ролевых систем с краткими описаниями и оценками. Помогает выбрать игру для группы. Для набора данных указана CC BY 4.0.",
       "useCases": [
         "Использовать taxonomy и comparison UX как reference для Eclipse DnD Forge",
         "Спроектировать собственный выбор системы по жанру, сложности и длительности",
-        "Не копировать оценки, описания и dataset"
+        "Для своего каталога подготовить собственные оценки и описания. При использовании данных атласа соблюдать CC BY 4.0."
       ],
       "platforms": [
         "Web",
         "GitHub Pages"
       ],
-      "license": "Лицензия repository и dataset не указана",
+      "license": "CC BY 4.0 указана для nri-atlas-data.json. Указать авторство из meta.attribution, ссылки на атлас и лицензию, отметить изменения. Права на код сайта и тексты правил сверять отдельно.",
       "licenseEvidence": [
         {
           "kind": "source",
@@ -28674,6 +29769,21 @@
           "kind": "source",
           "label": "Source repository",
           "url": "https://github.com/vasaris/nri-atlas"
+        },
+        {
+          "kind": "license",
+          "label": "Условия для набора данных",
+          "url": "https://github.com/vasaris/nri-atlas/blob/e28c4e1a93d788664901b986f2abc6205ac6e2ae/nri-atlas-data.json#L2-L9"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/vasaris/nri-atlas/blob/e28c4e1a93d788664901b986f2abc6205ac6e2ae/index.html#L413"
+        },
+        {
+          "kind": "license",
+          "label": "Текст лицензии Creative Commons",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "pricing": "Публичный сайт бесплатный",
@@ -28683,14 +29793,14 @@
         "runtime": "cloud"
       },
       "trust": "community",
-      "trustReason": "Проверены сайт и публичный repository. Проект новый, малоизвестный и без лицензии; оценки остаются редакционным мнением автора.",
+      "trustReason": "Сверены сайт и описание лицензии в наборе данных. Оценки отражают мнение автора.",
       "projects": [
         "Eclipse DnD Forge"
       ],
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
-        "Нет разрешения на копирование code/content/dataset",
+        "CC BY 4.0 указана для данных. На код сайта и тексты игровых правил общей лицензии не найдено.",
         "Оценки субъективны и могут быстро устаревать",
         "Нельзя принимать completeness каталога как факт"
       ],
@@ -28708,7 +29818,8 @@
         "subcategory": "Tabletop RPG discovery"
       },
       "addedAt": "2026-08-06",
-      "catalogOrder": 2448
+      "catalogOrder": 2448,
+      "licenseScope": "partial"
     },
     {
       "id": "anydoc-firecrawl",
@@ -28989,7 +30100,7 @@
         "Stable Diffusion",
         "DALL-E"
       ],
-      "license": "Needs verification per creator and model policy; submissions remain creator-owned under Banana Prompts Terms",
+      "license": "Автор сохраняет права на промпт. Бесплатный просмотр разрешён. Продажа и платный доступ запрещены. Права на перепубликацию и условия модели сверять отдельно.",
       "licenseEvidence": [
         {
           "kind": "terms",
@@ -29042,7 +30153,8 @@
         "subcategory": "Prompt galleries"
       },
       "addedAt": "2026-08-06",
-      "catalogOrder": 2453
+      "catalogOrder": 2453,
+      "licenseScope": "partial"
     },
     {
       "id": "nucleo-svg-pattern-generator",
@@ -29530,67 +30642,6 @@
         "subcategory": "Документы в аудиокниги и локальный TTS"
       },
       "catalogOrder": 2460
-    },
-    {
-      "category": "Подборка Eclipse",
-      "verifiedAt": "2026-08-09",
-      "reviewStatus": "verified",
-      "id": "freellm-directory",
-      "url": "https://freellm.sh/",
-      "title": "freeLLM",
-      "type": "learn",
-      "subcategory": "Каталоги AI-провайдеров и free tiers",
-      "simpleDescription": "Небольшой независимый каталог бесплатного доступа к AI-моделям и провайдерам. Можно фильтровать по типу модели, регистрации, карте, телефону, data training и виду free tier, но сам автор предупреждает, что отдельные лимиты и статусы могут устареть.",
-      "useCases": [
-        "Находить кандидатов для ручного Provider Registry review в Eclipse AI Hub.",
-        "Сравнивать требования регистрации и privacy перед benchmark в Hopson Sentinel и oh-my-claudecode.",
-        "Собирать идеи для фильтров стоимости и приватности в Eclipse Model Registry."
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "license": "Proprietary directory content; условия каждой модели и provider API проверяются отдельно",
-      "licenseEvidence": [
-        {
-          "kind": "source",
-          "label": "Official directory",
-          "url": "https://freellm.sh/"
-        }
-      ],
-      "pricing": "Каталог бесплатный; перечисленные free tiers имеют собственные квоты, требования и могут измениться без предупреждения",
-      "access": {
-        "cost": "free",
-        "signup": "none",
-        "runtime": "cloud"
-      },
-      "trust": "caution",
-      "trustReason": "Сайт и 18 текущих записей проверены 09.08.2026. На странице есть явное предупреждение об устаревании, а метод независимого мониторинга и юридические условия каталога не опубликованы.",
-      "projects": [
-        "Eclipse AI Hub",
-        "Hopson Sentinel",
-        "oh-my-claudecode",
-        "Eclipse Library"
-      ],
-      "decision": "reference",
-      "riskLevel": "medium",
-      "risks": [
-        "Free tier может закончиться, потребовать карту или использовать запросы для обучения.",
-        "Каталог не заменяет официальный Terms, DPA, retention, region и rate-limit review.",
-        "Нельзя автоматически получать или распределять API keys через этот список."
-      ],
-      "quickStart": [
-        "Выбрать кандидата в каталоге и открыть только его официальный provider page.",
-        "Проверить Terms, pricing, DPA, retention, data training, регион, лимиты и владельца.",
-        "Добавлять provider в AI Hub только после собственного eval и с kill switch; FreeLLM не использовать как runtime dependency."
-      ],
-      "addedAt": "2026-08-07",
-      "source": {
-        "file": "user-message",
-        "line": 2461,
-        "category": "Новые источники 07–09.08.2026",
-        "subcategory": "Каталоги AI-провайдеров и free tiers"
-      },
-      "catalogOrder": 2461
     },
     {
       "category": "Подборка Eclipse",
@@ -42451,7 +43502,7 @@
       "type": "skill",
       "category": "Developer Tools",
       "subcategory": "Evidence-backed architecture diagrams",
-      "simpleDescription": "MIT-skill и renderer превращают проверенную структуру репозитория в интерактивные architecture, workflow, sequence, data-flow и lifecycle diagrams. Поддерживаются Claude Code, Codex, Cursor и OpenCode, self-contained HTML/SVG и визуальные exports; сильная сторона для Eclipse — evidence-backed nodes, deterministic IR, validation и delivery receipts вместо придуманных связей.",
+      "simpleDescription": "Archify строит интерактивные схемы архитектуры, потоков данных и последовательностей по материалам репозитория. Связи можно сверить с кодом, результат сохранить в HTML или SVG.",
       "useCases": [
         "Добавить живые architecture maps в Eclipse Library",
         "Визуализировать Office event flows и approvals",
@@ -42471,12 +43522,22 @@
         "OpenCode",
         "Web"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0",
       "licenseEvidence": [
         {
           "kind": "license",
-          "label": "Official MIT license",
-          "url": "https://github.com/tt-a1i/archify/blob/main/LICENSE"
+          "label": "LICENSE · 877e195f",
+          "url": "https://github.com/tt-a1i/archify/blob/877e195f61f44bb814edae533819acb0fe8ef92e/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "NOTICE · 877e195f",
+          "url": "https://github.com/tt-a1i/archify/blob/877e195f61f44bb814edae533819acb0fe8ef92e/NOTICE"
+        },
+        {
+          "kind": "source",
+          "label": "THIRD_PARTY_NOTICES.md · 877e195f",
+          "url": "https://github.com/tt-a1i/archify/blob/877e195f61f44bb814edae533819acb0fe8ef92e/THIRD_PARTY_NOTICES.md"
         },
         {
           "kind": "source",
@@ -42491,7 +43552,7 @@
         "runtime": "local"
       },
       "trust": "community",
-      "trustReason": "Canonical repository, current MIT license, supported clients and evidence/validation contracts checked 30.08.2026. Popularity is not a substitute for a pinned dependency review.",
+      "trustReason": "Лицензия текущего выпуска сверена с LICENSE и NOTICE. Для старых версий сохранились прежние условия. Возможности построения и проверки схем оценивались 30.08.2026.",
       "projects": [
         "Eclipse Library",
         "Eclipse Chat",
@@ -42502,6 +43563,7 @@
       "decision": "now",
       "riskLevel": "medium",
       "risks": [
+        "Код Archify распространяется по Apache-2.0. Для прежних выпусков и адаптера DeepSeek Harness действуют отдельные условия. Логотипы и сторонние материалы проверяйте по THIRD_PARTY_NOTICES.md.",
         "Repository indexing can reveal architecture and secrets",
         "Generated diagrams can become stale",
         "Optional update checks create network behavior",
@@ -42536,6 +43598,12 @@
         "line": 1,
         "category": "News verification",
         "subcategory": "Agent routing, creative runtimes and developer intelligence"
+      },
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "877e195f61f44bb814edae533819acb0fe8ef92e",
+        "terms": "Apache-2.0",
+        "observedSpdx": "Apache-2.0"
       }
     },
     {
@@ -46908,10 +47976,8 @@
       ],
       "sourceRevision": {
         "kind": "owner-approved-document-version",
-        "value": "ERIDA Character Bible v1.0 / 2026-10-02",
-        "url": "codex://threads/01a09b0e-bbf6-71b3-bbd4-bd865dc5e8a7"
-      },
-      "ownerImageDirectory": "E:\\ADMIN_HOPSON_PC\\Рабочий стол\\Эрида"
+        "value": "ERIDA Character Bible v1.0 / 2026-10-02"
+      }
     },
     {
       "id": "purge-mac",
@@ -47654,12 +48720,17 @@
         "GitHub Copilot CLI",
         "Pi"
       ],
-      "license": "Apache-2.0",
+      "license": "MIT",
       "licenseEvidence": [
         {
           "kind": "license",
-          "label": "Apache-2.0 license",
-          "url": "https://github.com/microsoft/TokenEconomizer/blob/main/LICENSE"
+          "label": "LICENSE · 7cdeb264",
+          "url": "https://github.com/microsoft/TokenEconomizer/blob/7cdeb264383e9600445b1d86a6d5a4304a540ead/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "README.md · 7cdeb264",
+          "url": "https://github.com/microsoft/TokenEconomizer/blob/7cdeb264383e9600445b1d86a6d5a4304a540ead/README.md"
         },
         {
           "kind": "source",
@@ -47674,7 +48745,7 @@
         "runtime": "local"
       },
       "trust": "official",
-      "trustReason": "Официальный репозиторий Microsoft и README проверены 10.11.2026. Процент экономии — результат опубликованного SWE-Bench эксперимента, не измерение Eclipse. Аудит карточки 10.11.2026: проверка документации не означает установку или испытание инструмента.",
+      "trustReason": "Текущая лицензия сверена с LICENSE и README 27.12.2026. Оценки экономии относятся к экспериментам авторов, на сторонних задачах они могут отличаться.",
       "projects": [
         "Eclipse Chat",
         "Eclipse Library",
@@ -47684,6 +48755,7 @@
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
+        "Код распространяется под MIT. При передаче копий сохраняйте текст лицензии и уведомление об авторских правах. У внешних инструментов и наборов данных могут быть другие условия.",
         "Обученные факты и журналы сохраняются локально и требуют контроля приватности.",
         "Удаление инструментов должно оставаться обратимым и проверяться на каждом репозитории.",
         "Бенчмарки Microsoft не заменяют замер на собственных сценариях."
@@ -47701,6 +48773,12 @@
         "key": "tokeneconomizer",
         "category": "AI & Claude Code",
         "subcategory": "Экономия токенов и память репозитория"
+      },
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "7cdeb264383e9600445b1d86a6d5a4304a540ead",
+        "terms": "MIT",
+        "observedSpdx": "MIT"
       }
     },
     {
@@ -49825,12 +50903,17 @@
         "Linux",
         "Сервер (ONNX, CPU)"
       ],
-      "license": "Нужно проверить в официальном источнике (на Hugging Face указано «other»)",
+      "license": "OCRia-nano Model License. При использовании и распространении нужны авторство, ссылка, копия лицензии и отметка изменений. Для производных моделей сохраняют лицензию. Права на обучающие данные проверяют отдельно.",
       "licenseEvidence": [
         {
           "kind": "source",
           "label": "Hugging Face",
           "url": "https://huggingface.co/llamaindex/OCRia-nano-1"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE"
         }
       ],
       "pricing": "Бесплатно, запускается локально.",
@@ -49845,7 +50928,7 @@
       "decision": "roadmap",
       "riskLevel": "low",
       "risks": [
-        "Лицензия «other» — перед коммерческим использованием прочитать условия на странице модели.",
+        "Вне личного использования и исследований нужно разрешение при годовой выручке за прошлый год или суммарном финансировании свыше 2 млн долларов США. Для конкурирующего OCR-сервиса разрешение требуется независимо от суммы, кроме исследований.",
         "Качество на русских сканах не проверено."
       ],
       "quickStart": [
@@ -49859,7 +50942,8 @@
         "key": "ocria-nano-1",
         "category": "AI & Claude Code",
         "subcategory": "AI Coding Agents"
-      }
+      },
+      "licenseScope": "partial"
     },
     {
       "id": "artex-security-agent",
@@ -50036,12 +51120,22 @@
         "CLI",
         "Node.js"
       ],
-      "license": "MIT для кода проекта. Автор сообщает, что движок воспроизводит поведение платной программы Vector Magic и юридическая очистка не проводилась.",
+      "license": "AGPL-3.0-only",
       "licenseEvidence": [
         {
           "kind": "license",
-          "label": "Лицензия MIT",
-          "url": "https://github.com/Microck/openvector/blob/main/LICENSE"
+          "label": "LICENSE · 20e44a7f",
+          "url": "https://github.com/Microck/openvector/blob/20e44a7ffc8395d1a2e31d0d7183b7e5585a101a/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "README.md · 20e44a7f",
+          "url": "https://github.com/Microck/openvector/blob/20e44a7ffc8395d1a2e31d0d7183b7e5585a101a/README.md"
+        },
+        {
+          "kind": "source",
+          "label": "CHANGELOG.md · 20e44a7f",
+          "url": "https://github.com/Microck/openvector/blob/20e44a7ffc8395d1a2e31d0d7183b7e5585a101a/CHANGELOG.md"
         },
         {
           "kind": "source",
@@ -50061,13 +51155,13 @@
         "runtime": "hybrid"
       },
       "trust": "community",
-      "trustReason": "Репозиторий, лицензия, документация и код проверены 27.11.2026: около 520 звёзд, первый выпуск 29.10.2026, последний v0.1.7 от 27.11.2026, автор один. Программа не запускалась; качество трассировки независимо не проверено.",
+      "trustReason": "В ноябре проверялась версия 0.1.7 с лицензией MIT. Новые условия сверены по LICENSE, README и истории версий 27.12.2026. Качество трассировки независимо не проверялось.",
       "projects": [],
       "decision": "now",
       "riskLevel": "medium",
       "risks": [
+        "Начиная с 0.1.8 код приложения доступен под AGPL-3.0-only. До включения в закрытый продукт отдельно проверьте условия сетевого использования, распространения и лицензии компонентов Qt.",
         "Сборки для Windows не подписаны; файл контрольных сумм лежит в том же выпуске и подмену всего выпуска не исключает.",
-        "Проекту около месяца, автор один, версия 0.1.x.",
         "Происхождение движка спорное: воспроизведение платной Vector Magic без юридической оценки. Не встраивать в свои продукты и не распространять сборки без такой оценки.",
         "На фотографиях результат обычно непригоден.",
         "Удаление фона — ручное скрытие областей готового вектора, а не автоматическое вырезание объекта."
@@ -50085,6 +51179,12 @@
         "key": "openvector",
         "category": "Медиа и дизайн",
         "subcategory": "Векторная графика"
+      },
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "20e44a7ffc8395d1a2e31d0d7183b7e5585a101a",
+        "terms": "AGPL-3.0-only",
+        "observedSpdx": "AGPL-3.0"
       }
     },
     {
@@ -51347,59 +52447,6 @@
       "source": {
         "file": "catalog/resources.json",
         "key": "uizze-anti-ui-slop-skill",
-        "category": "Подборка Eclipse",
-        "subcategory": "Подборка Eclipse (декабрь 2026)"
-      }
-    },
-    {
-      "id": "liquid-glass-js",
-      "url": "https://github.com/eamonliu/liquid-glass-js",
-      "title": "liquid-glass-js — эффект «жидкого стекла» с настоящим преломлением",
-      "type": "oss",
-      "category": "Подборка Eclipse",
-      "subcategory": "Подборка Eclipse (декабрь 2026)",
-      "simpleDescription": "Небольшая библиотека без зависимостей (около 13 кБ): превращает обычные HTML-кнопки, панели и карточки в «стекло» с преломлением через SVG-фильтр, а не простым размытием. Подключается одним тегом script.",
-      "useCases": [
-        "Стеклянная панель навигации на лендинге",
-        "Эффектная карточка поверх фото"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "license": "MIT",
-      "licenseEvidence": [
-        {
-          "kind": "source",
-          "label": "Репозиторий",
-          "url": "https://github.com/eamonliu/liquid-glass-js"
-        }
-      ],
-      "pricing": "Бесплатно.",
-      "access": {
-        "cost": "free",
-        "signup": "none",
-        "runtime": "local"
-      },
-      "trust": "community",
-      "trustReason": "02.12.2026 прочитан README. Нашли при поиске библиотеки из поста про «настоящее стекло»; та ли это библиотека, что в посте, не подтверждено.",
-      "projects": [],
-      "decision": "reference",
-      "riskLevel": "low",
-      "risks": [
-        "SVG-фильтры тяжелы для слабых телефонов: проверять скорость.",
-        "Текст на стекле должен оставаться читаемым по контрасту."
-      ],
-      "quickStart": [
-        "Скачать файл и подключить локально, а не с CDN без фиксации версии.",
-        "Применить к одному элементу.",
-        "Проверить на телефоне и с reduced motion."
-      ],
-      "verifiedAt": "2026-12-02",
-      "addedAt": "2026-12-02",
-      "reviewStatus": "verified",
-      "source": {
-        "file": "catalog/resources.json",
-        "key": "liquid-glass-js",
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
       }
@@ -53928,12 +54975,17 @@
         "Web",
         "MCP"
       ],
-      "license": "Условия сервиса (лицензия на промпты не указана)",
+      "license": "Jiro разрешает использовать промпты и компоненты в собственных и клиентских продуктах при соблюдении условий доступа. Отдельно раздавать их нельзя.",
       "licenseEvidence": [
         {
           "kind": "docs",
           "label": "Лицензия / условия",
           "url": "https://jiro.build"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://jiro.build/terms-conditions"
         }
       ],
       "pricing": "Бесплатные промпты по фильтру; Pro пожизненно $139 по акции (обычно $234); для MCP нужен аккаунт.",
@@ -53963,7 +55015,8 @@
         "key": "jiro-build-design-prompts",
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
-      }
+      },
+      "licenseScope": "partial"
     },
     {
       "id": "header-design-hero-gallery",
@@ -54671,12 +55724,17 @@
         "macOS",
         "Linux"
       ],
-      "license": "Apache-2.0",
+      "license": "BSD-3-Clause",
       "licenseEvidence": [
         {
           "kind": "license",
-          "label": "Лицензия / условия",
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE"
+          "label": "LICENSE · 2b6ac507",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2b6ac5072dec6da8b4812b135739c0e103f09f6f/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "package.json · 2b6ac507",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2b6ac5072dec6da8b4812b135739c0e103f09f6f/package.json"
         }
       ],
       "pricing": "Бесплатно, open source.",
@@ -54686,11 +55744,12 @@
         "runtime": "local"
       },
       "trust": "official",
-      "trustReason": "Репозиторий на GitHub проверен 07.12.2026: лицензия и описание по странице репо. Найдено в подборке постов Instagram/Threads 07.12.2026; проверено по официальным страницам и GitHub 07.12.2026.",
+      "trustReason": "Описание сверялось с репозиторием 07.12.2026. Лицензия текущей версии проверена отдельно по LICENSE и package.json 27.12.2026.",
       "projects": [],
       "decision": "now",
       "riskLevel": "low",
       "risks": [
+        "При передаче кода и сборок сохраняйте условия и уведомления об авторских правах. Для продвижения нельзя использовать имена правообладателей без разрешения.",
         "Агент получает доступ к браузеру: запускать с отдельным профилем, без личных входов."
       ],
       "quickStart": [
@@ -54705,6 +55764,12 @@
         "key": "chrome-devtools-mcp",
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "2b6ac5072dec6da8b4812b135739c0e103f09f6f",
+        "terms": "BSD-3-Clause",
+        "observedSpdx": "BSD-3-Clause"
       }
     },
     {
@@ -55053,12 +56118,27 @@
       "platforms": [
         "Web"
       ],
-      "license": "Лицензия в репозитории не указана (NOASSERTION)",
+      "license": "CC-BY-4.0",
       "licenseEvidence": [
         {
           "kind": "license",
           "label": "Лицензия / условия",
           "url": "https://github.com/enescingoz/awesome-n8n-templates"
+        },
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/enescingoz/awesome-n8n-templates/blob/827110332c21cbe000ab13f6d292d5adb1f1f8db/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/enescingoz/awesome-n8n-templates/blob/827110332c21cbe000ab13f6d292d5adb1f1f8db/README.md#L608-L610"
+        },
+        {
+          "kind": "license",
+          "label": "Текст лицензии Creative Commons",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
       "pricing": "Бесплатно.",
@@ -55073,7 +56153,7 @@
       "decision": "reference",
       "riskLevel": "medium",
       "risks": [
-        "Лицензия не указана: использовать как образец, не перепродавать.",
+        "Укажите автора и источник, дайте ссылку на CC BY 4.0 и отметьте изменения. Отдельно проверьте условия конкретного шаблона, n8n и подключённых сервисов.",
         "Шаблоны проверять перед запуском: в них бывают чужие вебхуки."
       ],
       "quickStart": [
@@ -55088,6 +56168,12 @@
         "key": "awesome-n8n-templates",
         "category": "Подборка Eclipse",
         "subcategory": "Подборка Eclipse (декабрь 2026)"
+      },
+      "licenseReview": {
+        "checkedAt": "2026-12-27",
+        "revision": "827110332c21cbe000ab13f6d292d5adb1f1f8db",
+        "terms": "CC-BY-4.0",
+        "observedSpdx": "NOASSERTION"
       }
     },
     {
@@ -58181,6 +59267,89 @@
         {
           "date": "2026-12-10",
           "change": "Первичная редакция. Проверка публичных источников и отметка границ проверки."
+        }
+      ]
+    },
+    {
+      "id": "designbookmark-motion",
+      "url": "https://designbookmark.com/motion",
+      "title": "DesignBookmark Motion — анимации интерфейса с промптом для Claude и Codex",
+      "type": "reference",
+      "category": "Сайты-находки",
+      "subcategory": "Фронтенд и анимация",
+      "simpleDescription": "Коллекция анимаций для интерфейса. Посмотрите, как реагируют на ввод кнопки, поля, меню и карточки. У части примеров доступны код и промпты для Codex и Claude.",
+      "useCases": [
+        "Подобрать микроанимацию для кнопки, поля, меню или карточки и отдать её агенту одним промптом",
+        "Элементы AI-интерфейса: поле промпта, потоковый ответ, подсказка-призрак, индикатор размышления",
+        "Текстовые эффекты для лендингов: scramble, word roll, weight wave",
+        "Быстро показать заказчику варианты интерактива для сайта"
+      ],
+      "platforms": [
+        "Web",
+        "Claude",
+        "Codex"
+      ],
+      "license": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+      "licenseEvidence": [
+        {
+          "kind": "terms",
+          "label": "DesignBookmark — Terms",
+          "url": "https://designbookmark.com/terms"
+        },
+        {
+          "kind": "source",
+          "label": "DesignBookmark Motion",
+          "url": "https://designbookmark.com/motion"
+        }
+      ],
+      "pricing": "Просмотр бесплатный. Для 45 компонентов бесплатно доступны код и промпты. Остальные примеры могут требовать Pro.",
+      "access": {
+        "cost": "freemium",
+        "signup": "optional",
+        "runtime": "cloud"
+      },
+      "trust": "verified",
+      "trustReason": "14.12.2026 проверены описание и категории на официальной странице Motion. Код из каталога не запускался.",
+      "projects": [
+        "Eclipse Forge Landing",
+        "Eclipse Chat",
+        "Eclipse Library"
+      ],
+      "decision": "now",
+      "riskLevel": "low",
+      "risks": [
+        "Лицензия на код не указана — не переносить чужой код один в один в продукты заказчиков, собирать свою реализацию по промпту",
+        "Проверять у собранного элемента reduced-motion, клавиатуру и подписи для читалок: в карточках этого не гарантируют",
+        "Похожие паттерны уже есть в разделе «Анимации» библиотеки — сначала смотреть свои оригиналы"
+      ],
+      "verifiedAt": "2026-12-14",
+      "addedAt": "2026-11-14",
+      "reviewStatus": "verified",
+      "quickStart": [
+        "Откройте раздел Motion и выберите категорию",
+        "Посмотрите анимацию и проверьте доступность кода и промпта",
+        "Опишите нужное поведение в терминах своей дизайн-системы",
+        "Проверьте фокус, режим уменьшенного движения и работу на телефоне"
+      ],
+      "source": {
+        "file": "catalog/resources.json",
+        "key": "designbookmark-motion",
+        "category": "Сайты-находки",
+        "subcategory": "Фронтенд и анимация"
+      },
+      "verification": {
+        "scope": "Official Motion listing, preview and free access limits checked. No component installed or executed.",
+        "runtimeTested": false,
+        "installed": false,
+        "eventDate": null,
+        "sources": [
+          "https://designbookmark.com/motion"
+        ]
+      },
+      "correctionHistory": [
+        {
+          "date": "2026-11-14",
+          "change": "Добавлена карточка по рекламному посту о DesignBookmark Motion."
         }
       ]
     }

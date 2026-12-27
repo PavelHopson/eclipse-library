@@ -32,8 +32,13 @@
   function downloadFile(name, raw, type) {
     const href = URL.createObjectURL(new Blob([raw], { type })); const a = link('Курс', href); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
-  function download(entry) { downloadFile('course-' + entry.id.slice(0, 12) + '.json', R.exportBundle(trusted(entry), entry.progress), 'application/json'); }
-  function close() { revision++; activeHash = ''; if (controller) controller.abort(); controller = null; }
+  function download(entry) {
+    const current = entries.find(item => item.id === entry.id);
+    if (!current) throw new Error('Курс удалён. Откройте список заново.');
+    downloadFile('course-' + entry.id.slice(0, 12) + '.json', R.exportBundle(trusted(current), current.progress), 'application/json');
+  }
+  let releaseOutline = () => {};
+  function close() { releaseOutline(); revision++; activeHash = ''; if (controller) controller.abort(); controller = null; }
   function shell(title) {
     host.replaceChildren(); host.append(link('← Практикумы', '#learn'), el('h1', title, 'learning-title'));
     const message = el('p', '', 'learning-status'); message.setAttribute('role', 'status'); message.setAttribute('aria-live', 'polite'); host.append(message);
@@ -114,25 +119,141 @@
     }), copy); panel.append(actions, message); return panel;
   }
   function tools(entry) {
-    const row = el('div', undefined, 'learning-tools'); const retry = button('Повторить сохранение', save); retry.className = 'course-save-retry'; retry.hidden = !dirty && !loadError; row.append(exportTools(entry), retry, button('Удалить курс', () => remove(entry))); return row;
+    const row = el('div', undefined, 'learning-tools course-tools');
+    const retry = button('Повторить сохранение', save);
+    retry.className = 'course-save-retry';
+    retry.hidden = !dirty && !loadError;
+    const management = el('details', undefined, 'course-management');
+    management.append(el('summary', 'Управление курсом'),
+      el('p', 'Скачайте копию перед удалением. Вместе с курсом удалятся отметки в этом браузере.'),
+      button('Удалить курс', () => remove(entry)));
+    row.append(exportTools(entry), retry, management);
+    return row;
   }
   function renderList() {
     shell('Мои курсы'); host.append(el('p', 'Готовые материалы без внешнего ИИ. Прогресс отмечает прочтение, а не подтверждённые знания.', 'learning-intro'));
     if (!entries.length) host.append(el('p', 'Курсов пока нет. Откройте пример или выберите свой JSON.'));
     const list = el('div', undefined, 'learning-courses'); entries.forEach(entry => { const row = el('article'); const total = entry.course.modules.reduce((n, m) => n + m.lessons.length, 0); row.append(el('h2', entry.course.title), el('p', entry.course.summary, 'learning-body'), el('span', 'Прочитано ' + entry.progress.completed.length + ' из ' + total, 'learning-meta'), link('Продолжить курс →', url(entry.id)), tools(entry)); list.append(row); }); host.append(list, importer(), button('Перечитать хранилище', reread));
   }
+  function assessment(entry, mi, ref, article) {
+    const module = entry.course.modules[mi];
+    const section = el('section', undefined, 'course-assessment');
+    const summary = el('p', '', 'learning-footnote');
+    summary.setAttribute('role', 'status');
+    const practice = el('div', undefined, 'course-flashcards');
+    let reviewing = false;
+    const find = () => entries.find(e => e.id === entry.id);
+    const filter = button('Повторить трудные', () => {
+      reviewing = !reviewing;
+      refresh();
+      filter.focus();
+    });
+    const cards = [];
+    function refresh() {
+      const current = find();
+      if (!current) return;
+      const { review = [], mastered = [] } = current.progress;
+      const difficult = cards.filter(c => review.includes(c.key)).length;
+      const known = cards.filter(c => mastered.includes(c.key)).length;
+      if (!difficult) reviewing = false;
+      filter.hidden = !difficult;
+      filter.textContent = reviewing ? 'Все вопросы модуля' : 'Повторить трудные (' + difficult + ')';
+      filter.setAttribute('aria-pressed', String(reviewing));
+      summary.textContent = 'По вашей оценке освоено ' + known + ' из ' + cards.length + '. На повторение ' + difficult + '.';
+      for (const card of cards) {
+        const again = review.includes(card.key), learned = mastered.includes(card.key);
+        card.box.hidden = reviewing && !again;
+        card.label.textContent = again ? 'Повторить' : learned ? 'Освоено' : 'Открыть ответ';
+        card.reset.hidden = !again && !learned;
+        card.yes.setAttribute('aria-pressed', String(learned));
+        card.no.setAttribute('aria-pressed', String(again));
+      }
+    }
+    for (const [i, q] of module.quiz.entries()) {
+      const key = mi + ':' + i;
+      const box = el('details', undefined, 'course-question');
+      const heading = el('summary', q.question);
+      const label = el('span', '', 'course-rating');
+      heading.append(label);
+      const source = el('div', undefined, 'course-source');
+      source.append(el('span', q.lesson ? 'К разбору' : 'Уроки модуля'));
+      module.lessons.forEach((lesson, j) => {
+        if (q.lesson && q.lesson !== j + 1) return;
+        const dest = mi + ':' + j;
+        const a = link(lesson.heading + (q.page ? ' · стр. ' + q.page : ''), url(entry.id, dest));
+        if (dest === ref) a.addEventListener('click', event => {
+          event.preventDefault();
+          article.tabIndex = -1;
+          article.focus({ preventScroll: true });
+          article.scrollIntoView({ block: 'start' });
+        });
+        source.append(a);
+      });
+      const choose = kind => {
+        const item = find();
+        if (!item || !host.contains(box)) return;
+        const progress = R.assess(trusted(item), item.progress, key, kind);
+        entries = entries.map(e => e.id === item.id ? { ...e, progress } : e);
+        refresh();
+        if (box.hidden || (kind === 'clear' && !box.hidden)) {
+          const next = cards.find(c => !c.box.hidden);
+          (box.hidden && next ? next.heading : heading).focus();
+        }
+        save();
+      };
+      const yes = button('Помню ответ', () => choose('mastered'));
+      const no = button('Повторить позже', () => choose('review'));
+      const reset = button('Снять оценку', () => choose('clear'));
+      const controls = el('div', undefined, 'learning-tools');
+      controls.append(no, yes, reset);
+      box.append(heading, el('p', q.answer, 'learning-body'), source, controls);
+      cards.push({ box, key, label, yes, no, reset, heading });
+      practice.append(box);
+    }
+    section.append(el('h3', 'Проверьте себя'), summary, filter, practice);
+    refresh();
+    return section;
+  }
   function reader(entry, ref) {
+    releaseOutline();
     const refs = entry.course.modules.flatMap((m, mi) => m.lessons.map((l, li) => mi + ':' + li)); if (!refs.includes(ref)) { shell('Урок не найден'); host.append(link('Продолжить курс', url(entry.id))); return; }
     const [mi, li] = ref.split(':').map(Number); const module = entry.course.modules[mi]; const lesson = module.lessons[li];
     if (entry.progress.current !== ref) { const progress = R.setCurrent(trusted(entry), entry.progress, ref); entry = { ...entry, progress }; entries = entries.map(e => e.id === entry.id ? entry : e); save(); }
-    shell(entry.course.title); host.append(link('← Мои курсы', '#learn/courses'), tools(entry));
+    shell(entry.course.title);
+    const home = host.querySelector('a');
+    home.href = '#learn/courses';
+    home.textContent = '← Мои курсы';
     const layout = el('div', undefined, 'learning-layout'); const nav = el('nav', undefined, 'learning-outline'); nav.setAttribute('aria-label', 'Модули и уроки');
     entry.course.modules.forEach((m, mIndex) => { nav.append(el('h3', m.title)); m.lessons.forEach((l, lIndex) => { const key = mIndex + ':' + lIndex; const a = link(l.heading + (entry.progress.completed.includes(key) ? ' · прочитано' : ''), url(entry.id, key)); if (key === ref) a.setAttribute('aria-current', 'step'); nav.append(a); }); });
     const article = el('article', undefined, 'learning-lesson course-reader'); article.append(el('span', 'Модуль ' + (mi + 1) + ' · урок ' + (li + 1), 'learning-meta'), el('h2', lesson.heading), el('p', lesson.content, 'learning-body'));
     if (lesson.example) article.append(el('h3', 'Пример'), el('pre', lesson.example, 'course-example'));
-    if (module.quiz?.length) { const questions = el('section'); questions.append(el('h3', 'Проверьте себя')); module.quiz.forEach(q => { const details = el('details', undefined, 'course-question'); details.append(el('summary', q.question + ' — показать ответ'), el('p', q.answer, 'learning-body')); questions.append(details); }); article.append(questions); }
-    const completed = entry.progress.completed.includes(ref); article.append(button(completed ? 'Снять отметку «прочитано»' : 'Отметить как прочитанное', async () => { const token = revision; const current = entries.find(e => e.id === entry.id); const progress = R.completeLesson(trusted(current), current.progress, ref, !current.progress.completed.includes(ref)); entries = entries.map(e => e.id === entry.id ? { ...e, progress } : e); await save(); if (token === revision) reader(entries.find(e => e.id === entry.id), ref); }), el('p', 'Отметка означает, что вы прочитали урок. Она не проверяет понимание.', 'learning-footnote'));
-    const pager = el('nav', undefined, 'learning-tools'); pager.setAttribute('aria-label', 'Переход между уроками'); const index = refs.indexOf(ref); if (index > 0) pager.append(link('← Предыдущий урок', url(entry.id, refs[index - 1]))); if (index < refs.length - 1) pager.append(link('Следующий урок →', url(entry.id, refs[index + 1]))); else pager.append(link('К списку курсов →', '#learn/courses')); article.append(pager); const contents = el('details', undefined, 'course-outline'); contents.open = window.matchMedia ? window.matchMedia('(min-width: 761px)').matches : true; contents.append(el('summary', 'Содержание курса · урок ' + (mi + 1) + '.' + (li + 1)), nav); layout.append(contents, article); host.append(layout);
+    if (module.quiz?.length) article.append(assessment(entry, mi, ref, article));
+    const completed = entry.progress.completed.includes(ref);
+    const mark = button(completed ? 'Снять отметку «прочитано»' : 'Отметить как прочитанное', async () => {
+      if (mark.disabled) return;
+      mark.disabled = true;
+      const token = revision;
+      const current = entries.find(e => e.id === entry.id);
+      const progress = R.completeLesson(trusted(current), current.progress, ref, !current.progress.completed.includes(ref));
+      entries = entries.map(e => e.id === entry.id ? { ...e, progress } : e);
+      await save();
+      if (token !== revision) return;
+      reader(entries.find(e => e.id === entry.id), ref);
+      host.querySelector('.course-mark')?.focus();
+    });
+    mark.className = 'course-mark';
+    article.append(mark, el('p', 'Отметка сохраняет прочтение. Ответы для повторения вы выбираете отдельно.', 'learning-footnote'));
+    const pager = el('nav', undefined, 'learning-tools'); pager.setAttribute('aria-label', 'Переход между уроками'); const index = refs.indexOf(ref); if (index > 0) pager.append(link('← Предыдущий урок', url(entry.id, refs[index - 1]))); if (index < refs.length - 1) pager.append(link('Следующий урок →', url(entry.id, refs[index + 1]))); else pager.append(link('К списку курсов →', '#learn/courses')); article.append(pager);
+    const contents = el('details', undefined, 'course-outline');
+    const wide = window.matchMedia?.('(min-width: 901px)');
+    const syncWidth = () => { contents.open = wide ? wide.matches : true; };
+    syncWidth();
+    wide?.addEventListener?.('change', syncWidth);
+    releaseOutline = () => { wide?.removeEventListener?.('change', syncWidth); releaseOutline = () => {}; };
+    contents.append(el('summary', 'Содержание курса · урок ' + (mi + 1) + '.' + (li + 1)), nav);
+    layout.classList.add('imported-course');
+    layout.append(contents, article);
+    host.append(layout, tools(entry));
   }
   async function open(hash) {
     close(); activeHash = hash; const token = revision; host = document.getElementById('learningView'); host.hidden = false; document.body.classList.add('learning-mode'); shell('Мои курсы'); status('Читаю локальные курсы…');

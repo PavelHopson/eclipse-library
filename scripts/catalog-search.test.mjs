@@ -26,4 +26,9 @@ const stopwords = search.createQueryPlan('\u0434\u043b\u044f \u0438 \u043d\u0430
 assert.equal(stopwords.direct.length, 0);
 assert.equal(search.matches('anything', stopwords), true);
 
+const misspelled = search.createQueryPlan('продвжжение');
+assert.equal(search.matches('Маркетинг и SEO', misspelled), true);
+assert.equal(search.matches('продвжжение', misspelled), true);
+assert.equal(search.matches('станок с ЧПУ', misspelled), false);
+assert.deepEqual(Array.from(search.createQueryPlan('123456').related), []);
 console.log('catalog-search tests: ok');

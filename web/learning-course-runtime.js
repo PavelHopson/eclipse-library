@@ -62,7 +62,19 @@
         if (Object.hasOwn(lesson, 'example')) out.example = text(lesson.example, 12000);
         return out;
       }) };
-      if (Object.hasOwn(module, 'quiz')) result.quiz = list(module.quiz, 0, 30).map(function (q) { record(q, ['question', 'answer']); return { question: text(q.question, 4000), answer: text(q.answer, 8000) }; });
+      if (Object.hasOwn(module, 'quiz')) result.quiz = list(module.quiz, 0, 30).map(function (q) {
+        record(q, ['question', 'answer', 'lesson', 'page']);
+        var item = { question: text(q.question, 4000), answer: text(q.answer, 8000) };
+        if (Object.hasOwn(q, 'lesson')) {
+          if (!Number.isInteger(q.lesson) || q.lesson < 1 || q.lesson > result.lessons.length) fail('Источник вопроса отсутствует в модуле');
+          item.lesson = q.lesson;
+        }
+        if (Object.hasOwn(q, 'page')) {
+          if (!item.lesson || !Number.isInteger(q.page) || q.page < 1 || q.page > 100000) fail('Некорректная страница источника');
+          item.page = q.page;
+        }
+        return item;
+      });
       return result;
     }) };
     encode(course, MAX_BYTES); return course;
@@ -79,11 +91,39 @@
     var result = []; entry.course.modules.forEach(function (module, m) { module.lessons.forEach(function (_, l) { result.push(m + ':' + l); }); }); return result;
   }
   function validateProgress(entry, progress) {
-    record(progress, ['current', 'completed']); var valid = refs(entry);
+    record(progress, ['current', 'completed', 'review', 'mastered']); var valid = refs(entry);
     if (!valid.includes(progress.current)) fail('Текущий урок не найден в курсе');
     list(progress.completed, 0, valid.length).forEach(function (ref) { if (!valid.includes(ref)) fail('Отметка относится к другому уроку'); });
     if (new Set(progress.completed).size !== progress.completed.length) fail('Повтор отметки урока');
-    return { current: progress.current, completed: valid.filter(function (ref) { return progress.completed.includes(ref); }) };
+    var next = { current: progress.current, completed: valid.filter(function (ref) { return progress.completed.includes(ref); }) };
+    if (Object.hasOwn(progress, 'review') || Object.hasOwn(progress, 'mastered')) {
+      var real = questionRefs(entry), seen = new Set();
+      ['review', 'mastered'].forEach(function (kind) {
+        var ids = Object.hasOwn(progress, kind) ? list(progress[kind], 0, real.size) : [];
+        next[kind] = ids.map(function (id) {
+          if (!real.has(id) || seen.has(id)) fail('Некорректная отметка самопроверки');
+          seen.add(id);
+          return id;
+        });
+      });
+    }
+    return next;
+  }
+  function questionRefs(entry) {
+    var ids = new Set();
+    entry.course.modules.forEach(function (m, mi) {
+      (m.quiz || []).forEach(function (_, qi) { ids.add(mi + ':' + qi); });
+    });
+    return ids;
+  }
+  function assess(entry, progress, key, kind) {
+    var next = validateProgress(entry, progress);
+    if (!questionRefs(entry).has(key) || !['review', 'mastered', 'clear'].includes(kind)) fail('Вопрос или отметка не найдены');
+    ['review', 'mastered'].forEach(function (name) {
+      next[name] = (next[name] || []).filter(function (id) { return id !== key; });
+    });
+    if (kind !== 'clear') next[kind].push(key);
+    return freeze(next);
   }
   function initialProgress(entry) { return freeze({ current: refs(entry)[0], completed: [] }); }
   function setCurrent(entry, progress, ref) {
@@ -120,7 +160,10 @@
       });
       if (module.quiz && module.quiz.length) {
         lines.push('### Самопроверка', '');
-        module.quiz.forEach(function (item, questionIndex) { lines.push('Вопрос ' + (questionIndex + 1) + ': ' + markdownText(item.question), '', 'Ответ: ' + markdownText(item.answer), ''); });
+        module.quiz.forEach(function (item, questionIndex) {
+          lines.push('Вопрос ' + (questionIndex + 1) + ': ' + markdownText(item.question), '', 'Ответ: ' + markdownText(item.answer), '');
+          if (item.lesson) lines.push('Урок ' + item.lesson + ' · ' + markdownText(module.lessons[item.lesson - 1].heading) + (item.page ? ' · стр. ' + item.page : ''), '');
+        });
       }
     });
     return lines.join('\n');
@@ -177,5 +220,5 @@
       return { ok: true, raw: raw, revision: previous.revision + 1, error: null, code: null };
     } catch (error) { return { ok: false, raw: expectedRaw, error: error.message, code: error.code || 'INVALID' }; }
   }
-  return { MAX_BYTES: MAX_BYTES, MAX_BUNDLE_BYTES: MAX_BUNDLE_BYTES, MAX_COURSES: MAX_COURSES, STORAGE_KEY: STORAGE_KEY, parseCourse: parseCourse, initialProgress: initialProgress, setCurrent: setCurrent, completeLesson: completeLesson, exportBundle: exportBundle, courseToMarkdown: courseToMarkdown, importBundle: importBundle, loadCollection: loadCollection, saveCollection: saveCollection };
+  return { MAX_BYTES: MAX_BYTES, MAX_BUNDLE_BYTES: MAX_BUNDLE_BYTES, MAX_COURSES: MAX_COURSES, STORAGE_KEY: STORAGE_KEY, parseCourse: parseCourse, assess: assess, initialProgress: initialProgress, setCurrent: setCurrent, completeLesson: completeLesson, exportBundle: exportBundle, courseToMarkdown: courseToMarkdown, importBundle: importBundle, loadCollection: loadCollection, saveCollection: saveCollection };
 }));

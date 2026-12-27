@@ -39,6 +39,11 @@ jobs:
         run: |
           node scripts/refresh-github-metadata.mjs
           node scripts/validate-github-metadata.mjs
+          for script in build-catalog-index build-catalog-runtime build-license-review-queue build-catalog-exports; do
+            node "scripts/$script.mjs"
+            node "scripts/$script.mjs" --check
+          done
+          node scripts/validate-catalog-index.mjs
       - name: Publish status snapshot
         if: always() && steps.build_snapshot.outcome == 'success'
         run: |
@@ -46,7 +51,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- web/link-health.json
           if [ "${{ steps.github_metadata.outcome }}" = "success" ]; then
-            git add -- web/github-metadata.json
+            git add -- web/github-metadata.json web/catalog-index.json web/catalog-summary.json \
+              web/catalog-details/0[0-9a-f].json web/license-review-queue.json \
+              web/api/v1/{catalog,agents,manifest,starai,starcrm}.json
           fi
           if git diff --cached --quiet; then
             echo "Link-health snapshot is unchanged."

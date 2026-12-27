@@ -45,8 +45,8 @@ function githubRepoKey(value) {
 
 function extractProjectLinks(data) {
   return (data.projects || []).flatMap((project) => [
-    project.liveUrl && { title: `${project.name} — live`, url: project.liveUrl, source: 'projects.json' },
-    project.repoUrl && { title: `${project.name} — repository`, url: project.repoUrl, source: 'projects.json' },
+    project.liveUrl && { id: project.id, title: `${project.name} — live`, url: project.liveUrl, source: 'projects.json' },
+    project.repoUrl && { id: project.id, title: `${project.name} — repository`, url: project.repoUrl, source: 'projects.json' },
   ].filter(Boolean));
 }
 
@@ -249,7 +249,7 @@ async function mapConcurrent(items, concurrency, mapper) {
 }
 
 const extracted = [
-  ...(catalog.items || []).map((item) => ({ title: item.title, url: item.url, source: 'catalog/resources.json' })),
+  ...(catalog.items || []).map((item) => ({ id: item.id, title: item.title, url: item.url, source: 'catalog/resources.json' })),
   ...extractProjectLinks(projectCatalog),
 ];
 const uniqueByUrl = [...new Map(extracted.map((resource) => [canonicalUrl(resource.url), resource])).values()];
@@ -290,6 +290,13 @@ const report = {
 await mkdir(outputDir, { recursive: true });
 await writeFile(outputFile, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
+// Do not render untrusted titles, URLs or redirect targets in Actions.
+const failures = checked.filter(({ status }) => status === 'broken' || status === 'blocked');
+const failureLines = failures.slice(0, 30).map(({ id, source, status, httpStatus }) => {
+  const safeId = typeof id === 'string' && /^[a-z0-9._-]{1,120}$/i.test(id) ? id : 'see artifact';
+  const code = Number.isInteger(httpStatus) ? ' HTTP ' + httpStatus : '';
+  return '- ' + source + ' / ' + safeId + ' (' + status + code + ')';
+});
 const summary = [
   '## Eclipse Library link audit',
   '',
@@ -302,6 +309,7 @@ const summary = [
   `- Blocked unsafe destinations: **${report.totals.blocked}**`,
   `- Redirect-target duplicate groups: **${redirectDuplicates.length}**`,
   '',
+  ...(failures.length ? ['### Failed links (first 30)', '', ...failureLines, ''] : []),
   'The JSON artifact contains exact URLs, redirects, response codes and duplicate groups.',
   '',
 ].join('\n');

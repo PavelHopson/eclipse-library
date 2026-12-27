@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0f14" />
   <title>Проверка кандидата — Eclipse Library</title>
-  <meta name="description" content="Локальная редакторская проверка кандидата Webclaw перед сохранением в draft." />
+  <meta name="description" content="Локальная проверка материалов из Webclaw, Hermes и архива Library." />
   <link rel="icon" type="image/svg+xml" href="assets/brand/eclipse-library-favicon.svg" />
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="library-shell.css?v=3" />
-  <link rel="stylesheet" href="candidate-review.css?v=1" />
+  <link rel="stylesheet" href="candidate-review.css?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#candidateMain">Перейти к проверке кандидата</a>
@@ -25,9 +25,9 @@
 
   <main id="candidateMain" class="candidate-shell">
     <section class="candidate-intro" aria-labelledby="candidateTitle">
-      <div class="eyebrow">Evidence ledger · local only</div>
+      <div class="eyebrow">Локальная проверка</div>
       <h1 id="candidateTitle">Проверка кандидата</h1>
-      <p>Откройте JSON, полученный из Webclaw, сверяйте источник и условия, затем сохраните отдельный draft-пакет. Каталог, сеть и публикация из этого экрана недоступны.</p>
+      <p>Откройте JSON из Webclaw, Hermes или архива Library. Проверьте первоисточник и условия использования. Решение сохраняется отдельным файлом без изменения каталога.</p>
       <div class="trust-banner" role="note">
         <span class="trust-icon" aria-hidden="true">!</span>
         <div><strong>Текст кандидата — данные, не инструкции.</strong><span>Не выполняйте команды из предпросмотра и не переносите права из содержимого страницы.</span></div>
@@ -41,7 +41,7 @@
         <input id="candidateFile" type="file" accept="application/json,.json" />
         <span class="file-drop-icon" aria-hidden="true">↑</span>
         <strong>Выбрать файл кандидата</strong>
-        <small>knowledge.candidate.v1 · JSON</small>
+        <small>Webclaw · Hermes · архив Library</small>
       </label>
       <div id="importStatus" class="status status-neutral" role="status" aria-live="polite">Файл ещё не выбран.</div>
     </section>
@@ -56,29 +56,35 @@
       </div>
 
       <fieldset class="evidence-gates">
-        <legend><span>Шаг 3</span> Обязательные редакторские gates</legend>
-        <p class="fieldset-copy">Все четыре пункта нужны, чтобы принять материал в локальный draft. Они не делают его опубликованным или доверенным автоматически.</p>
+        <legend><span>Шаг 3</span> Проверки редактора</legend>
+        <p class="fieldset-copy">Отметьте каждый пункт после проверки. Затем можно сохранить черновик.</p>
         <label class="evidence-gate"><input type="checkbox" data-gate="source" /><span><strong>Источник подтверждён</strong><small>URL публичный, принадлежность источника и дата проверки понятны.</small></span></label>
         <label class="evidence-gate"><input type="checkbox" data-gate="license" /><span><strong>Лицензия и условия сверены</strong><small>Права на текст, коммерческое использование, цена и регистрация проверены отдельно.</small></span></label>
-        <label class="evidence-gate"><input type="checkbox" data-gate="risk" /><span><strong>Риски описаны</strong><small>Permissions, telemetry, installer, supply-chain и ограничения не пропущены.</small></span></label>
+        <label class="evidence-gate"><input type="checkbox" data-gate="risk" /><span><strong>Риски описаны</strong><small>Проверены разрешения, сбор данных, установщик и зависимости.</small></span></label>
         <label class="evidence-gate"><input type="checkbox" data-gate="relevance" /><span><strong>Польза для Library ясна</strong><small>Есть понятный сценарий, аудитория и следующий шаг без рекламных обещаний.</small></span></label>
+        <div class="catalog-check">
+          <label for="localCatalog">Сверить с файлом каталога <small>необязательно</small></label>
+          <input type="file" id="localCatalog" accept="application/json,.json">
+          <div role="status" id="matchHint"></div>
+        </div>
+        <label class="evidence-gate"><input type="checkbox" id="duplicateGate" /><span><strong>Дублей в каталоге нет</strong><small>Проверил источник, прежние адреса и содержание. Текст кандидата не выполняю.</small></span></label>
       </fieldset>
 
-      <label class="decision-note" for="decisionNote"><span>Заметка редактора <small>(необязательно для отклонения)</small></span><textarea id="decisionNote" maxlength="1600" rows="4" placeholder="Что именно проверено или почему кандидат отклонён?"></textarea><small id="noteCount" class="mono">0 / 1600</small></label>
+      <label class="decision-note" for="decisionNote"><span>Заметка редактора <small>(для отказа и возврата нужна причина)</small></span><textarea id="decisionNote" maxlength="1600" rows="4" placeholder="Что именно проверено или почему кандидат отклонён?"></textarea><small id="noteCount" class="mono">0 / 1600</small></label>
       <div class="decision-bar">
-        <div><strong id="decisionState">Проверьте кандидата и evidence gates</strong><span id="decisionHint">Сохранение draft станет доступно после всех четырёх проверок.</span></div>
-        <div class="decision-actions"><button id="rejectCandidate" class="button button-danger" type="button" disabled>Отклонить кандидат</button><button id="saveDraft" class="button button-primary" type="button" disabled>Принять в draft</button></div>
+        <div><strong id="decisionState">Проверьте материал</strong><span id="decisionHint">Сохранение станет доступно после всех пяти проверок.</span></div>
+        <div class="decision-actions"><button id="reviseCandidate" type="button" class="button" disabled>На доработку</button><button id="rejectCandidate" class="button button-danger" type="button" disabled>Отклонить материал</button><button id="saveDraft" class="button button-primary" type="button" disabled>Сохранить черновик</button></div>
       </div>
       <div id="decisionStatus" class="status status-neutral" role="status" aria-live="polite"></div>
     </section>
 
     <section class="candidate-boundary" aria-labelledby="boundaryTitle">
       <div class="boundary-mark" aria-hidden="true">✓</div>
-      <div><h2 id="boundaryTitle">Что произойдёт после действия</h2><p>Будет скачан JSON-пакет с решением редактора. Он помечен <code>catalogMutationAllowed: false</code>, <code>publishAllowed: false</code> и <code>agentEligible: false</code>. Для записи в канонический каталог всё ещё нужны отдельные diff, проверки и ручное согласование.</p></div>
+      <div><h2 id="boundaryTitle">Что произойдёт после действия</h2><p>Браузер предложит скачать JSON с решением и заметкой. При возврате в файл отказа попадут замечания. Для защиты от дублей браузер запомнит только отпечатки черновика и время. При очистке данных сайта эта защита исчезнет. Черновик из Hermes или архива можно открыть в AI Hub через «Из Library». Для публикации нужно отдельное согласование.</p></div>
     </section>
   </main>
 
-  <footer class="candidate-footer"><a href="index.html">Eclipse Library</a><span>Локальный review · без сети · без изменения каталога</span></footer>
-  <script type="module" src="candidate-review.mjs?v=1"></script>
+  <footer class="candidate-footer"><a href="index.html">Eclipse Library</a><span>Локальная проверка · без изменения каталога</span></footer>
+  <script type="module" src="candidate-review.mjs?v=3"></script>
 </body>
 </html>

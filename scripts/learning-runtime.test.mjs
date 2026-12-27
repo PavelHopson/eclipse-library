@@ -16,8 +16,8 @@ function filled(c = course) {
 const deckFixture = () => ({ schemaVersion: 'deck.job.v1', id: 'synthetic-deck', status: 'approved', createdAt: '2026-11-02T10:00:00Z', updatedAt: '2026-11-02T10:00:00Z', input: { title: 'Учебный разбор', objective: 'Разобрать простой учебный пример.', audience: 'Начинающие', format: 'lesson', sourceText: 'Это вымышленный учебный материал без клиентских данных и секретов.', evidenceUrls: ['https://example.com/source'] }, policy: { externalActions: false, toolsAllowed: false, sourceContentTrusted: false, autoPublishAllowed: false, pptxRendered: false }, approval: { claimsVerified: true, rightsConfirmed: true, finalReviewComplete: true, approvedAt: '2026-11-02T10:00:00Z' }, slides: ['cover', 'content', 'summary'].map((kind, index) => ({ id: 'slide-' + index, kind, title: 'Слайд ' + (index + 1), bullets: ['Учебный тезис'], speakerNotes: 'Проверить понимание.', sourceRefs: [] })) });
 
 test('four offline paths expose 12 valid distinct lessons, two practices and five-stage tracks', () => {
-  assert.deepEqual(courses.map(c => c.id), ['practice-form', 'practice-support', 'github-onboarding', 'production-track']);
-  assert.deepEqual(courses.map(c => c.lessons.length), [1, 1, 5, 5]);
+  assert.deepEqual(courses.map(c => c.id), ['practice-form', 'practice-support', 'github-onboarding', 'production-track', 'first-screen-start', 'first-screen-review']);
+  assert.deepEqual(courses.map(c => c.lessons.length), [1, 1, 5, 5, 3, 3]);
   for (const c of courses) { const state = R.emptyProgress(c); assert.equal(Object.keys(state.lessons).length, c.lessons.length); assert.deepEqual(R.importProgress(c, R.exportProgress(c, state)), state); }
 });
 test('production evidence survives storage reload and JSON export/import, not only completion IDs', () => {

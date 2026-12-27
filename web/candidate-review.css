@@ -132,3 +132,12 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+.catalog-check { margin: 18px 0 8px; padding: 16px 0; border-top: 1px solid #49515c; }
+.catalog-check label { font-weight: 650; }
+.catalog-check small { font-weight: 450; color: #b7c1d0; margin-left: .3em; }
+#localCatalog { display: block; max-width: 100%; margin-top: 10px; }
+#localCatalog::file-selector-button, #reviseCandidate { color: #ecf1f7; border: 1px solid #606b79; background: #1d2735; border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+#reviseCandidate:disabled { cursor: default; }
+.decision-actions { flex-wrap: wrap; }
+#matchHint { overflow-wrap: anywhere; }
+@media (max-width: 960px) { .decision-bar { flex-wrap: wrap; } }

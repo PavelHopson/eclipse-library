@@ -1,7 +1,6 @@
 # Source motion collection
 
-This directory contains 24 ready-made motion studies imported from the user's local folder
-`E:\ADMIN_HOPSON_PC\Рабочий стол\Анимации` on 2026-08-26.
+This directory contains 24 ready-made motion studies imported from a local collection on 2026-08-26.
 
 - The original folder was not modified.
 - Original source files are preserved where practical; local compatibility files use the

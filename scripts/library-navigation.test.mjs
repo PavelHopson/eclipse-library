@@ -12,7 +12,8 @@ const css = read('web/library-v2.css');
 
 assert.match(html, /library-v2\.css\?v=10/);
 assert.match(html, /library-shell\.js\?v=1/);
-assert.ok(html.indexOf('app.js?v=60') >= 0 && html.indexOf('app.js?v=60') < html.indexOf('library-shell.js?v=1'));
+assert.ok(html.indexOf('app.js?v=64') >= 0 && html.indexOf('app.js?v=64') < html.indexOf('library-shell.js?v=1'));
+assert.ok(html.includes('workshop-lessons.js?v=1') && html.includes('class="sample-sections"'));
 assert.doesNotMatch(html, /class="view-switcher"/);
 assert.match(html, /id="orientationPanel"/);
 assert.match(html, /id="libraryGuideDialog"/);
@@ -53,3 +54,16 @@ assert.doesNotMatch(css, /transition:\s*(?:width|height|top|left|margin|padding|
 assert.doesNotMatch(css, /https?:\/\//);
 
 console.log('Eclipse Library navigation contract: passed');
+assert.match(html, /id="emptyClear"[^>]*>Сбросить фильтры<\/button>/);
+assert.match(html, /id="emptyClearSearch"[^>]*>Очистить поиск<\/button>/);
+assert.match(app, /\$\('#emptyClear'\)\.addEventListener\('click',\s*\(\)\s*=>\s*clearLibraryFilters\(\{\s*focus:\s*true,\s*preserveQuery:\s*true\s*\}\)\)/);
+assert.match(app, /\$\('#emptyClearSearch'\)\.addEventListener\('click', clearTextSearch\)/);
+assert.match(app, /\$\('#queryClear'\)\.addEventListener\('click', clearTextSearch\)/);
+assert.match(app, /function clearTextSearch\(\)\s*\{\s*clearTimeout\(timer\);\s*runSearch\(''\);[\s\S]{1,140}?\.focus\(\)/);
+assert.match(app, /reset\.addEventListener\('click', \(\) => clearLibraryFilters\(\{ focus: true, preserveQuery: true \}\)\)/);
+const sync = app.slice(app.indexOf('function syncFilterUrl()'), app.indexOf('function fillSelect'));
+assert.ok(sync.includes('history.replaceState'));
+assert.doesNotMatch(sync, /\bq:|query\.trim|\.set\('q'/);
+assert.match(app, /link\.searchParams\.delete\('q'\)/);
+assert.match(html, /href="exhibits\.html\?example=black-hole"/);
+assert.match(html, /id="lessonStart" href="#learn\/first-screen-start\/booking"/);

@@ -568,6 +568,8 @@ button.quick-route { appearance: none; }
 .item-detail-status .retry-detail:hover { border-color: var(--blue); background: rgba(212,175,55,.17); }
 .item-detail-status .retry-detail:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .empty p { font-size: 16px; }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.empty-actions .btn:focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; }
 .btn { margin-top: 14px; background: var(--violet); color: #fff; border: none; border-radius: 11px; padding: 11px 22px; font-size: 14px; font-family: var(--font); font-weight: 600; cursor: pointer; transition: transform .12s, filter .15s; }
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: scale(.97); }
@@ -739,7 +741,7 @@ body.noscroll { overflow: hidden; }
   .guide-toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
   .guide-doc { margin: 0; max-width: none; padding-top: 36px; }
   .gt-details { background: none; border: none; padding: 0; }
-  .gt-head { padding: 2px 11px 11px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); pointer-events: none; }
+  .gt-head { padding: 2px 11px 11px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); }
 }
 
 /* ===== Courses & guides feature band ===== */

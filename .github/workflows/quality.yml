@@ -63,7 +63,7 @@ jobs:
       - name: Validate structured catalog
         run: |
           node --test scripts/guide-loading.test.mjs
-          node --test scripts/learning-runtime.test.mjs scripts/learning-view.test.mjs scripts/learning-games.test.mjs scripts/learning-game-progress.test.mjs scripts/learning-game-view.test.mjs scripts/learning-course-runtime.test.mjs scripts/learning-course-view.test.mjs
+          node --test scripts/learning-runtime.test.mjs scripts/learning-view.test.mjs scripts/learning-practice.test.mjs scripts/study-review.test.mjs scripts/learning-games.test.mjs scripts/learning-game-progress.test.mjs scripts/learning-game-view.test.mjs scripts/learning-course-runtime.test.mjs scripts/learning-course-view.test.mjs
           node --test scripts/decision-lab.test.mjs
           node --check web/experiments/decision-lab/app.mjs
           node --test scripts/image-prompt-codes.test.mjs scripts/coffee-cat.test.mjs
@@ -85,6 +85,12 @@ jobs:
           node --test scripts/brand-assets.test.mjs
           node --test scripts/source-motion-library.test.mjs
           node --test scripts/koboyo-gallery.test.mjs
+          node --check web/exhibits.js
+          node --check web/workshop.js
+          node --check web/lab.js
+          node --check web/experiment-log.js
+          node --check web/candidate-review.mjs
+          node --test scripts/exhibits.test.mjs scripts/workshop.test.mjs scripts/practice-room.test.mjs scripts/candidate-review.test.mjs
           node --test scripts/original-motion-publication.test.mjs
           node scripts/original-motion-publication.mjs --check
           node --test scripts/gwen-reveal.test.mjs scripts/gwen-publication.test.mjs
@@ -97,6 +103,8 @@ jobs:
         run: node scripts/validate-projects.mjs
       - name: Validate Eclipse technology registry
         run: node scripts/validate-star-technology-registry.mjs
+      - name: Verify link failure reporting and unsafe redirects
+        run: node --test scripts/check-links.test.mjs
       - name: Validate published link health
         run: node scripts/validate-link-health.mjs
       - name: Validate GitHub repository metadata
@@ -104,7 +112,7 @@ jobs:
           node --test scripts/github-metadata.test.mjs
           node scripts/validate-github-metadata.mjs
       - name: Validate production smoke contract
-        run: node --test scripts/smoke-production.test.mjs
+        run: node --test scripts/smoke-production.test.mjs scripts/public-surface.test.mjs
       - name: Validate MCP audit status
         run: |
           node --test scripts/mcp-metadata-policy.test.mjs
@@ -115,3 +123,27 @@ jobs:
           node scripts/catalog-identity.mjs
       - name: Audit catalog identity offline
         run: node scripts/check-links.mjs
+
+  check-public-links:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Require link verification before automatic publication
+        run: node scripts/check-links.mjs --network
+      - name: Save audit evidence without writing to master
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: eclipse-library-link-audit
+          path: .artifacts/link-check-report.json
+          if-no-files-found: error
+          retention-days: 14

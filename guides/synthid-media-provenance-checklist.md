@@ -76,7 +76,7 @@ Additional Terms запрещают adversarial-подбор преобразо�
 ### Урок 7. Применение к существующему материалу
 
 [Открыть нейтральный пример JSON-отчёта](https://library.eclipse-forge.ru/assets/media-provenance/library-mark-report.json). Канонический файл в репозитории: `docs/references/media-provenance/library-mark-report.json`.
-Использован существующий нейтральный SVG-знак `web/assets/brand/eclipse-library-mark.svg`, без загрузок, изменений или приватных портретов.
+Для примера взят [SVG-знак на дату отчёта](https://library.eclipse-forge.ru/assets/media-provenance/eclipse-library-mark.svg). Его копия сохранена в файле web/assets/media-provenance/eclipse-library-mark.svg, чтобы смена логотипа сайта не влияла на проверку.
 
 SHA-256: `45b294cfebaf34555149181a1faa8545905b3ecbba24196caef349d789c73959`.
 

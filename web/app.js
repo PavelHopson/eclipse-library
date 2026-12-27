@@ -138,7 +138,7 @@
   let mcpAuditByUrl = new Map();
   let mcpAuditSnapshot = null;
   let duplicateCount = 0;
-  let projects = [];
+  let projects = null;
   let projectStatus = '';
   let currentView = 'catalog';
   const favorites = loadFavorites();
@@ -389,22 +389,80 @@
     updateCompareUI();
   }
 
+  function evidenceLinks(r) {
+    // Suppressed links must not reappear as supporting references.
+    if (r.linkHealth.status === 'blocked') return [];
+    return (r.evidence || []).filter(e => {
+      try {
+        const u = new URL(e.url);
+        if (u.protocol !== 'https:' || u.username || u.password) return false;
+        return linkHealthByUrl.get(canonicalUrl(e.url))?.status !== 'blocked';
+      } catch { return false; }
+    });
+  }
+  function comparisonRows() {
+    return [
+      ['Для чего', r => r.simpleDescription],
+      ['Пример', r => r.useCases?.[0]],
+      ['Устройство и среда', r => r.platforms?.join(', ')],
+      ['Где запускается', r => r.runtime === 'unknown' ? null : RUNTIME[r.runtime]],
+      ['Стоимость', r => r.cost === 'unknown' ? null : r.pricing],
+      ['Регистрация', r => r.signup === 'unknown' ? null : SIGNUP[r.signup]],
+      ['Лицензия', r => r.licenseInfo?.kind === 'unknown' ? null : (r.licenseInfo?.label || r.license)],
+      ['Подтверждение прав', r => r.licenseInfo?.requiresReview ? 'Нужна проверка' :
+        ({'source-declared':'Указано источником', 'editor-reviewed':'Проверено редактором'})[r.licenseInfo?.status]],
+      ['Ограничение', r => r.risks?.[0]],
+      ['Проверка записи', r => r.reviewStatus === 'verified' ? 'Проверено редакцией' : 'Нужна сверка'],
+      ['Дата проверки', r => r.verifiedAt ? formatVerifiedAt(r.verifiedAt) : null],
+      ['Состояние ссылки', r => LINK_HEALTH[r.linkHealth.status]],
+      ['Основание', r => evidenceLinks(r).map(e => e.label).filter(Boolean).join(' · ')],
+      ['Доверие', r => TRUST[r.trust]],
+      ['Решение Eclipse', r => DECISIONS[r.decision]],
+      ['Риск', r => RISK[r.riskLevel]],
+      ['Проекты Eclipse', r => r.projects?.join(', ')]
+    ];
+  }
+  function downloadSelection(selected,rows) {
+    const lines = ['Eclipse Library', 'Версия каталога ' + catalogSourceHash.slice(0,12),
+      'Нет данных означает, что значение не подтверждено. Условия стоит перепроверить у источника.'];
+    for (const {resource:r} of selected) {
+      lines.push('', r.title + ' · ' + r.id);
+      for (const [label, value] of rows) lines.push(label + ': ' + (value(r) || 'Нет данных'));
+      lines.push(...evidenceLinks(r).map(e=>e.url));
+    }
+    const a = el('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+    a.download = 'eclipse-comparison.txt'; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href),1000);
+  }
+  let comparisonTrigger;
   function openCompare() {
     const selected = [...compareKeys].map((key) => cards.find((card) => card.favoriteKey === key)).filter(Boolean);
     if (selected.length < 2) { showFeedback('Добавьте к сравнению ещё один материал.'); return; }
+    comparisonTrigger = document.activeElement;
+    $('#feedbackToast').hidden = true;
     closeGuide(); closeItem();
-    const rows = [
-      ['Что это', (card) => card.resource.simpleDescription],
-      ['Когда пригодится', (card) => card.resource.useCases[0] || 'Не указано'],
-      ['Где работает', (card) => card.platforms.join(', ')],
-      ['Стоимость', (card) => card.resource.pricing],
-      ['Лицензия', (card) => card.license],
-      ['Доверие', (card) => TRUST[card.trust] || TRUST.unknown],
-      ['Решение Eclipse', (card) => DECISIONS[card.resource.decision] || DECISIONS.reference],
-      ['Риск', (card) => RISK[card.resource.riskLevel] || RISK.medium],
-      ['Проекты Eclipse', (card) => card.projects.join(', ') || 'Не подтверждено'],
-    ];
-    $('#compareBody').innerHTML = `<h1 id="compareTitle">Сравнение ${selected.length} материалов</h1><p>Смотрите на задачу, условия и риски — не только на список функций.</p><div class="compare-table-wrap"><table><thead><tr><th>Критерий</th>${selected.map((card) => `<th><span>${esc(TYPES[card.type] || card.type)}</span><b>${esc(card.resource.title)}</b><a href="#item/${encodeURIComponent(card.resource.id)}">Открыть карточку →</a></th>`).join('')}</tr></thead><tbody>${rows.map(([label, value]) => `<tr><th>${esc(label)}</th>${selected.map((card) => `<td>${esc(value(card))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const rows = comparisonRows();
+    const head = selected.map(({resource:r}) =>
+      `<th scope="col"><span>${esc(TYPES[r.type] || r.type)}</span><b>${esc(r.title)}</b><a href="#item/${encodeURIComponent(r.id)}">Открыть карточку →</a></th>`).join('');
+    const body = rows.map(([label, value]) => {
+      const cells = selected.map(({resource:r}) => {
+        const text = value(r);
+        if (!text) return '<td><span class="compare-unknown">Нет данных</span></td>';
+        if (label === 'Основание') return '<td>' + evidenceLinks(r).map(e =>
+          `<a href="${escAttr(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.label || 'Источник')} ↗</a>`).join('<br>') + '</td>';
+        return '<td>' + esc(text) + '</td>';
+      });
+      return '<tr><th scope="row">' + esc(label) + '</th>' + cells.join('') + '</tr>';
+    }).join('');
+    $('#compareBody').innerHTML = `<h1 id="compareTitle">Сравнение ${selected.length} материалов</h1>
+      <p>«Нет данных» означает, что условие пока не подтверждено.</p>
+      <button type="button" class="filter-reset" id="compareDownload">Скачать сравнение без личных заметок</button>
+      <div class="compare-table-wrap" role="region" aria-label="Сравнительная таблица" tabindex="0"><table>
+      <thead><tr><th scope="col">Критерий</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    $('#compareBody').querySelectorAll('tbody tr').forEach(row =>
+      [...row.cells].slice(1).forEach((cell,i) => { cell.dataset.for = selected[i].resource.title; }));
+    $('#compareDownload').addEventListener('click', () => downloadSelection(selected,rows));
     $('#compareView').hidden = false;
     $('#compareTray').hidden = true;
     document.body.classList.add('noscroll');
@@ -417,6 +475,8 @@
     view.hidden = true;
     document.body.classList.remove('noscroll');
     updateCompareUI();
+    if (comparisonTrigger?.isConnected) comparisonTrigger.focus({preventScroll:true});
+    comparisonTrigger = null;
   }
 
   function showFeedback(message) {
@@ -457,12 +517,28 @@
   // ---- markdown inline → safe-ish HTML ----
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escAttr(s) { return esc(String(s || '')).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  const PRACTICE_LINKS = new Set([
+    '/index.html#learn/courses',
+    '/index.html#learn/first-screen-start/booking',
+    '/exhibits.html?example=lab-kinetic-delete',
+    '/lab.html#model',
+  ]);
+  const COURSE_FILES = new Set([
+    '/courses/first-screen-no-guessing.json',
+    '/courses/undo-delete-row.json',
+    '/courses/model-memory-budget.json',
+  ]);
   const LOCAL_KOBOYO_RESOURCES = new Set([
     '/mascots/koboyo/index.html',
     '/mascots/koboyo/downloads/koboyo-page-mascot.zip',
     '/mascots/koboyo/README.md',
     '/mascots/koboyo/LICENSE.txt',
     '/mascots/koboyo/manifest.json',
+  ]);
+  const LOCAL_MOVIE = new Set([
+    '/media/tesseract-koboyo-preview.mp4',
+    '/downloads/tesseract-koboyo-sample.zip',
+    '/prompts/tesseract-koboyo-prompts.md',
   ]);
   function absUrl(u) {
     if (LOCAL_KOBOYO_RESOURCES.has(u)) return u;
@@ -485,7 +561,7 @@
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
       const g = u.match(/guides\/([\w-]+)\.md/);
       if (g) return `<a href="#guide/${g[1]}">${t}</a>`;
-      return `<a href="${absUrl(u)}" target="_blank" rel="noopener">${t}</a>`;
+      return `<a href="${escAttr(absUrl(u).replace(/&amp;/g, '&'))}" target="_blank" rel="noopener">${t}</a>`;
     });
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -712,10 +788,13 @@
     const sameSelection = inspectorActiveId === card.resource.id && root.classList.contains('has-selection');
     inspectorActiveId = card.resource.id;
     if (!sameSelection || options.force) {
-      const update = () => inspectorRuntime.render(root, card.resource, inspectorContext());
+      // Update the actual selection synchronously. A document transition can race an
+      // overlay or a newer selection and snapshot the whole catalogue unnecessarily.
+      inspectorRuntime.render(root, card.resource, inspectorContext());
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced && document.startViewTransition && !options.openMobile) document.startViewTransition(update);
-      else update();
+      if (root.animate && sameSelection === false && !reduced && !options.openMobile && root.getClientRects().length) {
+        root.animate([{opacity:.84},{opacity:1}], {duration:140,easing:'ease-out'});
+      }
       updateFavoritesUI();
       updateCompareUI();
     }
@@ -748,6 +827,22 @@
     setInspectorSelection(visibleCards[0]);
   }
 
+  // Keep the original subsection order when a later search reveals an earlier group.
+  // A sorted page renders directly into sortedGrid and doesn't need any of these nodes.
+  function gridForCard(card) {
+    const sub = card.sub;
+    if (!sub.grid) {
+      const wrap = el('div', 'sub');
+      if (sub.title) wrap.appendChild(el('h3', null, esc(sub.title.replace(/[*`]/g, ''))));
+      if (sub.intro) wrap.appendChild(el('p', 'sub-intro', inline(sub.intro)));
+      sub.grid = el('div', 'grid');
+      wrap.appendChild(sub.grid);
+      sub.anchor.replaceWith(wrap);
+      sub.node = wrap;
+    }
+    return sub.grid;
+  }
+
   function render(cats) {
     allCats = cats;
     const nav = $('#nav'), results = $('#results'), catgrid = $('#catgrid');
@@ -777,10 +872,8 @@
 
       cat.subs.forEach((s) => {
         if (!s.resources.length) return;
-        const subWrap = el('div', 'sub');
-        if (s.title) subWrap.appendChild(el('h3', null, esc(s.title.replace(/[*`]/g, ''))));
-        if (s.intro) subWrap.appendChild(el('p', 'sub-intro', inline(s.intro)));
-        const grid = el('div', 'grid');
+        const sub = { title: s.title, intro: s.intro, anchor: document.createComment(''), grid: null, node: null };
+        section.appendChild(sub.anchor);
         s.resources.forEach((r) => {
           typeCounts[r.type] = (typeCounts[r.type] || 0) + 1;
           const searchText = [
@@ -792,7 +885,6 @@
             node: null,
             resource: r,
             favoriteKey: canonicalUrl(r.url),
-            grid,
             order: cards.length,
             type: r.type,
             platforms: r.platforms,
@@ -806,12 +898,10 @@
             signup: r.signup,
             runtime: r.runtime,
             text: searchText,
-            sub: subWrap,
+            sub,
             cat: section,
           });
         });
-        subWrap.appendChild(grid);
-        section.appendChild(subWrap);
       });
       results.appendChild(section);
     });
@@ -827,8 +917,10 @@
       stat(cards.filter((c) => Date.now() - Date.parse(c.resource.addedAt || 0) < 7 * 864e5).length, 'новых за неделю');
     renderHealthSummary();
 
-    buildFilters(typeCounts);
-    buildQuickRoutes();
+    const taskCounts = Object.fromEntries(Object.entries(TASK_ROUTES)
+      .map(([id, task]) => [id, cards.filter(task.match).length]));
+    buildFilters(typeCounts, taskCounts);
+    buildQuickRoutes(taskCounts);
     editorialRuntime.renderEditorialRecent({
       cards, $, el, esc, escAttr, formatAddedAt, decisions: DECISIONS, risks: RISK,
     });
@@ -836,7 +928,7 @@
     updateWorkflowUI();
     updateCompareUI();
     $('#status').hidden = true;
-    requestAnimationFrame(() => { scrollSpy(); entryReveal(); });
+    requestAnimationFrame(scrollSpy);
   }
 
   function renderSideNav(entries) {
@@ -852,7 +944,7 @@
     const projectsLink = el('a', 'nav-pinned');
     projectsLink.href = '#projects';
     projectsLink.dataset.navText = 'проекты eclipse forge';
-    projectsLink.innerHTML = `<span class="ico" aria-hidden="true">◆</span><span class="label">Проекты Eclipse Forge</span><span class="cnt">${projects.length}</span>`;
+    projectsLink.innerHTML = `<span class="ico" aria-hidden="true">◆</span><span class="label">Проекты Eclipse Forge</span><span class="cnt">${projects?.length ?? '…'}</span>`;
     nav.appendChild(projectsLink);
     NAV_GROUPS.forEach((group) => {
       const items = byGroup.get(group.id) || [];
@@ -889,13 +981,13 @@
     return cats.find((c) => re.test(c.label.toLowerCase()));
   }
 
-  function buildQuickRoutes() {
+  function buildQuickRoutes(taskCounts) {
     const box = $('#quickRoutes');
     if (!box) return;
     const routeOrder = ['local-ai', 'automation', 'research', 'media', 'growth', 'security'];
     const routes = routeOrder.map((id) => {
       const task = TASK_ROUTES[id];
-      return { id, ...task, count: cards.filter(task.match).length };
+      return { id, ...task, count: taskCounts[id] };
     });
     box.innerHTML = routes.map((route) => {
       return `<button type="button" class="quick-route" data-quick-task="${route.id}" aria-pressed="false">` +
@@ -923,11 +1015,11 @@
   let activeTask = '', activeType = null, activeCost = '', activeSignup = '', activeRuntime = '', activePlatform = '', activeLicense = '', activeTrust = '', activeProject = '', activeFreshness = '', activeRepositoryState = '', activeTopic = '', activeSort = 'catalog', activeFavorites = false, activeWorkflowStatus = '';
   let query = '', navQuery = '', visibleLimit = PAGE_SIZE;
   let filterStateReady = false;
-  function buildFilters(typeCounts) {
+  function buildFilters(typeCounts, taskCounts) {
     const bar = $('#filters');
     const taskBar = $('#taskFilters');
     taskBar.innerHTML = Object.entries(TASK_ROUTES).map(([id, task]) => {
-      const count = cards.filter(task.match).length;
+      const count = taskCounts[id];
       return `<button type="button" class="task-chip" data-task="${id}" aria-pressed="false"><span>${esc(task.label)}</span><small>${esc(task.hint)}</small><i>${count}</i></button>`;
     }).join('');
     taskBar.addEventListener('click', (event) => {
@@ -942,7 +1034,7 @@
     typeBar.innerHTML = '';
     typeBar.appendChild(chip(null, 'Все', cards.length, true));
     Object.entries(TYPE_GROUPS).forEach(([id, group]) => {
-      const count = cards.filter((card) => group.types.includes(card.type)).length;
+      const count = group.types.reduce((sum, type) => sum + (typeCounts[type] || 0), 0);
       if (count) typeBar.appendChild(chip(id, group.label, count, false));
     });
 
@@ -969,7 +1061,7 @@
     setCatalogLayout(catalogLayout);
 
     const reset = $('#filterReset');
-    reset.addEventListener('click', () => clearLibraryFilters({ focus: true }));
+    reset.addEventListener('click', () => clearLibraryFilters({ focus: true, preserveQuery: true }));
     $('#costFilter').addEventListener('change', (e) => { activeCost = e.target.value; applyFilters(); });
     $('#signupFilter').addEventListener('change', (e) => { activeSignup = e.target.value; applyFilters(); });
     $('#runtimeFilter').addEventListener('change', (e) => { activeRuntime = e.target.value; applyFilters(); });
@@ -1114,7 +1206,7 @@
     const params = new URLSearchParams();
     if (new URLSearchParams(location.search).get('mascot') === 'preview') params.set('mascot', 'preview');
     const values = {
-      q: query.trim().slice(0, 160), task: activeTask, type: activeType || '', cost: activeCost,
+      task: activeTask, type: activeType || '', cost: activeCost,
       signup: activeSignup, runtime: activeRuntime, platform: activePlatform,
       license: activeLicense, trust: activeTrust, project: activeProject, freshness: activeFreshness,
       repo: activeRepositoryState, sort: activeSort === 'catalog' ? '' : activeSort,
@@ -1168,7 +1260,227 @@
     applyFilters();
   }
 
+  let guideChoices = [];
+  let returnPoint;
+  const practiceCourses = (window.EclipseLearningContent?.courses || []).filter(c => c.practice);
+  const studyGuides = new Map([
+    ['ai-landing-sprint', 'first-screen-start/booking'],
+    ['landing-course', 'first-screen-start/stay'],
+    ['landing-without-ai-slop-checklist', 'first-screen-review/choice'],
+    ['open-design-codex-workflow', 'first-screen-start/booking'],
+    ['github-spec-kit-eclipse-gate', 'first-screen-review/order'],
+    ['coffee-webgl-landing-workshop', 'first-screen-start/stay'],
+    ['design-stack-and-motion-workbench', 'first-screen-review/service']
+  ]);
+  const stepKey = 'eclipse-library:practice-step:v1';
+  function updateLessonStart() {
+    const node = $('#lessonStart');
+    if (!node) return;
+    try {
+      const course = practiceCourses.find(c => c.id === localStorage.getItem(stepKey));
+      if (!course) return;
+      const loaded = window.EclipseLearningRuntime.loadProgress(course);
+      const lesson = course.lessons.find(l => l.id === loaded.state.current);
+      if (!lesson || loaded.error) return;
+      node.href = '#learn/' + course.id + '/' + lesson.id;
+      node.querySelector('small').textContent = 'Продолжить';
+      node.querySelector('b').textContent = lesson.title;
+    } catch { /* The starting link stays usable without local storage. */ }
+  }
+  function guideMovie(body) {
+    const figure = el('figure','guide-movie');
+    const video = el('video');
+    const message = el('p');
+    message.setAttribute('role','status');
+    video.controls = true; video.playsInline = true; video.preload = 'metadata';
+    video.setAttribute('aria-label','Галерея Koboyo с титрами на русском и английском');
+    const retry = el('button','btn','Повторить загрузку');
+    retry.type = 'button'; retry.hidden = true;
+    let timer;
+    function loading() {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        message.textContent = 'Видео загружается дольше обычного. Можно повторить запрос или скачать пример.';
+        retry.disabled = retry.hidden = false;
+      }, 12000);
+    }
+    video.onloadstart = video.onwaiting = loading;
+    video.onplaying = video.oncanplay = () => {
+      clearTimeout(timer);
+      message.textContent = '';
+      retry.hidden = true;
+    };
+    video.cancelWait = () => {
+      clearTimeout(timer);
+      video.onloadstart = video.onwaiting = video.onplaying = video.oncanplay = null;
+    };
+    retry.onclick = () => {
+      message.textContent = 'Загружаем видео…';
+      video.hidden = retry.hidden = false; retry.disabled = true;
+      video.load();video.focus();
+    };
+    video.onerror = () => {
+      clearTimeout(timer);
+      message.textContent = 'Видео не загрузилось. Можно повторить попытку или открыть пример из учебного архива.';
+      video.hidden = true;
+      retry.disabled = retry.hidden = false;
+    };
+    video.onloadedmetadata = () => {
+      clearTimeout(timer);
+      message.textContent = '';retry.hidden = true;
+      if (retry===document.activeElement) video.focus();
+    };
+    video.src = '/media/tesseract-koboyo-preview.mp4';
+    const caption = el('figcaption');
+    const download = el('a','','Скачать учебный ZIP');
+    download.href = '/downloads/tesseract-koboyo-sample.zip';
+    download.download = 'tesseract-koboyo-sample.zip';
+    const guide = el('a','','Открыть галерею Koboyo');
+    guide.href = '/mascots/koboyo/index.html';
+    caption.append(el('span','','16 секунд · 1280 × 800'),download,guide);
+    figure.append(video,message,retry,caption);
+    const heading=body.querySelector('h1');
+    if(heading) heading.after(figure);else body.prepend(figure);
+  }
+  function stopGuideMovie(body) {
+    const video = body?.querySelector?.('.guide-movie video');
+    if (video) {
+      video.cancelWait?.();video.pause();video.onloadedmetadata = video.onerror = null;
+      video.removeAttribute('src');video.load();
+    }
+  }
+  function practiceLink(guide, body) {
+    if (guide==='tesseract-codex-guide') guideMovie(body);
+    const dest = studyGuides.get(guide);
+    if (!dest) return;
+    const [key,id] = dest.split('/');
+    const lesson = practiceCourses.find(c => c.id === key)?.lessons.find(l => l.id === id);
+    if (!lesson) return;
+    const next = el('aside', 'guide-practice');
+    const a = el('a');
+    a.href = '#learn/' + dest;
+    a.append(el('small', '', 'Перейти к практике'));
+    const title = el('b'); title.textContent = lesson.title + ' →'; a.append(title);
+    const goal = el('p'); goal.textContent = lesson.task;
+    next.append(a, goal);
+    const heading = body.querySelector('h1');
+    if (heading) heading.after(next); else body.append(next);
+  }
+  function renderLearningMatches(plan, constrained) {
+    const list = $('#learningMatches');
+    if (!list) return;
+    list.hidden = true;
+    list.replaceChildren();
+    if (constrained || !plan.direct.length || currentView !== 'catalog') return;
+    const add = (label, title, href, image) => {
+      const a = el('a');
+      a.href = href;
+      if (image) {
+        const thumb = el('img'); thumb.src = 'assets/exhibits/' + image + '.jpg'; thumb.alt = '';
+        a.className = 'match-example'; a.append(thumb);
+      }
+      const text = el('span'), name = el('b'), kind = el('small');
+      name.textContent = title;
+      kind.textContent = label;
+      text.append(kind,name); a.append(text); list.append(a);
+    };
+    const match = text => searchRuntime.matches(text,plan);
+    let example;
+    const screenQuery = match('первый экран лендинг');
+    for (const course of practiceCourses) {
+      const lesson = screenQuery ? course.lessons.find(l => l.id === 'stay') :
+        course.lessons.find(l => match([course.title, l.title, l.id, l.body, 'лендинг'].join(' ')));
+      if (lesson) {
+        add('Практика', lesson.title, '#learn/' + course.id + '/' + lesson.id);
+        example = lesson.exampleId;
+        break;
+      }
+    }
+    const guide = (screenQuery && guideChoices.find(g=>g.name==='landing-course')) || guideChoices.find(g => match(g.title + ' ' + g.name + (studyGuides.has(g.name) ? ' первый экран лендинг' : '')))
+      || guideChoices.find(g => match(g.description || ''));
+    if (guide) add('Гайд', guide.title, '#guide/' + guide.name);
+    // Practice has its own routes. Index the published labels and the workshop's
+    // short descriptions only. Reader imports and journal notes stay private.
+    const addTask = (label,title,href) => {
+      if (list.childElementCount >= 3) return;
+      add(label,title,href);
+      const a = list.lastElementChild;
+      a.target='_blank'; a.rel='noopener';
+      a.querySelector('small').textContent=label+' ↗';
+      a.setAttribute('aria-label',label+'. '+title+'. Открыть в новой вкладке');
+    };
+    if (!screenQuery) {
+      const tasks = [
+        ['model','Хватит ли памяти?','память памяти модель модели нейросети видеокарта видеопамять vram гигабайт qwen квантизация размер весов'],
+        ['scan','Что не так со счётом?','скан счёт счете счёта pdf распознавание текста таблица ocr координаты документа'],
+        ['scene','Найдите момент опоры','походка ходьба цикл шаг стопы движение кадры анимации персонажа'],
+        ['review','Проверьте правку','регрессия тесты тестирование ошибка правка кода бюджет проверка исправления'],
+        ['blind','Сравните два кадра','слепое сравнение кадров фото вариантов пара материал иллюстрации стиль']
+      ];
+      const task = tasks.find(([,title,words])=>match(title+' '+words+' практикум'));
+      if (task) addTask('Практикум',task[1],'lab.html#'+task[0]);
+      const rows = Object.values(window.LibraryLessons || {}).flat();
+      const workshop = rows.find(row=>match(row[1])) ||
+        rows.find(row=>match([row[0], row[1], row[2], 'мастерская'].join(' ')));
+      if (workshop && /^[a-z0-9-]+$/.test(workshop[0])) addTask('Мастерская',workshop[1],'workshop.html#'+workshop[0]);
+    }
+    const scene = window.ECLIPSE_EXHIBITS?.find(c => example ? c.id === example :
+      match([c.title, c.id, c.category, c.keywords, 'анимация пример'].join(' ')));
+    if (scene && list.childElementCount < 3 && /^[a-z0-9-]+$/.test(scene.id)) add('Пример', scene.title, 'exhibits.html?example=' + scene.id, scene.id);
+    list.hidden = !list.childElementCount;
+    if (!list.hidden && list.dataset.catalogCount === '0') {
+      // A late guide manifest may turn a miss into a usable lesson.
+      const total = list.childElementCount;
+      const label = total + (total === 1 ? ' материал' : ' материала');
+      $('#resultcount').textContent = label;
+      const heading = $('#filters .filter-head b');
+      if (heading) heading.textContent = 'Для изучения';
+      const count = document.querySelector('.catalog-context-count');
+      if (count) count.textContent = label;
+      $('#empty').hidden = true;
+    }
+  }
+  // Keep the search and scroll anchor in this document. Only public IDs enter links.
+  let guideOffset;
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a[href]');
+    if (!a || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    const dest = a.getAttribute('href');
+    if (!dest.startsWith('#learn') && !dest.startsWith('#guide/')) return;
+    if (a.closest('.guide-practice')) {
+      guideOffset = {hash: location.hash, top: $('#guideView').scrollTop};
+    } else if (!a.closest('#learningView, #guideView, #itemView') && currentView === 'catalog') {
+      returnPoint = {hash:location.hash || '#catalog', top:window.scrollY, dest};
+      guideOffset = null;
+    }
+  });
+  function offerReturn() {
+    if (!guideOffset && !returnPoint) return;
+    const a = el('a'); a.id = 'lessonReturn';
+    a.textContent = guideOffset ? '← К гайду' : '← К выбору';
+    a.href = guideOffset?.hash || returnPoint.hash;
+    $('#learningView').prepend(a);
+  }
+  function restoreResult() {
+    if (!returnPoint) return false;
+    const point = returnPoint; returnPoint = guideOffset = null;
+    requestAnimationFrame(() => {
+      if (/^#(learn|item|guide)/.test(location.hash)) return;
+      window.scrollTo({top:point.top,behavior:'instant'});
+      const prior = [...document.querySelectorAll('#hero a,#learningMatches a,#guidesFeat a')].find(a => a.getAttribute('href') === point.dest);
+      prior?.focus({preventScroll:true});
+    });
+    return true;
+  }
+  function leaveGuide() {
+    closeGuide();
+    const hash = returnPoint?.hash || '';
+    history.replaceState(null, '', location.pathname + location.search + hash);
+    restoreResult();
+  }
   function clearLibraryFilters(opts = {}) {
+    clearTimeout(timer);
+    const retainedQuery = opts.preserveQuery ? search.value.slice(0, 160) : '';
     activeTask = '';
     activeType = null;
     activeWorkflowStatus = '';
@@ -1183,11 +1495,12 @@
     activeRepositoryState = '';
     activeSort = 'catalog';
     activeFavorites = false;
+    if (activeTopic && location.hash.startsWith('#browse/')) history.replaceState(null, '', `${location.pathname}${location.search}#catalog`);
     clearTopicRoute();
-    query = '';
-    if (search) search.value = '';
+    query = retainedQuery;
+    if (search) search.value = query;
     const heroSearch = $('#heroSearch');
-    if (heroSearch) heroSearch.value = '';
+    if (heroSearch) heroSearch.value = query;
     $('#costFilter').value = '';
     $('#signupFilter').value = '';
     $('#runtimeFilter').value = '';
@@ -1199,6 +1512,7 @@
     $('#repositoryFilter').value = '';
     $('#sortFilter').value = 'catalog';
     updateFavoritesUI();
+    updateWorkflowUI();
     updateTaskState();
     updateChipState();
     applyFilters();
@@ -1232,16 +1546,19 @@
     const sortedMode = activeSort !== 'catalog';
     const sortedResults = $('#sortedResults');
     const sortedGrid = $('#sortedGrid');
-    progressiveRuntime.mount(visibleCards, (card) => sortedMode ? sortedGrid : card.grid, ensureCardNode);
+    progressiveRuntime.mount(visibleCards, (card) => sortedMode ? sortedGrid : gridForCard(card), ensureCardNode);
     $('#results').hidden = sortedMode;
     sortedResults.hidden = !sortedMode;
     const matched = matching.length;
-    const visibleSubs = new Set(visibleCards.map((card) => card.sub));
+    const heading = $('#filters .filter-head b');
+    if (heading) heading.textContent = q ? 'В каталоге' : 'Что вы ищете?';
+    const visibleSubs = new Set(visibleCards.map((card) => card.sub.node));
     const visibleCats = new Set(visibleCards.map((card) => card.cat));
     document.querySelectorAll('.sub').forEach((sub) => { sub.hidden = !visibleSubs.has(sub); });
     document.querySelectorAll('.cat').forEach((cat) => { cat.hidden = !visibleCats.has(cat); });
     if (!sortedMode) updateNavVisibility();
-    const filtering = !!(q || activeTask || activeType || activeCost || activeSignup || activeRuntime || activePlatform || activeLicense || activeTrust || activeProject || activeFreshness || activeRepositoryState || activeTopic || activeFavorites || activeWorkflowStatus);
+    const hasFilters = !!(activeTask || activeType || activeCost || activeSignup || activeRuntime || activePlatform || activeLicense || activeTrust || activeProject || activeFreshness || activeRepositoryState || activeTopic || activeFavorites || activeWorkflowStatus);
+    const filtering = !!q || hasFilters;
     $('#hero').classList.toggle('dim', filtering);
     const orientationPanel = $('#orientationPanel');
     if (orientationPanel) orientationPanel.hidden = filtering || currentView !== 'catalog';
@@ -1264,14 +1581,20 @@
       loadMore.textContent = `Показать ещё ${Math.min(PAGE_SIZE, matched - shown)} · осталось ${matched - shown}`;
     }
     const reset = $('#filterReset');
-    if (reset) reset.hidden = !(filtering || activeSort !== 'catalog');
+    if (reset) reset.hidden = !(hasFilters || activeSort !== 'catalog');
+    $('#learningMatches').dataset.constrained = String(hasFilters);
+    $('#learningMatches').dataset.catalogCount = String(matched);
+    $('#queryClear').hidden = !q;
+    renderLearningMatches(queryPlan,hasFilters);
     const advancedCount = [activeCost, activeSignup, activeRuntime, activePlatform, activeLicense, activeTrust, activeProject, activeFreshness, activeRepositoryState].filter(Boolean).length;
     const advancedLabel = $('#advancedFilterCount');
     if (advancedLabel) advancedLabel.textContent = advancedCount ? `выбрано: ${advancedCount}` : 'стоимость, регистрация, место запуска и проверка';
     const advanced = $('#advancedFilters');
     if (advanced && advancedCount && !window.matchMedia('(max-width: 620px)').matches) advanced.open = true;
     const empty = $('#empty');
-    empty.hidden = !(filtering && matched === 0);
+    empty.hidden = !(filtering && matched === 0) || !$('#learningMatches').hidden;
+    $('#emptyClear').hidden = !hasFilters;
+    $('#emptyClearSearch').hidden = !q;
     if (!empty.hidden) {
       const costReason = activeCost === 'free-start' ? 'Можно начать бесплатно' : COST[activeCost] || '';
       const runtimeReason = activeRuntime === 'local-start' ? 'На своём устройстве или сервере' : RUNTIME[activeRuntime] || '';
@@ -1282,7 +1605,7 @@
     }
     syncFilterUrl();
     const share = $('#shareFilters');
-    if (share) share.disabled = !(filtering || activeSort !== 'catalog');
+    if (share) share.disabled = !(activeSort !== 'catalog' || activeTask || activeType || activeCost || activeSignup || activeRuntime || activePlatform || activeLicense || activeTrust || activeProject || activeFreshness || activeRepositoryState || activeTopic);
     const sheetResult = $('#filterSheetResult');
     if (sheetResult) sheetResult.textContent = `${matched} ${matched === 1 ? 'материал' : 'материалов'}`;
     ensureInspectorSelection(visibleCards);
@@ -1310,6 +1633,11 @@
     const grid = $('#projectGrid');
     const filters = $('#projectFilters');
     if (!grid || !filters) return;
+    if (!projects) {
+      grid.textContent = 'Загружаю проекты…';
+      $('#projectEmpty').hidden = true;
+      return;
+    }
     if (!filters.childElementCount) {
       const counts = projects.reduce((map, project) => map.set(project.status, (map.get(project.status) || 0) + 1), new Map());
       const options = [['', 'Все'], ['live', 'Работает'], ['active', 'В разработке'], ['beta', 'Beta']];
@@ -1364,6 +1692,7 @@
       if (heroSearch) heroSearch.value = '';
     }
     currentView = nextView;
+    if (nextView === 'catalog') updateLessonStart();
     const projectMode = currentView === 'projects';
     document.body.classList.toggle('projects-mode', projectMode);
     if (projectMode) closeInspectorSheet({ restoreFocus: false });
@@ -1646,11 +1975,17 @@
     s = esc(s || '');
     s = s.replace(/!\[[^\]]*\]\([^)]+\)/g, '');
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+      if (PRACTICE_LINKS.has(u)) return '<a href="' + escAttr(u) + '">' + t + '</a>';
+      if (COURSE_FILES.has(u)) return '<a download href="' + escAttr(u) + '">' + t + '</a>';
+      if (u.startsWith('https://library.eclipse-forge.ru/')) {
+        const path = u.slice('https://library.eclipse-forge.ru'.length);
+        if (LOCAL_MOVIE.has(path)) return `<a href="${escAttr(path)}" target="_blank" rel="noopener">${t}</a>`;
+      }
       if (LOCAL_KOBOYO_RESOURCES.has(u)) return `<a href="${escAttr(u)}">${t}</a>`;
-      if (/README\.md/.test(u)) { const a = (u.match(/#(.+)$/) || [])[1]; return `<a href="#${a || 'top'}">${t}</a>`; }
+      if (/README\.md/.test(u)) { const a = (u.match(/#(.+)$/) || [])[1]; return `<a href="#${escAttr(a || 'top')}">${t}</a>`; }
       const g = u.match(/(?:^|\/)([\w-]+)\.md(?:#[\w-]+)?$/);
       if (g && !/^https?:/.test(u)) return `<a href="#guide/${g[1]}">${t}</a>`;
-      return `<a href="${/^https?:/.test(u) ? u : absUrl(u)}" target="_blank" rel="noopener">${t}</a>`;
+      return `<a href="${escAttr((/^https?:/.test(u) ? u : absUrl(u)).replace(/&amp;/g, '&'))}" target="_blank" rel="noopener">${t}</a>`;
     });
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -1720,15 +2055,35 @@
       h2s.map((h) => `<button type="button" class="gt-link" data-target="${h.id}">${esc(h.textContent.trim())}</button>`).join('') +
       `</div></details>`;
     const map = new Map(h2s.map((h) => [h.id, toc.querySelector(`.gt-link[data-target="${h.id}"]`)]));
-    guideTocObs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        toc.querySelectorAll('.gt-link.active').forEach((x) => x.classList.remove('active'));
-        const link = map.get(e.target.id);
-        if (link) { link.classList.add('active'); revealActiveGuideLink(link); }
-      });
-    }, { root: $('#guideView'), rootMargin: '-82px 0px -70% 0px' });
-    h2s.forEach((h) => guideTocObs.observe(h));
+    const view = $('#guideView');
+    let frame = 0, active = null;
+    const update = () => {
+      frame = 0;
+      const readingLine = view.getBoundingClientRect().top + 110;
+      // Recompute from current geometry: observer entries may arrive out of order,
+      // and a jump to the introduction must clear the previous late section.
+      let current = null;
+      for (const heading of h2s) {
+        if (heading.getBoundingClientRect().top <= readingLine) current = map.get(heading.id);
+        else break;
+      }
+      if (current === active) return;
+      if (active) { active.classList.remove('active'); active.removeAttribute('aria-current'); }
+      active = current;
+      if (active) {
+        active.classList.add('active'); active.setAttribute('aria-current', 'location');
+        revealActiveGuideLink(active);
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    view.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    guideTocObs = { disconnect() {
+      view.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    } };
+    schedule();
   }
 
   function itemList(items) {
@@ -1834,6 +2189,7 @@
     const view = $('#itemView');
     const body = $('#itemBody');
     const sourceTop = $('#itemSourceTop');
+    $('#feedbackToast').hidden = true;
     sourceTop.hidden = true;
     sourceTop.removeAttribute('href');
     view.hidden = false;
@@ -1873,6 +2229,8 @@
     const sourceBlocked = r.linkHealth.status === 'blocked';
     sourceTop.hidden = sourceBlocked;
     if (sourceBlocked) sourceTop.removeAttribute('href'); else sourceTop.href = r.url;
+    sourceTop.textContent = ['broken','unavailable','unknown','restricted'].includes(r.linkHealth.status)
+      ? 'Проверить ссылку ↗' : 'Открыть источник ↗';
     const trustClass = `trust-${r.trust}`;
     const repositoryNotice = r.repositoryState === 'archived'
       ? '<div class="repository-notice"><b>Репозиторий архивирован.</b> Код остаётся доступен, но обычная разработка остановлена. Используйте материал как reference или выберите поддерживаемую альтернативу.</div>'
@@ -1887,8 +2245,8 @@
       : r.licenseInfo?.status === 'editor-reviewed'
         ? 'Проверена редактором'
         : 'Требует отдельной проверки';
-    const evidenceHtml = (r.evidence || []).map((evidence) =>
-      `<li><a href="${escAttr(evidence.url)}" target="_blank" rel="noopener">${esc(evidence.label || 'Источник')}</a><span>${esc(evidence.kind === 'license' ? 'license evidence' : 'official evidence')}</span></li>`,
+    const evidenceHtml = evidenceLinks(r).map((evidence) =>
+      `<li><a href="${escAttr(evidence.url)}" target="_blank" rel="noopener">${esc(evidence.label || 'Источник')}</a><span>${esc(evidence.kind === 'license' ? 'Лицензия' : evidence.kind === 'terms' ? 'Условия' : 'Источник')}</span></li>`,
     ).join('');
     body.innerHTML =
       `<div class="item-kicker"><span class="type-chip t-${r.type}">${esc(TYPES[r.type] || r.type)}</span>` +
@@ -1897,10 +2255,20 @@
         `<span class="verify-date">${esc(formatVerifiedAt(r.verifiedAt))}</span></div>` +
       `<h1 id="itemTitle">${esc(r.title)}</h1>` +
       `<p class="item-lead">${esc(r.simpleDescription)}</p>` +
+      `<dl class="item-brief">
+        <div><dt>Пример</dt><dd>${esc(r.useCases?.[0] || 'Пример пока не добавлен')}</dd></div>
+        <div><dt>Где работает</dt><dd>${esc(r.platforms.join(', ') || 'Нет данных')}</dd></div>
+        <div><dt>Условия</dt><dd>${esc(r.pricing || 'Стоимость не подтверждена')}</dd></div>
+        <div><dt>Ограничение</dt><dd>${esc(r.risks?.[0] || 'Уточните у источника')}</dd></div>
+      </dl>` +
+      `<p class="item-check-state">${r.reviewStatus === 'verified' ? 'Проверено редакцией' : 'Нужна сверка'} · Версия каталога ${esc(catalogSourceHash.slice(0,12))}</p>` +
+      `${['broken','restricted','unavailable','unknown','blocked'].includes(r.linkHealth.status) ?
+        '<p class="item-alternative">По последней проверке доступ ограничен. ' +
+          '<a href="#itemOptions">Посмотреть доступные варианты</a></p>' : ''}` +
       repositoryNotice +
       mcpAuditNotice +
       `<div id="itemActionSlot" class="item-action-slot"></div>` +
-      `<div class="fact-grid">` +
+      `<details class="item-extra"><summary>Платформы, лицензия и даты проверок</summary><div class="fact-grid">` +
         `<div><span>Где работает</span><b>${esc(r.platforms.join(', '))}</b></div>` +
         `<div><span>Где запускается</span><b>${esc(RUNTIME[r.runtime] || RUNTIME.unknown)}</b></div>` +
         `<div><span>Стоимость</span><b>${esc(r.pricing)}</b></div>` +
@@ -1910,13 +2278,14 @@
         `<div><span>Актуальность</span><b>${esc(FRESHNESS[r.freshness] || FRESHNESS.unknown)}</b></div>` +
         `${r.repositoryState ? `<div><span>Состояние GitHub</span><b>${esc(REPOSITORY_STATE[r.repositoryState] || REPOSITORY_STATE.unknown)}</b><small>Автопроверка ${esc(formatAutomaticCheck(githubMetadataSnapshot?.checkedAt))}.</small></div>` : ''}` +
         `<div><span>Доступность ссылки</span><b>${esc(LINK_HEALTH[r.linkHealth.status] || LINK_HEALTH.unchecked)}</b><small>Автопроверка ${esc(formatAutomaticCheck(linkHealthSnapshot?.checkedAt))}; это не гарантия безопасности.</small></div>` +
-      `</div>` +
+      `</div></details>` +
+      `<details class="item-extra"><summary>Другие примеры и первые шаги</summary>` +
       `<section class="item-section"><h2>Когда пригодится</h2>${itemList(r.useCases)}</section>` +
-      `<section class="item-section"><h2>Как начать</h2><ol>${r.quickStart.map((step) => `<li>${esc(step)}</li>`).join('')}</ol></section>` +
+      `<section class="item-section"><h2>Как начать</h2><ol>${r.quickStart.map((step) => `<li>${esc(step)}</li>`).join('')}</ol></section></details>` +
       `<section class="item-section item-risk-section"><h2>Что важно знать до запуска</h2>` +
         `<div class="risk-summary risk-${r.riskLevel}"><b>${esc(RISK[r.riskLevel] || RISK.medium)}</b><span>${esc(r.trustReason)}</span></div>` +
         `${itemList(r.risks)}</section>` +
-      `<section class="item-section evidence-section"><h2>На чём основана карточка</h2><ul class="evidence-list">${evidenceHtml}</ul><p class="item-muted">Ссылка подтверждает источник или заявленные условия, но не заменяет security, privacy и legal review перед внедрением.</p></section>` +
+      `<section class="item-section evidence-section"><h2>На чём основана карточка</h2><ul class="evidence-list">${evidenceHtml || '<li>Доступных подтверждений пока нет.</li>'}</ul><p class="item-muted">Ссылка подтверждает источник или заявленные условия, но не заменяет security, privacy и legal review перед внедрением.</p></section>` +
       `<section id="relatedSection" class="item-section related-section" hidden><div class="related-head"><div><span>Следующий шаг</span><h2>Похожие проверенные материалы</h2></div><p>Подобраны по общей задаче и условиям использования.</p></div><div id="relatedGrid" class="related-grid"></div></section>` +
       `<details class="original-note"><summary>Показать исходное техническое описание</summary><p>${esc(plain(r.rawText))}</p></details>` +
       `<div class="catalog-safety-note"><b>Каталог ничего не устанавливает.</b><span>Он открывает официальный источник. Установку, permissions и команды проверяйте отдельно в sandbox.</span></div>` +
@@ -1943,6 +2312,25 @@
     workflowNote.querySelector('[data-workflow-note-count]').textContent = `${noteInput.value.length} / ${workflowRuntime.MAX_NOTE_LENGTH}`;
     $('#itemBody').querySelector('.catalog-safety-note')?.before(workflowNote);
     renderRelatedItems(entry);
+    const alternative = body.querySelector('.item-alternative a');
+    if (alternative) {
+      const related = $('#relatedSection');
+      if (r.guide) {
+        alternative.textContent = 'Прочитать гайд в Библиотеке';
+        alternative.href = '#guide/' + encodeURIComponent(r.guide);
+      } else if (related && !related.hidden && related.querySelector('a')) {
+        const first = related.querySelector('a');
+        alternative.href = first.getAttribute('href');
+        alternative.textContent = 'Похожие материалы';
+        alternative.addEventListener('click', event => {
+          event.preventDefault();
+          related.scrollIntoView({block:'start'}); first.focus({preventScroll:true});
+        });
+      } else {
+        alternative.textContent = 'Выбрать другой материал';
+        alternative.href = '#filters';
+      }
+    }
     updateFavoritesUI();
     updateWorkflowUI();
     updateCompareUI();
@@ -1962,6 +2350,7 @@
 
   async function openGuide(name) {
     const v = $('#guideView'), b = $('#guideBody'), t = $('#guideTitle'), toc = $('#guideToc');
+    stopGuideMovie(b);
     const token = ++guideRequestToken;
     closeItem(); closeCompare();
     v.hidden = false; document.body.classList.add('noscroll'); v.scrollTop = 0;
@@ -1991,15 +2380,22 @@
           (missing ? 'Гайд не найден.' : 'Гайд не загрузился.') +
           '</b><button type="button" class="retry-detail">Повторить</button></div>';
         b.querySelector('.retry-detail').addEventListener('click', () => openGuide(name));
+        practiceLink(name,b);
+        if (!studyGuides.has(name)) b.append(el('a','guide-alternative','Открыть доступные примеры'));
+        const alternative = b.querySelector('.guide-alternative');
+        if (alternative) alternative.href = 'exhibits.html';
         return;
       }
     }
     if (token !== guideRequestToken) return;
     const m = md.match(/^#\s+(.+)$/m);
     t.textContent = m ? m[1].replace(/[#*\x60]/g, '').replace(/\p{Extended_Pictographic}/gu, '').trim() : name;
-    b.innerHTML = mdToHtml(md); buildGuideToc(b); v.scrollTop = 0;
+    b.innerHTML = mdToHtml(md); buildGuideToc(b); practiceLink(name,b);
+    v.scrollTop = guideOffset?.hash === location.hash ? guideOffset.top : 0;
+    $('#guideBack').focus({preventScroll:true});
   }
   function closeGuide() {
+    stopGuideMovie($('#guideBody'));
     ++guideRequestToken;
     const v = $('#guideView');
     if (v.hidden) return;
@@ -2016,7 +2412,12 @@
     if (/^#learn\/courses(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.close(); window.EclipseLearningCourseView.open(h); return; }
     window.EclipseLearningCourseView.close();
     if (/^#learn\/games(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.close(); window.EclipseLearningGameView.open(h); return; }
-    if (/^#learn(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.open(h); return; }
+    if (/^#learn(?:\/|$)/.test(h)) { closeGuide(); closeItem(); closeCompare(); window.EclipseLearningView.open(h); offerReturn();
+      if (practiceCourses.some(c => c.id === h.split('/')[1])) {
+        try { localStorage.setItem(stepKey,h.split('/')[1]); } catch { /* Optional convenience. */ }
+      }
+      return;
+    }
     window.EclipseLearningView.close();
     if (/^#guide\//.test(h)) { openGuide(decodePart(7)); return; }
     if (/^#item\//.test(h)) { openItem(decodePart(6)); return; }
@@ -2026,6 +2427,7 @@
     closeGuide();
     closeItem();
     if (/^#browse\//.test(h)) { applyTopicRoute(decodePart(8)); return; }
+    if ((!h || h === '#catalog' || h === returnPoint?.hash) && restoreResult()) return;
     if (h === '#catalog') { window.scrollTo({ top: 0 }); return; }
     if (h === '#guidesFeat') $('#guidesFeat').hidden = false;
     if (h.length > 1) { const t = document.getElementById(decodePart(1)); if (t) t.scrollIntoView(); }
@@ -2044,12 +2446,29 @@
         band.innerHTML = '<div class="guides-loading" role="status">Гайды пока не добавлены.</div>';
         return;
       }
+      guideChoices = manifest.guides.filter(g => /^[a-z0-9_-]{1,200}$/i.test(g.name) && typeof g.title === 'string');
       renderGuides(manifest.guides);
+      if (query && filterStateReady) renderLearningMatches(searchRuntime.createQueryPlan(query), $('#learningMatches').dataset.constrained === 'true');
       if (retry && document.activeElement === document.body) band.querySelector('input')?.focus({ preventScroll: true });
     } catch {
       band.innerHTML = '<div class="guides-loading" role="alert">Список гайдов не загрузился. <button class="load-more" type="button" data-retry>Повторить загрузку гайдов</button></div>';
       band.querySelector('button').addEventListener('click', loadGuides, { once: true });
     }
+  }
+
+  // Projects never participate in catalog matching. Keep their latency off that path.
+  async function loadProjects() {
+    try {
+      const data = await readLibraryFile(PROJECTS_URL, 'json', 6000);
+      if (data.schemaVersion !== 1 || !Array.isArray(data.projects)) throw new Error('Некорректный каталог проектов');
+      projects = data.projects;
+    } catch (error) {
+      console.warn('Eclipse Forge projects are unavailable.', error);
+      projects = [];
+    }
+    const count = $('#nav a[href="#projects"] .cnt');
+    if (count) count.textContent = String(projects.length);
+    if (currentView === 'projects') renderProjects();
   }
 
   async function load() {
@@ -2129,23 +2548,16 @@
             console.warn('MCP audit status is unavailable; runtime safety remains unverified.', error);
           }
         })(),
-        (async () => {
-          try {
-            const data = await readLibraryFile(PROJECTS_URL, 'json', 6000);
-            if (data.schemaVersion !== 1 || !Array.isArray(data.projects)) throw new Error('Некорректный каталог проектов');
-            projects = data.projects;
-          } catch (error) {
-            console.warn('Eclipse Forge projects are unavailable.', error);
-          }
-        })(),
       ]);
       if (summary.status === 'rejected') throw summary.reason;
       render(categoriesFromStructuredCatalog(structuredItems));
       // A direct link opens an overlay. Its Back button must reveal the actual results.
       if (/^#(?:guide|item)\//.test(location.hash)) setView('catalog');
       if (retry && document.activeElement === document.body) search.focus({ preventScroll: true });
-      requestAnimationFrame(() => {
-        // Standalone guides and lessons can open before the catalogue is ready.
+      // Mount the first page in this task, with URL filters already restored.
+      // Keep scroll and overlay transitions on the original frame boundary.
+      if (!location.hash || location.hash === '#catalog') route();
+      else requestAnimationFrame(() => {
         if (location.hash.startsWith('#guide/') && !$('#guideView').hidden) return;
         if (/^#learn(?:\/|$)/.test(location.hash) && document.body.classList.contains('learning-mode')) return;
         route();
@@ -2188,7 +2600,13 @@
     timer = setTimeout(() => runSearch(value), 110);
   }
   search.addEventListener('input', () => queueSearch(search.value));
-  heroSearch?.addEventListener('input', () => { search.value = heroSearch.value; });
+  heroSearch?.addEventListener('input', () => { clearTimeout(timer); search.value = heroSearch.value; });
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || currentView !== 'catalog') return;
+    event.preventDefault();
+    clearTimeout(timer); runSearch(search.value);
+    $('#filters').scrollIntoView({block:'start'});
+  });
   heroCommand?.addEventListener('submit', (event) => {
     event.preventDefault();
     clearTimeout(timer);
@@ -2243,9 +2661,14 @@
       }
     }
     if (e.key === 'Escape' && $('#catalogInspector').classList.contains('is-open')) { closeInspectorSheet(); return; }
+    if (e.key === 'Tab' && !$('#compareView').hidden) {
+      const targets = [...$('#compareView').querySelectorAll('button:not(:disabled),a[href],[tabindex="0"]')].filter(n => n.getClientRects().length);
+      if (e.shiftKey && document.activeElement === targets[0]) { e.preventDefault(); targets.at(-1)?.focus(); }
+      else if (!e.shiftKey && document.activeElement === targets.at(-1)) { e.preventDefault(); targets[0]?.focus(); }
+    }
     if (e.key === 'Escape' && !$('#compareView').hidden) { closeCompare(); return; }
     if (e.key === 'Escape' && !$('#itemView').hidden) { closeItem(); history.replaceState(null, '', location.pathname + location.search); return; }
-    if (e.key === 'Escape' && !$('#guideView').hidden) { closeGuide(); history.replaceState(null, '', location.pathname + location.search); return; }
+    if (e.key === 'Escape' && !$('#guideView').hidden) { leaveGuide(); return; }
     if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName || ''))) {
       e.preventDefault();
       const searchTarget = document.body.classList.contains('hero-search-visible') && heroSearch ? heroSearch : search;
@@ -2265,7 +2688,7 @@
     }, { rootMargin: '-72px 0px 0px 0px' }).observe(heroCommandNode);
   }
   window.addEventListener('hashchange', route);
-  $('#guideBack').addEventListener('click', () => { closeGuide(); history.replaceState(null, '', location.pathname + location.search); });
+  $('#guideBack').addEventListener('click', leaveGuide);
   $('#itemBack').addEventListener('click', () => { closeItem(); history.replaceState(null, '', location.pathname + location.search); });
   $('#compareBack').addEventListener('click', closeCompare);
   $('#compareOpen').addEventListener('click', openCompare);
@@ -2302,11 +2725,20 @@
     if (tocDetails && !window.matchMedia('(min-width: 1080px)').matches) tocDetails.open = false;
     if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
-  $('#emptyClear').addEventListener('click', () => clearLibraryFilters({ focus: true }));
+  $('#emptyClear').addEventListener('click', () => clearLibraryFilters({ focus: true, preserveQuery: true }));
+  function clearTextSearch() {
+    clearTimeout(timer); runSearch('');
+    (document.body.classList.contains('hero-search-visible') ? heroSearch : search).focus();
+  }
+  $('#emptyClearSearch').addEventListener('click', clearTextSearch);
+  $('#queryClear').addEventListener('click', clearTextSearch);
   $('#shareFilters').addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(location.href);
-      showFeedback('Ссылка на эту подборку скопирована.');
+      const link = new URL(location.href);
+      link.searchParams.delete('q');
+      if (!activeTopic) link.hash = 'filters';
+      await navigator.clipboard.writeText(link.href);
+      showFeedback('Фильтры скопированы. Запрос и личные отметки не передаются.');
     } catch (error) {
       showFeedback('Не удалось скопировать автоматически. Скопируйте адрес из строки браузера.');
     }
@@ -2391,6 +2823,7 @@
   topObserver.observe($('#hero'));
 
   if (/^#learn(?:\/|$)/.test(location.hash) || location.hash.startsWith('#guide/')) route();
-  loadGuides();
   load();
+  loadProjects();
+  loadGuides();
 })();

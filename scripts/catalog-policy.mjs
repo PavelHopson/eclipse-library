@@ -60,15 +60,51 @@ function spdxValuesFromText(value) {
   ).map(([, spdx]) => spdx))];
 }
 
+function manualLicenseEvidence(entry) {
+  if (typeof entry !== 'string') return entry;
+  if (!/^https:\/\/[^/]/i.test(entry) || /[\s\\\u0000-\u001f\u007f]|%(?![\da-f]{2})/i.test(entry)) return null;
+  try {
+    const url = new URL(entry);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    return { kind: 'license', label: 'Ссылка редактора на условия лицензии', url: entry };
+  } catch {
+    return null;
+  }
+}
+
+// A scoped license check must not promote the entire card to verified.
+// Invalidate it on changed terms, repository evidence or a different snapshot.
+function currentLicenseReview(item, repository, original) {
+  const check = item.licenseReview;
+  const key = githubRepoKey(item.url);
+  if (!check || !key || !original || repository?.key !== key || check.terms !== original ||
+      typeof check.observedSpdx !== 'string' || check.observedSpdx !== repository.licenseInfo?.spdxId ||
+      !/^[a-f0-9]{40}$/.test(check.revision) || !/^\d{4}-\d{2}-\d{2}$/.test(check.checkedAt) ||
+      !Number.isFinite(Date.parse(check.checkedAt)) || new Date(check.checkedAt).toISOString().slice(0, 10) !== check.checkedAt) return false;
+  const prefix = 'https://github.com/' + key + '/blob/' + check.revision + '/';
+  const files = (item.licenseEvidence || []).filter(entry => {
+    if (entry?.kind !== 'license' || typeof entry.url !== 'string') return false;
+    return entry.url.toLowerCase().startsWith(prefix) && /^LICENSE(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.url.slice(prefix.length));
+  }).map(entry => entry.url.slice(prefix.length));
+  return new Set(files).size >= original.split(' OR ').length;
+}
+
 export function normalizeLicense(item, repository) {
   const original = String(item.license || '').trim();
   const repoLicense = repository?.licenseInfo || null;
   const repoSpdx = repoLicense?.spdxId && repoLicense.spdxId !== 'NOASSERTION' ? repoLicense.spdxId : null;
   const declaredSpdx = spdxValuesFromText(original);
   const mixedTerms = declaredSpdx.length > 1 || (declaredSpdx.length > 0 && /OpenMDW|model weights|каждой.*модел|separate.*license|Commons Clause|additional rider|except.*directory|dual.license|commercial license/i.test(original));
-  const spdx = mixedTerms ? null : declaredSpdx[0] || repoSpdx || null;
+  const checked = currentLicenseReview(item, repository, original);
+  const alternatives = original.split(' OR ');
+  const explicit = checked && alternatives.every(id => SPDX_ALIASES.get(id.toLowerCase()) === id &&
+    !NON_COMMERCIAL_LICENSES.has(id) && !SOURCE_AVAILABLE_LICENSES.has(id));
+  const modified = /^Modified MIT\b/i.test(original);
+  // Evidence for a component, a plan or a README cannot license the whole resource.
+  const partial = item.licenseScope === 'partial';
+  const spdx = partial ? null : explicit ? original : mixedTerms || modified ? null : declaredSpdx[0] || repoSpdx || null;
   const unknown = !original || UNKNOWN_LICENSE.test(original);
-  const kind = mixedTerms
+  const kind = (partial && declaredSpdx.length > 0) || (mixedTerms && !explicit) || modified
     ? 'custom'
     : spdx
       ? NON_COMMERCIAL_LICENSES.has(spdx)
@@ -83,14 +119,23 @@ export function normalizeLicense(item, repository) {
           : unknown
             ? 'unknown'
             : 'custom';
-  const status = spdx && repoLicense?.url
-    ? 'source-declared'
-    : item.reviewStatus === 'verified' && !unknown
-      ? 'editor-reviewed'
-      : 'unverified';
+  const repoConfirms = Boolean(repoLicense?.url && repoSpdx && repoSpdx === spdx);
+  // GitHub reports the license family for AGPL and one file for a dual license.
+  const compatible = explicit && alternatives.some(id => id === repoSpdx || id === repoSpdx + '-only');
+  const conflict = Boolean(spdx && repoSpdx && repoSpdx !== spdx && !compatible);
+  let status = 'unverified';
+  if (!partial && (!item.licenseReview || checked)) {
+    if (repoConfirms) status = 'source-declared';
+    else if ((checked || item.reviewStatus === 'verified') && !unknown) status = 'editor-reviewed';
+  }
   const evidence = [];
-  if (repoLicense?.url) evidence.push({ kind: 'license', label: `${repoSpdx || repoLicense.name || 'Repository'} license`, url: repoLicense.url });
-  (item.licenseEvidence || []).forEach((entry) => {
+  const manual = (item.licenseEvidence || []).map(manualLicenseEvidence);
+  // A file can document custom terms, but cannot substantiate a different SPDX.
+  // Preserve the editor's label when both sources point to the same URL.
+  if (repoLicense?.url && (!spdx || repoConfirms) && !checked && !manual.some((entry) => entry?.url === repoLicense.url)) {
+    evidence.push({ kind: 'license', label: `${repoSpdx || repoLicense.name || 'Repository'} license`, url: repoLicense.url });
+  }
+  manual.forEach((entry) => {
     if (entry?.url && !evidence.some((current) => current.url === entry.url)) evidence.push(entry);
   });
   if (!evidence.length) evidence.push({ kind: 'official-source', label: 'Официальный источник; точные условия ещё нужно сверить', url: item.url });
@@ -100,7 +145,7 @@ export function normalizeLicense(item, repository) {
     spdx,
     kind,
     status,
-    requiresReview: status === 'unverified',
+    requiresReview: conflict || status === 'unverified' || Boolean(item.licenseReview && !checked),
     evidence,
   };
 }

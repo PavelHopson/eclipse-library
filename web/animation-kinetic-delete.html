@@ -66,7 +66,7 @@ document.addEventListener('click',event=>{
  const add=event.target.closest('[data-add]');if(add){cartQuantity=Math.max(1,cartQuantity);renderCart();setState('added')}
  const qty=event.target.closest('[data-qty]');if(qty){cartQuantity=Math.max(0,cartQuantity+Number(qty.dataset.qty));renderCart();setState('updated')}
  const del=event.target.closest('[data-delete]');if(del)deleteRow(del);
- const undo=event.target.closest('[data-undo]');if(undo&&lastDeleted){lastDeleted.hidden=false;undo.hidden=true;setState('idle');setStatus('Файл восстановлен.');lastDeleted=null}
+ const undo=event.target.closest('[data-undo]');if(undo&&lastDeleted){lastDeleted.hidden=false;undo.hidden=true;setState('idle');setStatus('Файл восстановлен.');updateFileCount();lastDeleted.querySelector('[data-delete]').focus({preventScroll:true});lastDeleted=null}
  const fly=event.target.closest('[data-fly-add]');if(fly)addFlyItem(fly);
 });
 document.addEventListener('focusin',event=>{if(event.target.matches('[data-cvc]'))setState('focus');if(event.target.matches('[data-password]'))document.querySelector('.panda')?.classList.add('is-private')});
@@ -74,7 +74,35 @@ document.addEventListener('focusout',event=>{if(event.target.matches('[data-cvc]
 document.querySelectorAll('[data-card-input]').forEach(input=>input.addEventListener('input',()=>{input.value=formatCard(input.value);document.querySelectorAll('[data-card-number]').forEach(node=>node.textContent=formatCard(input.value));setState('typing')}));
 document.querySelector('[data-holder-input]')?.addEventListener('input',event=>{document.querySelector('[data-holder]').textContent=(event.target.value||'ВАШЕ ИМЯ').toUpperCase().slice(0,24);setState('typing')});
 document.querySelector('.light-tabs')?.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')],current=tabs.indexOf(document.activeElement),next=(current+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].click();tabs[next].focus({preventScroll:true})});
-let lastDeleted=null;async function deleteRow(button){const row=button.closest('li'),bin=document.querySelector('.bin');setState('deleting');await animateToTarget(row,bin,'Файл перемещён в корзину. Можно восстановить.');row.hidden=true;lastDeleted=row;document.querySelector('[data-undo]').hidden=false;setState('complete')}
+let lastDeleted=null, busy=false;
+function updateFileCount(){
+ const count=document.querySelectorAll('.file-list li:not([hidden])').length;
+ document.querySelector('.storage span').textContent=count+' '+(count===1?'объект':count===0?'объектов':'объекта');
+}
+async function deleteRow(button){
+ if(busy||button.closest('li').hidden)return;
+ const row=button.closest('li'),bin=document.querySelector('.bin'),undo=document.querySelector('[data-undo]');
+ busy=true;
+ const buttons=[...document.querySelectorAll('[data-delete],[data-undo]')];
+ buttons.forEach(b=>b.disabled=true);
+ setState('deleting');
+ try{
+  await animateToTarget(row,bin,'Завершаем перемещение.');
+  row.hidden=true;
+  updateFileCount();
+  lastDeleted=row;
+  undo.hidden=false;
+  setState('complete');
+  setStatus('Учебный файл в корзине. Можно восстановить.');
+ }catch{
+  setState('error');
+  setStatus('Перемещение прервано. Файл остался в списке. Повторите попытку.');
+ }finally{
+  busy=false;
+  buttons.forEach(b=>b.disabled=false);
+  (row.hidden ? undo : button).focus({preventScroll:true});
+ }
+}
 let cartQuantity=0;function renderCart(){const line=document.querySelector('[data-cart-line]');if(!line)return;line.hidden=cartQuantity===0;document.querySelector('[data-qty-value]').textContent=String(cartQuantity);document.querySelector('[data-cart-count]').textContent=cartQuantity+' шт.';document.querySelector('[data-cart-total]').textContent=new Intl.NumberFormat('ru-RU').format(cartQuantity*1490)+' ₽'}
 let flyCount=0;async function addFlyItem(button){const target=document.querySelector('.cart-target');setState('added');await animateToTarget(button.closest('article'),target,'Товар добавлен в корзину.');flyCount+=1;document.querySelector('[data-fly-count]').textContent=String(flyCount);setState('complete')}
 const fileInput=document.querySelector('[data-file-input]'),drop=document.querySelector('[data-drop]');function renderFiles(files){const list=document.querySelector('.upload-list');if(!list)return;list.replaceChildren();[...files].slice(0,3).forEach(file=>{const li=document.createElement('li'),name=document.createElement('b'),size=document.createElement('small');name.textContent=file.name;size.textContent=Math.max(1,Math.round(file.size/1024))+' KB';li.append(name,size);list.append(li)});setState(files.length?'uploading':'idle');if(files.length)timers.push(setTimeout(()=>setState('complete'),reduce?150:1800/speed))}fileInput?.addEventListener('change',()=>renderFiles(fileInput.files));if(drop){['dragenter','dragover'].forEach(type=>drop.addEventListener(type,event=>{event.preventDefault();drop.classList.add('is-over')}));['dragleave','drop'].forEach(type=>drop.addEventListener(type,event=>{event.preventDefault();drop.classList.remove('is-over');if(type==='drop')renderFiles(event.dataTransfer.files)}))}

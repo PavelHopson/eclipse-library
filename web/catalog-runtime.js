@@ -4,14 +4,22 @@
 
   const reservedGithubRoutes = new Set(['collections', 'events', 'features', 'login', 'marketplace', 'new', 'orgs', 'search', 'settings', 'sponsors', 'topics', 'users']);
 
+  // The same public URL is used in the summary, metadata maps and card controls.
+  // Bound this page-local memo to avoid retaining an unbounded set of input strings.
+  const canonicalUrls = new Map();
   function canonicalUrl(value) {
+    if (canonicalUrls.has(value)) return canonicalUrls.get(value);
     try {
       const url = new URL(value);
-      url.hash = '';
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'erid'].forEach((key) => url.searchParams.delete(key));
-      url.hostname = url.hostname.toLowerCase().replace(/^www\./, '');
-      url.pathname = url.pathname.replace(/\/+$/, '') || '/';
-      return url.toString().replace(/\/$/, '');
+      if (url.href.includes('#')) url.hash = '';
+      if (url.href.includes('?')) {
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'erid'].forEach((key) => url.searchParams.delete(key));
+      }
+      if (url.hostname.startsWith('www.')) url.hostname = url.hostname.slice(4);
+      if (url.pathname.endsWith('/')) url.pathname = url.pathname.replace(/\/+$/, '') || '/';
+      const key = url.toString().replace(/\/$/, '');
+      if (typeof value === 'string' && canonicalUrls.size < 2048) canonicalUrls.set(value, key);
+      return key;
     } catch {
       return String(value || '').trim().toLowerCase().replace(/#.*$/, '').replace(/\/$/, '');
     }

@@ -56,15 +56,21 @@
     return course;
   }
   function supportsGoal(course) { return !!course && ['practice-form', 'practice-support'].includes(course.id); }
+  // Three answers per exercise, 12 saved revisions per lesson. The worst case
+  // (escaped control characters) still fits the existing 512 KiB backup.
+  var REVISION_LIMIT = 12;
+  function answerLimit(course) { return course.practice ? 600 : MAX_ANSWER; }
   function emptyProgress(course) {
     schema(course);
     var lessons = {};
     course.lessons.forEach(function (lesson) {
       var answers = {}; lesson.fields.forEach(function (field) { answers[field.id] = ''; });
       lessons[lesson.id] = { answers: answers, assessment: [], completed: false };
+      if (course.practice) lessons[lesson.id].attempts = [];
     });
     var result = { version: VERSION, courseId: course.id, lessons: lessons };
     if (supportsGoal(course)) result.goal = '';
+    if (course.practice) result.current = course.lessons[0].id;
     return result;
   }
   function validateLesson(lesson, state) {
@@ -77,24 +83,37 @@
   }
   function normalize(course, value) {
     schema(course);
-    record(value, supportsGoal(course) ? ['version', 'courseId', 'lessons', 'goal'] : ['version', 'courseId', 'lessons'], 'Прогресс');
+    var keys = ['version', 'courseId', 'lessons'];
+    if (supportsGoal(course)) keys.push('goal');
+    if (course.practice) keys.push('current');
+    record(value, keys, 'Прогресс');
     if (value.version !== VERSION || value.courseId !== course.id) fail('Версия или курс файла не совпадает');
     var lessonIds = course.lessons.map(function (lesson) { return lesson.id; });
     record(value.lessons, lessonIds, 'Уроки');
     var result = emptyProgress(course);
+    if (course.practice && Object.hasOwn(value, 'current')) result.current = findLesson(course, value.current).id;
     if (Object.hasOwn(value, 'goal')) result.goal = text(value.goal, 0, MAX_GOAL, 'Цель');
     course.lessons.forEach(function (lesson) {
-      var row = record(value.lessons[lesson.id], ['answers', 'assessment', 'completed'], 'Урок');
+      var row = record(value.lessons[lesson.id], course.practice ? ['answers', 'assessment', 'completed', 'attempts'] : ['answers', 'assessment', 'completed'], 'Урок');
       var fields = lesson.fields.map(function (field) { return field.id; });
       record(row.answers, fields, 'Ответы');
       var answers = {};
-      fields.forEach(function (field) { answers[field] = text(row.answers[field], 0, MAX_ANSWER, 'Ответ'); });
+      fields.forEach(function (field) { answers[field] = text(row.answers[field], 0, answerLimit(course), 'Ответ'); });
       var assessment = array(row.assessment, 0, lesson.criteria.length, 'Самооценка').slice();
       if (new Set(assessment).size !== assessment.length || assessment.some(function (index) { return !Number.isInteger(index) || index < 0 || index >= lesson.criteria.length; })) fail('Некорректная самооценка');
       if (typeof row.completed !== 'boolean') fail('Некорректный статус урока');
       var next = { answers: answers, assessment: assessment.sort(function (a, b) { return a - b; }), completed: row.completed };
       if ((assessment.length || row.completed) && !validateLesson(lesson, next).ok) fail('Сначала заполните ответы');
       if (row.completed && assessment.length !== lesson.criteria.length) fail('Завершение требует самооценки по всем критериям');
+      if (course.practice) {
+        next.attempts = array(row.attempts, 0, REVISION_LIMIT, 'Попытки').map(function (item) {
+          record(item, fields, 'Попытка');
+          var copy = {};
+          fields.forEach(function (key) { copy[key] = text(item[key], 1, answerLimit(course), 'Решение'); });
+          if (!validateLesson(lesson, { answers: copy }).ok) fail('Попытка неполная');
+          return copy;
+        });
+      }
       result.lessons[lesson.id] = next;
     });
     return result;
@@ -115,11 +134,18 @@
     var empty = emptyProgress(course);
     try {
       var raw = storageOrDefault(storage).getItem(storageKey(course));
-      return { state: raw === null ? empty : importProgress(course, raw), error: null };
+      return { state: raw === null ? empty : importProgress(course, raw), error: null, baseline: raw };
     } catch (error) { return { state: empty, error: 'Не удалось прочитать прогресс: ' + error.message + '. Сохранённые данные не перезаписаны.' }; }
   }
-  function saveProgress(course, state, storage) {
-    try { storageOrDefault(storage).setItem(storageKey(course), exportProgress(course, state)); return { ok: true, error: null }; }
+  function saveProgress(course, state, storage, baseline) {
+    try {
+      var target = storageOrDefault(storage), key = storageKey(course), raw = exportProgress(course, state);
+      if (baseline !== undefined && target.getItem(key) !== baseline) {
+        fail('Прогресс изменён в другой вкладке. Скачайте свои ответы и обновите страницу');
+      }
+      target.setItem(key, raw);
+      return { ok: true, error: null };
+    }
     catch (error) { return { ok: false, error: 'Не удалось сохранить прогресс: ' + error.message + '. Экспортируйте файл, чтобы не потерять ответ.' }; }
   }
   function findLesson(course, lessonId) {
@@ -131,7 +157,16 @@
     var next = normalize(course, state), lesson = findLesson(course, lessonId);
     if (!lesson.fields.some(function (field) { return field.id === fieldId; })) fail('Поле не найдено');
     var row = next.lessons[lessonId];
-    if (row.answers[fieldId] !== value) { row.answers[fieldId] = text(value, 0, MAX_ANSWER, 'Ответ'); row.assessment = []; row.completed = false; }
+    if (row.answers[fieldId] !== value) { row.answers[fieldId] = text(value, 0, answerLimit(course), 'Ответ'); row.assessment = []; row.completed = false; }
+    return next;
+  }
+  function addAttempt(course, state, lessonId) {
+    var next = normalize(course, state), lesson = findLesson(course, lessonId);
+    var row = next.lessons[lessonId];
+    if (!course.practice || !validateLesson(lesson, row).ok) fail('Заполните все поля попытки');
+    if (JSON.stringify(row.attempts[row.attempts.length - 1]) === JSON.stringify(row.answers)) return next;
+    if (row.attempts.length >= REVISION_LIMIT) fail('Сохранено 12 попыток. Черновик останется в копии. Для нового цикла скачайте прогресс и сбросьте курс.');
+    row.attempts.push(Object.assign({}, row.answers));
     return next;
   }
   function setAssessment(course, state, lessonId, indices) {
@@ -158,17 +193,23 @@
     return { courseId: courseId, goal: requirement };
   }
   function practicumReport(course, state) {
-    if (!supportsGoal(course)) fail('Отчёт доступен только для практикумов');
+    if (!supportsGoal(course) && !course.practice) fail('Отчёт доступен только для практикумов');
     var progress = normalize(course, state);
     var lines = ['УЧЕБНЫЙ ПРАКТИКУМ: ' + course.title, '',
       'Вымышленное упражнение. Это самооценка пользователя, не независимая проверка и не сертификат.', '',
-      'Цель обучения: ' + (progress.goal.trim() || 'Не указана — свободная практика.'), '',
+      'Цель обучения: ' + ((progress.goal || '').trim() || (course.practice ? course.summary : 'Не указана — свободная практика.')), '',
       'Практикум выбран пользователем. Выполнение не подтверждает достижение цели автоматически.', ''];
     course.lessons.forEach(function (lesson) {
       var row = progress.lessons[lesson.id];
       lines.push('Урок: ' + lesson.title, '', 'Ситуация: ' + lesson.body, '', 'Задание: ' + lesson.task, '',
         'Статус: ' + (row.completed ? 'Завершён по самооценке' : 'Не завершён'), '');
       lesson.fields.forEach(function (field) { lines.push(field.label + ':', row.answers[field.id].trim() ? row.answers[field.id] : 'Ответ пока не заполнен.', ''); });
+      if (course.practice) {
+        lines.push('Правка: ' + lesson.change, 'Пример: ' + lesson.example, '');
+        row.attempts.forEach(function (attempt, i) {
+          lines.push('Попытка ' + (i + 1), 'До: ' + attempt.before, 'После: ' + attempt.after, 'Проверка: ' + attempt.check, '');
+        });
+      }
       lines.push('Критерии (отметки пользователя):');
       lesson.criteria.forEach(function (criterion, index) { lines.push((row.assessment.includes(index) ? '[x] ' : '[ ] ') + criterion); });
       lines.push('', 'Следующий самостоятельный шаг: ' + lesson.transfer, '');
@@ -212,5 +253,5 @@
     if (deck.input.evidenceUrls.length) lines.push('## Источники', '', deck.input.evidenceUrls.join('\n'));
     return lines.join('\n');
   }
-  return Object.freeze({ VERSION: VERSION, MAX_ANSWER: MAX_ANSWER, MAX_GOAL: MAX_GOAL, MAX_PROGRESS_BYTES: MAX_PROGRESS_BYTES, supportsGoal: supportsGoal, emptyProgress: emptyProgress, loadProgress: loadProgress, saveProgress: saveProgress, validateLesson: validateLesson, editAnswer: editAnswer, editGoal: editGoal, planPracticum: planPracticum, practicumReport: practicumReport, setAssessment: setAssessment, completeLesson: completeLesson, importProgress: importProgress, exportProgress: exportProgress, storageKey: storageKey, parseApprovedDeckJob: parseApprovedDeckJob, deckToLessonMarkdown: deckToLessonMarkdown });
+  return Object.freeze({ VERSION: VERSION, MAX_ANSWER: MAX_ANSWER, answerLimit: answerLimit, addAttempt: addAttempt, MAX_GOAL: MAX_GOAL, MAX_PROGRESS_BYTES: MAX_PROGRESS_BYTES, supportsGoal: supportsGoal, emptyProgress: emptyProgress, loadProgress: loadProgress, saveProgress: saveProgress, validateLesson: validateLesson, editAnswer: editAnswer, editGoal: editGoal, planPracticum: planPracticum, practicumReport: practicumReport, setAssessment: setAssessment, completeLesson: completeLesson, importProgress: importProgress, exportProgress: exportProgress, storageKey: storageKey, parseApprovedDeckJob: parseApprovedDeckJob, deckToLessonMarkdown: deckToLessonMarkdown });
 }));

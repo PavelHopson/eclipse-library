@@ -43,10 +43,13 @@ test('overview exposes accessible course progress without opening the course', (
   const { api, host } = setup(); api.open('#learn');
   const meters = host.querySelectorAll('.learning-progress');
   assert.equal(meters.length, content.courses.length);
+  const order = [...content.courses.filter(c=>c.practice), ...content.courses.filter(c=>!c.practice)];
+  const links = host.querySelectorAll('a').filter(a=>order.some(c=>a.href === '#learn/' + c.id));
   meters.forEach((meter, index) => {
+    assert.equal(links[index].href, '#learn/' + order[index].id);
     assert.equal(meter.attrs.role, 'progressbar');
     assert.equal(meter.attrs['aria-valuemin'], '0');
-    assert.equal(meter.attrs['aria-valuemax'], String(content.courses[index].lessons.length));
+    assert.equal(meter.attrs['aria-valuemax'], String(order[index].lessons.length));
     assert.equal(meter.attrs['aria-valuenow'], '0');
     assert.equal(meter.attrs['aria-label'], 'Прогресс курса: 0%');
   });
@@ -106,7 +109,7 @@ test('delayed import is ignored after navigation, including delayed errors', asy
 test('a direct lesson or guide opens before the catalogue and is not opened twice', () => {
   const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
   const boot = app.slice(app.lastIndexOf('  if (/^#learn'), app.lastIndexOf('})();'));
-  const start = app.indexOf('      requestAnimationFrame(() => {', app.indexOf('      render(categoriesFromStructuredCatalog('));
+  const start = app.indexOf('      if (!location.hash || location.hash', app.indexOf('      render(categoriesFromStructuredCatalog('));
   assert.ok(start > 0);
   const end = app.indexOf('      });', start) + '      });'.length;
   const finish = app.slice(start, end);
@@ -114,13 +117,13 @@ test('a direct lesson or guide opens before the catalogue and is not opened twic
     const calls = [];
     const context = {
       location: { hash }, route: () => calls.push('route'),
-      load: () => calls.push('load'), loadGuides: () => calls.push('guides'),
+      load: () => calls.push('load'), loadProjects: () => calls.push('projects'), loadGuides: () => calls.push('guides'),
       document: { body: { classList: { contains: () => hash.startsWith('#learn/') } } },
       $: () => ({ hidden: !hash.startsWith('#guide/') }), requestAnimationFrame: fn => fn(),
     };
     vm.runInNewContext(boot, context);
     vm.runInNewContext(finish, context);
-    assert.deepEqual(calls, hash.startsWith('#item/') ? ['guides', 'load', 'route'] : ['route', 'guides', 'load']);
+    assert.deepEqual(calls, hash.startsWith('#item/') ? ['load', 'projects', 'guides', 'route'] : ['route', 'load', 'projects', 'guides']);
   }
 });
 

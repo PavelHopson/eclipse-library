@@ -146,7 +146,7 @@ test('codebook card has a gallery block and the gallery accepts ?style= with res
   assert.match(js, /examplesByCode = groupByStyle\(projectExamples/);
   assert.match(html, /id="project-example-style"/);
   assert.match(html, /image-prompts\.mjs\?v=11/);
-  assert.match(html, /image-prompts\.css\?v=8/);
+  assert.match(html, /image-prompts\.css\?v=9/);
 });
 
 test('example images are local, sized and described', async () => {

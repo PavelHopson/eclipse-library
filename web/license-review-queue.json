@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "73f8fbe9960ccb2783e80422b5e588bcbc1e9ac37022364485e9b3e4fc545d28",
+  "sourceHash": "77b31a44c4ee328da0bdade72cfe608db0ca053a9ff81b33f26e88b904616293",
   "policy": {
     "automaticApprovalForbidden": true,
     "directInstallForbidden": true,
@@ -14,13 +14,12 @@
       "P3": 37
     },
     "byBucket": {
-      "content-terms": 38,
+      "content-terms": 37,
       "grey-reference": 37,
-      "manual-other": 26,
+      "manual-other": 27,
       "model-or-dataset-terms": 1,
-      "repository-custom-license": 1,
       "repository-license-not-detected": 25,
-      "service-terms": 94
+      "service-terms": 95
     }
   },
   "items": [
@@ -31,7 +30,7 @@
       "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
       "decision": "roadmap",
       "riskLevel": "low",
-      "currentLicense": "Нужно проверить в официальном источнике (на Hugging Face указано «other»)",
+      "currentLicense": "OCRia-nano Model License. При использовании и распространении нужны авторство, ссылка, копия лицензии и отметка изменений. Для производных моделей сохраняют лицензию. Права на обучающие данные проверяют отдельно.",
       "reviewStatus": "verified",
       "bucket": "model-or-dataset-terms",
       "priority": "P1",
@@ -42,6 +41,11 @@
           "kind": "source",
           "label": "Hugging Face",
           "url": "https://huggingface.co/llamaindex/OCRia-nano-1"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE"
         }
       ]
     },
@@ -73,7 +77,7 @@
       "url": "https://2r.ru/top-skills-and-resumes/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Материалы 2R можно цитировать со ссылкой. Для копирования, переработки и распространения нужно предварительное разрешение администратора.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -81,9 +85,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://2r.ru/top-skills-and-resumes/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://2r.ru/terms-of-use"
         }
       ]
     },
@@ -130,34 +134,13 @@
       ]
     },
     {
-      "id": "awesome-n8n-templates",
-      "title": "Awesome n8n templates: 280+ готовых сценариев",
-      "type": "learn",
-      "url": "https://github.com/enescingoz/awesome-n8n-templates",
-      "decision": "reference",
-      "riskLevel": "medium",
-      "currentLicense": "Лицензия в репозитории не указана (NOASSERTION)",
-      "reviewStatus": "verified",
-      "bucket": "content-terms",
-      "priority": "P2",
-      "reason": "Public access does not automatically permit copying, republishing or commercial reuse of content.",
-      "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
-      "evidence": [
-        {
-          "kind": "license",
-          "label": "Лицензия / условия",
-          "url": "https://github.com/enescingoz/awesome-n8n-templates"
-        }
-      ]
-    },
-    {
       "id": "banana-prompts-team-gallery",
       "title": "Banana Prompts: галерея команды",
       "type": "prompt",
       "url": "https://www.bananaprompts.xyz/creator/266feef8-bb5d-4954-baff-4bcab8751544",
       "decision": "reference",
       "riskLevel": "high",
-      "currentLicense": "Needs verification per creator and model policy; submissions remain creator-owned under Banana Prompts Terms",
+      "currentLicense": "Автор сохраняет права на промпт. Бесплатный просмотр разрешён. Продажа и платный доступ запрещены. Права на перепубликацию и условия модели сверять отдельно.",
       "reviewStatus": "verified",
       "bucket": "content-terms",
       "priority": "P2",
@@ -188,7 +171,7 @@
       "url": "https://boardrepo.com/browse",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Открытые проекты можно смотреть и скачивать. Изменение, распространение и производство по проекту зависят от его лицензии.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -196,9 +179,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://boardrepo.com/browse"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://boardrepo.com/terms"
         }
       ]
     },
@@ -272,7 +255,7 @@
       "url": "http://engoo.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Копирование учебных материалов, публикация на других сайтах и передача третьим лицам требуют согласия Engoo.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -280,9 +263,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "http://engoo.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://engoo.com/terms_of_use"
         }
       ]
     },
@@ -314,7 +297,7 @@
       "url": "https://analytics.google.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Google разрешает использовать код отслеживания и SDK в необходимом для Analytics объёме. Лицензия ограничена и не допускает сублицензирования.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -322,9 +305,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://analytics.google.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://marketingplatform.google.com/about/analytics/terms/us/"
         }
       ]
     },
@@ -335,7 +318,7 @@
       "url": "https://gemini.google.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Google не заявляет прав на оригинальные результаты генерации. Пользователь отвечает за соблюдение чужих прав.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -343,9 +326,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://gemini.google.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://policies.google.com/terms"
         }
       ]
     },
@@ -356,7 +339,7 @@
       "url": "https://gemini.google/overview/video-generation/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для видео в приложении Gemini действуют условия Google. Сервис не претендует на оригинальный результат генерации.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -364,9 +347,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://gemini.google/overview/video-generation/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://policies.google.com/terms"
         }
       ]
     },
@@ -398,7 +381,7 @@
       "url": "https://aistudio.google.com/api-keys",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для AI Studio и Gemini API действуют особые условия. В бесплатный режим нельзя отправлять конфиденциальную, личную или чувствительную информацию.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -406,9 +389,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://aistudio.google.com/api-keys"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://ai.google.dev/gemini-api/terms"
         }
       ]
     },
@@ -419,7 +402,7 @@
       "url": "https://deepmind.google/models/gemini-image/flash-lite/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В AI Studio и Gemini API Google не претендует на оригинальные результаты. Может требоваться указание источников.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -427,9 +410,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://deepmind.google/models/gemini-image/flash-lite/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://ai.google.dev/gemini-api/terms"
         }
       ]
     },
@@ -440,7 +423,7 @@
       "url": "https://inworld.ai/blog/realtime-tts-2",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "При соблюдении договора Inworld передаёт пользователю свои права на результат. Права на загруженный материал остаются у пользователя.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -448,9 +431,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://inworld.ai/blog/realtime-tts-2"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://inworld.ai/terms"
         }
       ]
     },
@@ -461,7 +444,7 @@
       "url": "https://jiro.build",
       "decision": "reference",
       "riskLevel": "low",
-      "currentLicense": "Условия сервиса (лицензия на промпты не указана)",
+      "currentLicense": "Jiro разрешает использовать промпты и компоненты в собственных и клиентских продуктах при соблюдении условий доступа. Отдельно раздавать их нельзя.",
       "reviewStatus": "verified",
       "bucket": "content-terms",
       "priority": "P2",
@@ -472,6 +455,11 @@
           "kind": "docs",
           "label": "Лицензия / условия",
           "url": "https://jiro.build"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://jiro.build/terms-conditions"
         }
       ]
     },
@@ -482,7 +470,7 @@
       "url": "https://land-book.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Права на размещённые работы сохраняют авторы. Коммерческое переиспользование данных Landbook и обучение моделей требуют письменного согласия.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -490,9 +478,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://land-book.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://land-book.com/terms-of-service"
         }
       ]
     },
@@ -503,7 +491,7 @@
       "url": "https://motion.dev",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код Motion и framer-motion доступен по MIT. В копиях и существенных фрагментах сохранять уведомления об авторских правах и текст разрешения.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -511,9 +499,19 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://motion.dev"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/LICENSE.md"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://github.com/motiondivision/motion/blob/95c12c662dafdc03a923567d930a132b33e585f4/packages/framer-motion/LICENSE.md"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://motion.dev/terms"
         }
       ]
     },
@@ -587,7 +585,7 @@
       "url": "https://www.nvidia.com/en-us/training/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "По общим условиям NVIDIA разрешена одна копия доступных для скачивания материалов на одном компьютере для личного некоммерческого использования.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -595,9 +593,14 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.nvidia.com/en-us/training/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/terms-of-service/"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://www.nvidia.com/en-us/training/dli-faq/"
         }
       ]
     },
@@ -608,7 +611,7 @@
       "url": "https://www.openculture.com/freeonlinecourses",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "MIT",
+      "currentLicense": "MIT на странице обозначает университет. Единой лицензии на каталог и все курсы нет в проверенных материалах. Условия нужно сверять у авторов каждого курса.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -616,9 +619,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.openculture.com/freeonlinecourses"
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://www.openculture.com/faq"
         }
       ]
     },
@@ -629,7 +632,7 @@
       "url": "https://preline.co",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Preline UI действуют MIT и дополнительные условия Fair Use. Нельзя создавать прямой аналог. При распространении нужны обе лицензии, авторство и ссылка на репозиторий.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -637,9 +640,14 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://preline.co"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/htmlstreamofficial/preline/blob/0dfbc35c10360c2608fd134021bc1dbc18d8c8eb/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://preline.co/license.html"
         }
       ]
     },
@@ -671,7 +679,7 @@
       "url": "https://refactoring.guru",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Электронная книга предназначена для личного использования. Приложенные к ней файлы исходного кода имеют лицензию CC BY-NC-ND 4.0.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -679,9 +687,14 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://refactoring.guru"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://refactoring.guru/terms"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://refactoring.guru/ebook-license"
         }
       ]
     },
@@ -692,7 +705,7 @@
       "url": "https://roadmap.sh",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Материалы roadmap.sh разрешены для личного использования. Можно делиться ссылками. Для публикации схем, текста или файлов на другой площадке требуется согласие.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -700,9 +713,14 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://roadmap.sh"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/nilbuild/developer-roadmap/blob/27ec4d87599f5684305bee9a3ee41f9a1da9bb50/license"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://roadmap.sh/terms"
         }
       ]
     },
@@ -713,7 +731,7 @@
       "url": "https://higgsfield.ai/seedream-5.0",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Higgsfield допускает коммерческое использование собственных результатов по договору. На веса Seedream, чужие материалы и примеры это не распространяется. Уточнить условия модели.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -721,9 +739,14 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://higgsfield.ai/seedream-5.0"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://higgsfield.ai/terms-of-use-agreement"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially"
         }
       ]
     },
@@ -734,7 +757,7 @@
       "url": "https://ui.shadcn.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код репозитория shadcn/ui распространяется по MIT. В копиях и существенных фрагментах сохранять авторское уведомление и текст разрешения.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -742,9 +765,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://ui.shadcn.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/shadcn-ui/ui/blob/7d685c2bd1f478c9227ccf762c5724d98d15bbcd/LICENSE.md"
         }
       ]
     },
@@ -755,7 +778,7 @@
       "url": "https://shipthatcode.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Пока аккаунт активен, уроки и эталонные решения доступны для личного некоммерческого использования. Перепубликация и перепродажа запрещены.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -763,9 +786,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://shipthatcode.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://shipthatcode.com/terms"
         }
       ]
     },
@@ -818,7 +841,7 @@
       "url": "https://tryhackme.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Материалы TryHackMe предназначены для ознакомления и личного использования. Коммерческая перепубликация требует письменного разрешения, если нет явного исключения.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -826,9 +849,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://tryhackme.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://tryhackme.com/legal/terms-of-use"
         }
       ]
     },
@@ -839,7 +862,7 @@
       "url": "https://unsplash.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Unsplash License допускает коммерческое использование бесплатных фото. Запрещены продажа без существенных изменений и создание конкурирующей фотобазы. У Unsplash+ и прав на изображённые объекты свои условия.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -847,9 +870,14 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://unsplash.com"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://unsplash.com/license"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unsplash.com/terms"
         }
       ]
     },
@@ -860,7 +888,7 @@
       "url": "https://web3forms.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Копировать, воспроизводить и распространять части платформы Web3Forms можно только с предварительного письменного согласия.",
       "reviewStatus": "inferred",
       "bucket": "content-terms",
       "priority": "P2",
@@ -868,9 +896,9 @@
       "nextStep": "Confirm the content license and separate it from platform Terms and third-party assets.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://web3forms.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://web3forms.com/terms"
         }
       ]
     },
@@ -902,7 +930,7 @@
       "url": "https://abdownloadmanager.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код AB Download Manager доступен по Apache-2.0. При распространении приложить лицензию, сохранить требуемые уведомления, обозначить изменения и учесть NOTICE при наличии.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -910,9 +938,14 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://abdownloadmanager.com/"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/amir1376/ab-download-manager/blob/7d7c936248930637f304193ccf2af14e39d4ee31/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/amir1376/ab-download-manager/blob/7d7c936248930637f304193ccf2af14e39d4ee31/README.md"
         }
       ]
     },
@@ -923,7 +956,7 @@
       "url": "https://www.adventuregen.ai/dashboard/upscaler",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В Adventure AI пользователь сохраняет права на сгенерированные изображения с учётом правил поставщика модели.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -931,9 +964,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.adventuregen.ai/dashboard/upscaler"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.adventuregen.ai/terms"
         }
       ]
     },
@@ -965,7 +998,7 @@
       "url": "https://www.alphaxiv.org/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "alphaXiv предназначен для личного использования. Коммерческое воспроизведение материалов сервиса требует отдельного разрешения.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -973,9 +1006,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.alphaxiv.org/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.alphaxiv.org/terms"
         }
       ]
     },
@@ -986,7 +1019,7 @@
       "url": "https://audiotranscriber.io/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Пользователь сохраняет права на загруженное аудио и расшифровку. Обработка требует необходимых разрешений и согласий.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -994,9 +1027,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://audiotranscriber.io/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://audiotranscriber.io/terms-of-service/"
         }
       ]
     },
@@ -1028,7 +1061,7 @@
       "url": "https://chatcut.io/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "ChatCut допускает коммерческую публикацию собственных роликов из материалов, на которые у пользователя есть права.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1036,9 +1069,14 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://chatcut.io/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://chatcut.io/terms"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://chatcut.io/docs/usage-policy"
         }
       ]
     },
@@ -1049,7 +1087,7 @@
       "url": "https://awesomeskill.ai/skill/parcadei-continuous-claude-v3-discovery-interview",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Исходный навык discovery-interview в репозитории Continuous-Claude-v3 доступен по MIT. Сохранять уведомления об авторстве и текст разрешения.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1057,9 +1095,14 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://awesomeskill.ai/skill/parcadei-continuous-claude-v3-discovery-interview"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/parcadei/Continuous-Claude-v3/blob/d07ff4b06b62f43771bc0c927d0211b734d6149e/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/parcadei/Continuous-Claude-v3/blob/d07ff4b06b62f43771bc0c927d0211b734d6149e/.claude/skills/discovery-interview/SKILL.md"
         }
       ]
     },
@@ -1070,7 +1113,7 @@
       "url": "https://chat.deepseek.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "DeepSeek передаёт пользователю свои права на его результаты в пределах закона и договора. Для входных данных нужны необходимые разрешения.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1078,9 +1121,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://chat.deepseek.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
         }
       ]
     },
@@ -1102,6 +1145,32 @@
           "kind": "official-source",
           "label": "Официальный источник; точные условия ещё нужно сверить",
           "url": "https://www.figma.com/community/plugin/1612814320994608244/design-md-generator"
+        }
+      ]
+    },
+    {
+      "id": "designbookmark-motion",
+      "title": "DesignBookmark Motion — анимации интерфейса с промптом для Claude и Codex",
+      "type": "reference",
+      "url": "https://designbookmark.com/motion",
+      "decision": "now",
+      "riskLevel": "low",
+      "currentLicense": "Условия использования кода нужно проверить для каждого компонента отдельно.",
+      "reviewStatus": "verified",
+      "bucket": "manual-other",
+      "priority": "P2",
+      "reason": "The current official source does not provide enough normalized license evidence.",
+      "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
+      "evidence": [
+        {
+          "kind": "terms",
+          "label": "DesignBookmark — Terms",
+          "url": "https://designbookmark.com/terms"
+        },
+        {
+          "kind": "source",
+          "label": "DesignBookmark Motion",
+          "url": "https://designbookmark.com/motion"
         }
       ]
     },
@@ -1133,7 +1202,7 @@
       "url": "https://hearica.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В Hearica права на загруженный материал, расшифровки и переводы остаются у пользователя. Нужны разрешения и согласия на запись и обработку.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1141,9 +1210,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://hearica.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://hearica.com/terms-of-service"
         }
       ]
     },
@@ -1154,7 +1223,7 @@
       "url": "https://higgsfield.ai/apps/virality-predictor",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Higgsfield получает лицензию на обработку. Для анализа и публикации чужого ролика нужны собственные основания. Сервис не претендует на права на пользовательский ввод и результат.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1162,9 +1231,14 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://higgsfield.ai/apps/virality-predictor"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://higgsfield.ai/terms-of-use-agreement"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially"
         }
       ]
     },
@@ -1259,7 +1333,7 @@
       "url": "https://lucy.decart.ai/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Decart передаёт пользователю свои права на результат и допускает коммерческое использование при соблюдении договора. Нужны права на входные материалы.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1267,9 +1341,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://lucy.decart.ai/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://decart.ai/terms"
         }
       ]
     },
@@ -1280,7 +1354,7 @@
       "url": "https://maxfusion.ai/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Maxfusion разрешает показывать и распространять готовые видео по неисключительной непередаваемой лицензии, допускает ограниченный монтаж. Извлекать и раздавать исходные видеошаблоны нельзя.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1288,9 +1362,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://maxfusion.ai/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://maxfusion.ai/terms"
         }
       ]
     },
@@ -1301,7 +1375,7 @@
       "url": "https://p2p.mirotalk.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код MiroTalk P2P доступен по GNU AGPLv3. Пользователям изменённой сетевой версии нужно предложить соответствующие исходники. Для закрытых продуктов автор предлагает отдельные лицензии.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1309,9 +1383,24 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://p2p.mirotalk.com/"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/miroslavpejic85/mirotalk/blob/44606ba87f8b2f749e0362459d26f9a883f02698/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/miroslavpejic85/mirotalk/blob/44606ba87f8b2f749e0362459d26f9a883f02698/README.md"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/miroslavpejic85/mirotalk/blob/44606ba87f8b2f749e0362459d26f9a883f02698/package.json"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://docs.mirotalk.com/license/"
         }
       ]
     },
@@ -1322,7 +1411,7 @@
       "url": "https://sliceyt.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "SliceYT допускает личное некоммерческое использование для своих видео или материалов с явным разрешением.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1330,9 +1419,14 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://sliceyt.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://sliceyt.com/terms"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.youtube.com/t/terms"
         }
       ]
     },
@@ -1343,7 +1437,7 @@
       "url": "https://transitions.dev/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Переходы и навыки Transitions.dev можно менять и включать в свои продукты. Запрещён выпуск конкурирующей библиотеки. Инструменты CLI и агент отдельно лицензированы по MIT.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1351,9 +1445,14 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://transitions.dev/"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/Jakubantalik/transitions.dev/blob/cc33d357f8b58122b30d722fd08468a16ca30716/LICENSE"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://transitions.dev/terms.html"
         }
       ]
     },
@@ -1364,7 +1463,7 @@
       "url": "https://trendshift.io/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Trendshift разрешает использовать данные API и MCP в своих продуктах и делиться выводами. Публикация или перепродажа исходных данных и существенных копий требует письменного разрешения.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1372,9 +1471,9 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://trendshift.io/"
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://trendshift.io/tos"
         }
       ]
     },
@@ -1385,7 +1484,7 @@
       "url": "https://unity.com/features/ai?utm_campaign=unity-ai-beta",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В Unity Editor 6.7 и ниже по правилам Unity AI права на ввод и результат принадлежат пользователю. Для генераторов применяются условия поставщика выбранной модели.",
       "reviewStatus": "inferred",
       "bucket": "manual-other",
       "priority": "P2",
@@ -1393,9 +1492,19 @@
       "nextStep": "Open the official source and record the exact grant, restrictions, owner and evidence URL.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://unity.com/features/ai?utm_campaign=unity-ai-beta"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unity.com/legal/unityai-guiding-principles"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unity.com/legal/third-party-ai-terms"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://unity.com/legal/terms-of-service"
         }
       ]
     },
@@ -1421,34 +1530,13 @@
       ]
     },
     {
-      "id": "thesvg-github-com",
-      "title": "thesvg",
-      "type": "agent",
-      "url": "https://github.com/glincker/thesvg",
-      "decision": "reference",
-      "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
-      "reviewStatus": "inferred",
-      "bucket": "repository-custom-license",
-      "priority": "P2",
-      "reason": "GitHub found a license file but could not map it to a standard SPDX identifier.",
-      "nextStep": "Read the exact license file and record commercial, hosting, redistribution and attribution limits.",
-      "evidence": [
-        {
-          "kind": "license",
-          "label": "Other license",
-          "url": "https://api.github.com/repos/glincker/thesvg/license"
-        }
-      ]
-    },
-    {
       "id": "andrej-karpathy-skills-github-com",
       "title": "andrej-karpathy-skills",
       "type": "skill",
       "url": "https://github.com/forrestchang/andrej-karpathy-skills",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Репозиторий перенесён с forrestchang на multica-ai. До распространения нужно уточнить исходное уведомление об авторстве.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1456,9 +1544,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/forrestchang/andrej-karpathy-skills"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md#L169-L171"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1490,7 +1583,7 @@
       "url": "https://github.com/apify/agent-skills",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана Apache-2.0. Файл LICENSE по ссылке из README в этой ревизии не найден. Условия подписки Apify и сторонних Actors проверяют отдельно.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1498,9 +1591,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/apify/agent-skills"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/apify/agent-skills/blob/64aa987a6c6d1609a09aa6ed717c5ba8687e1392/README.md#L171-L173"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
         }
       ]
     },
@@ -1511,7 +1609,7 @@
       "url": "https://github.com/karpathy/autoresearch",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Лицензия проекта сама по себе не подтверждает права на скачиваемые обучающие данные.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1519,9 +1617,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/karpathy/autoresearch"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/README.md#L90-L92"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1574,7 +1677,7 @@
       "url": "https://github.com/ThisIsJeron/openclaw-better-gateway",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. MIT также указана в package.json плагина. Лицензия самого OpenClaw проверяется отдельно.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1582,9 +1685,19 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/ThisIsJeron/openclaw-better-gateway"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/ThisIsJeron/openclaw-better-gateway/blob/a927b08b1e8f4291f718efee0b187e1b970c1bde/README.md#L146-L148"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/ThisIsJeron/openclaw-better-gateway/blob/a927b08b1e8f4291f718efee0b187e1b970c1bde/package.json#L25"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1616,7 +1729,7 @@
       "url": "https://github.com/MadAppGang/claudish",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. MIT также указана в package.json. В README отмечено заимствование из claude-code-proxy. Перед распространением нужно проверить его условия и уведомления.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1624,9 +1737,19 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/MadAppGang/claudish"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/MadAppGang/claudish/blob/bd73ae51719c06f3074372bdb71a5dde5e3f3ac1/README.md#L1584-L1590"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/MadAppGang/claudish/blob/bd73ae51719c06f3074372bdb71a5dde5e3f3ac1/package.json#L58"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1658,7 +1781,7 @@
       "url": "https://github.com/virattt/dexter",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "MIT",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Для данных финансовых провайдеров и доступа к API нужны отдельные основания.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1666,9 +1789,19 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/virattt/dexter"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md#L190-L192"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md#L30-L70"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1721,7 +1854,7 @@
       "url": "https://github.com/worldflowai/everything-claude-code",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Перед распространением нужно проверить уведомления об авторстве используемых навыков и материалов других авторов.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1729,9 +1862,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/worldflowai/everything-claude-code"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/WorldFlowAI/everything-claude-code/blob/432485ba6b92c14fb357276a98957f348bcff9ee/README.md#L386-L388"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1742,7 +1880,7 @@
       "url": "https://github.com/mr-r3b00t/fingerprintdetector",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Xservus Limited сохраняет все права на Fingerprint Detector. Для распространения, изменений и коммерческого использования требуется её явное письменное разрешение.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1750,9 +1888,9 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/mr-r3b00t/fingerprintdetector"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/mr-r3b00t/fingerprintdetector/blob/5f689e29b3011e0048653bf9fca97b4b0145c0b5/README.md#L105-L109"
         }
       ]
     },
@@ -1763,7 +1901,7 @@
       "url": "https://github.com/Sumanth077/Hands-On-AI-Engineering",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Автор ссылается на отсутствующий файл. Для внешних моделей и наборов данных проверяют собственные условия.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1771,9 +1909,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/Sumanth077/Hands-On-AI-Engineering"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/f583971942064486ab474ceb2c472469558ef8e6/README.md#L171-L173"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1826,7 +1969,7 @@
       "url": "https://github.com/Maddyrampant/MaddyPix",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. В README правообладателем указан Maddyrampant. Лицензии сторонних компонентов проверяют отдельно.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1834,9 +1977,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/Maddyrampant/MaddyPix"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/Maddyrampant/MaddyPix/blob/6227f017b81c04c1a849cc5e14e2857456ab41cf/README.md#L204-L206"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1847,7 +1995,7 @@
       "url": "https://github.com/belrinn/MatrixDefender-4.2",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Это заявление из README. Оно не подтверждает права на сторонние файлы и безопасность программы.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1855,9 +2003,14 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/belrinn/MatrixDefender-4.2"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/belrinn/MatrixDefender-4.2/blob/48ad9940d54ff21ee9a0e35e900edd83d8d2a821/README.md#L27"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1889,7 +2042,7 @@
       "url": "https://github.com/firecrawl/open-researcher",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Ссылка из README на LICENSE не подтверждается в этой ревизии. Для сервисов Firecrawl и Anthropic действуют отдельные условия.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1897,9 +2050,19 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/firecrawl/open-researcher"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/firecrawl/open-researcher/blob/b57c0fcb9ab451d3fc5b73c0c450597213cb74c0/README.md#L125-L127"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/firecrawl/open-researcher/blob/b57c0fcb9ab451d3fc5b73c0c450597213cb74c0/README.md#L61-L68"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -1931,7 +2094,7 @@
       "url": "https://github.com/wshuyi/remotion-video-skill",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В README указана MIT. Корневой файл LICENSE не найден. Заявление относится к навыку. Для фреймворка Remotion действуют отдельные условия.",
       "reviewStatus": "inferred",
       "bucket": "repository-license-not-detected",
       "priority": "P2",
@@ -1939,9 +2102,19 @@
       "nextStep": "Inspect repository root, README and package-specific directories; if no grant exists, mark reference-only.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://github.com/wshuyi/remotion-video-skill"
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/wshuyi/remotion-video-skill/blob/d16ebd9ca330d636cf82bfd33d48ae12df74fadd/README.md#L103-L105"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.remotion.dev/docs/license"
+        },
+        {
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://opensource.org/license/mit"
         }
       ]
     },
@@ -2015,7 +2188,7 @@
       "url": "https://aiengineeringfromscratch.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "На странице курса указана MIT. Перед использованием отдельных примеров сверить их состав и сторонние материалы.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2023,8 +2196,8 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
+          "kind": "source",
+          "label": "Источник сведений",
           "url": "https://aiengineeringfromscratch.com/"
         }
       ]
@@ -2036,7 +2209,7 @@
       "url": "https://aistupidlevel.info/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "AI Stupid Level сохраняет права на тестовые задания, данные и оформление. У исходников веб-приложения и SDK отдельные лицензии.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2044,9 +2217,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://aistupidlevel.info/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://aistupidlevel.info/terms"
         }
       ]
     },
@@ -2078,7 +2251,7 @@
       "url": "https://audio-guide.ykj13.ru/podbor/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Собственные постеры Audio Guide разрешено публиковать, в том числе в монетизируемых материалах. Сохранять все подписи и указывать источник с активной ссылкой на страницу при технической возможности.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2086,9 +2259,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://audio-guide.ykj13.ru/podbor/"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://audio-guide.ykj13.ru/license/"
         }
       ]
     },
@@ -2099,7 +2272,7 @@
       "url": "https://bagisto.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Базовый код Bagisto под MIT. Модули сторонних разработчиков и размещение проверяются отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2107,9 +2280,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://bagisto.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/bagisto/bagisto/blob/4be81120c8b133a7732ff1cf1f28c74ea7b8d7e3/LICENSE"
         }
       ]
     },
@@ -2120,7 +2293,7 @@
       "url": "https://burnermail.io/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Burner Mail есть пользовательское соглашение. Сервис и обработка почты не покрываются свободной лицензией на код.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2128,9 +2301,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://burnermail.io/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://burnermail.io/terms-and-conditions"
         }
       ]
     },
@@ -2162,7 +2335,7 @@
       "url": "https://claude.com/product/claude-code",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Claude различаются частные и коммерческие условия. Для API и рабочих аккаунтов проверить договор своей организации.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2170,9 +2343,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://claude.com/product/claude-code"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.anthropic.com/legal/consumer-terms"
         }
       ]
     },
@@ -2183,7 +2356,7 @@
       "url": "https://www.cloudflare.com/drop/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Cloudflare Drop проверить условия Cloudflare и ограничения публичной раздачи файлов. Права на загружаемые материалы нужны отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2191,9 +2364,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.cloudflare.com/drop/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.cloudflare.com/terms/"
         }
       ]
     },
@@ -2204,7 +2377,7 @@
       "url": "https://pages.cloudflare.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Cloudflare Pages подпадает под договор об использовании сервиса. Для конкретного аккаунта уточнить тариф и обработку данных.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2212,9 +2385,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://pages.cloudflare.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.cloudflare.com/terms/"
         }
       ]
     },
@@ -2246,7 +2419,7 @@
       "url": "https://openai.com/codex/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для использования Codex учитывать договор OpenAI с владельцем аккаунта, тип подписки и регион. Условия клиентского кода проверять отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2254,9 +2427,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://openai.com/codex/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://openai.com/policies/terms-of-use/"
         }
       ]
     },
@@ -2288,7 +2461,7 @@
       "url": "https://coolify.io",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код Coolify под Apache-2.0. Облачный тариф и внешние образы требуют отдельной проверки.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2296,9 +2469,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://coolify.io"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/coollabsio/coolify/blob/1b40338690b2c8d85d45d699b0cd5be6c87853c5/LICENSE"
         }
       ]
     },
@@ -2372,7 +2545,7 @@
       "url": "https://draper.chat/use-cases/idea-validation",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Draper даёт непередаваемое право пользоваться сервисом в пределах заказа. Права на ввод и результат не заявляет, но клиент сам оценивает возможность применения отчётов.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2380,9 +2553,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://draper.chat/use-cases/idea-validation"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://draper.chat/terms"
         }
       ]
     },
@@ -2393,7 +2566,7 @@
       "url": "https://dreamina.capcut.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Сверить общие правила CapCut, региональные дополнения и условия Dreamina для конкретной генерации. Не считать все материалы доступными коммерчески.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2401,9 +2574,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://dreamina.capcut.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.capcut.com/clause/terms-of-service"
         }
       ]
     },
@@ -2414,7 +2587,7 @@
       "url": "https://www.ecwid.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Ecwid действует договор Lightspeed. Проверить подключённые продукты и приложения, условия обработки данных и оплаты.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2422,9 +2595,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.ecwid.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.ecwid.com/terms-of-service"
         }
       ]
     },
@@ -2456,7 +2629,7 @@
       "url": "https://fish.audio/ru/app/api-keys/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Общие правила Fish Audio ограничивают бесплатное использование. Для платного приложения есть коммерческое исключение. Для API и конкретного голоса условия уточнять отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2464,9 +2637,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://fish.audio/ru/app/api-keys/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://fish.audio/terms/"
         }
       ]
     },
@@ -2498,7 +2671,7 @@
       "url": "https://flowbite.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "У Flowbite открытый код под MIT, документация под CC BY 3.0, версия Pro по отдельной EULA.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2506,9 +2679,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://flowbite.com"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://flowbite.com/docs/getting-started/license/"
         }
       ]
     },
@@ -2519,7 +2692,7 @@
       "url": "https://www.foglamp.dev/scan",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Без письменного соглашения Foglamp запрещает перепродавать облачный сервис или выдавать его за собственный. Передавать можно только данные, на обработку которых есть права.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2527,9 +2700,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.foglamp.dev/scan"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.foglamp.dev/terms"
         }
       ]
     },
@@ -2540,7 +2713,7 @@
       "url": "https://www.freecodecamp.org",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Использование сайта регулируют условия freeCodeCamp. Лицензии отдельных учебных материалов и исходников проверять отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2548,9 +2721,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.freecodecamp.org"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.freecodecamp.org/news/terms-of-service/"
         }
       ]
     },
@@ -2561,7 +2734,7 @@
       "url": "https://gemini.google/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Gemini применяются правила Google и конкретного продукта. Версия модели, регион и доступ через API влияют на применимые условия.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2569,9 +2742,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://gemini.google/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://policies.google.com/terms"
         }
       ]
     },
@@ -2603,7 +2776,7 @@
       "url": "https://aistudio.google.com/apps",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "У AI Studio и Gemini API дополнительные условия Google. Проверить режим использования данных для платных и бесплатных запросов.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2611,9 +2784,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://aistudio.google.com/apps"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://ai.google.dev/gemini-api/terms"
         }
       ]
     },
@@ -2624,7 +2797,7 @@
       "url": "https://antigravity.google/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Правила Antigravity отдельно описывают использование взаимодействий для развития продукта и настройки управления этим использованием.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2632,9 +2805,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://antigravity.google/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://antigravity.google/terms"
         }
       ]
     },
@@ -2645,7 +2818,7 @@
       "url": "https://gumroad.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Действуют условия площадки Gumroad. Лицензию на каждую покупку предоставляет её продавец.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2653,9 +2826,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://gumroad.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://gumroad.com/terms"
         }
       ]
     },
@@ -2663,10 +2836,10 @@
       "id": "hide-my-email-apple-support-apple-com",
       "title": "Hide My Email (Apple)",
       "type": "privacy",
-      "url": "https://support.apple.com/en-us/105078",
+      "url": "https://support.apple.com/ru-ru/guide/icloud/mme38e1602db/icloud",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Hide My Email относится к сервисам iCloud. Условия зависят от аккаунта и подписки.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2674,9 +2847,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://support.apple.com/en-us/105078"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.apple.com/legal/internet-services/icloud/en/terms.html"
         }
       ]
     },
@@ -2817,7 +2990,7 @@
       "url": "https://www.lazyweb.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Lazyweb запрещает массовый сбор и систематическую раздачу библиотеки вне работы над собственным продуктом. Нельзя перепродавать сервис или копировать его для конкурирующего продукта.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2825,9 +2998,14 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.lazyweb.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.lazyweb.com/terms"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://www.lazyweb.com/copyright"
         }
       ]
     },
@@ -2838,7 +3016,7 @@
       "url": "https://web.localsend.org/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Веб-клиент LocalSend под Apache-2.0. Сеть и передаваемые данные требуют собственной проверки.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2846,9 +3024,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://web.localsend.org/"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/localsend/web/blob/8fd3e7f6522f2ddc7c4cb0d237bb995ed95313c0/LICENSE"
         }
       ]
     },
@@ -2859,7 +3037,7 @@
       "url": "https://medusajs.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Базовая часть Medusa под MIT. Материалы Enterprise Edition исключены и лицензируются отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2867,9 +3045,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://medusajs.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/medusajs/medusa/blob/1405d3df4ba82d04732b9192aeda8a1492996e1b/LICENSE"
         }
       ]
     },
@@ -2901,7 +3079,7 @@
       "url": "https://docs.medusajs.com/learn/installation",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код шаблона Next.js Starter Medusa под MIT. Иллюстрации, данные и платные модули магазина отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2909,9 +3087,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://docs.medusajs.com/learn/installation"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/medusajs/nextjs-starter-medusa/blob/9818886f06e493cb2249733d114d339aa216ef00/LICENSE"
         }
       ]
     },
@@ -2943,7 +3121,7 @@
       "url": "https://neon.tech",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Neon действует отдельное приложение к договору Databricks. Уточнить тариф, регион и условия обработки данных.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2951,9 +3129,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://neon.tech"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://neon.tech/terms-of-service"
         }
       ]
     },
@@ -2964,7 +3142,7 @@
       "url": "https://www.nopcommerce.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "NopCommerce Public License 4.0 основана на AGPLv3 с дополнительными условиями. Одна метка AGPL их не описывает.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -2972,9 +3150,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.nopcommerce.com"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.nopcommerce.com/vi/license"
         }
       ]
     },
@@ -2985,7 +3163,7 @@
       "url": "https://vasaris.github.io/nri-atlas/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Лицензия repository и dataset не указана",
+      "currentLicense": "CC BY 4.0 указана для nri-atlas-data.json. Указать авторство из meta.attribution, ссылки на атлас и лицензию, отметить изменения. Права на код сайта и тексты правил сверять отдельно.",
       "reviewStatus": "verified",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3001,6 +3179,21 @@
           "kind": "source",
           "label": "Source repository",
           "url": "https://github.com/vasaris/nri-atlas"
+        },
+        {
+          "kind": "license",
+          "label": "Условия для набора данных",
+          "url": "https://github.com/vasaris/nri-atlas/blob/e28c4e1a93d788664901b986f2abc6205ac6e2ae/nri-atlas-data.json#L2-L9"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/vasaris/nri-atlas/blob/e28c4e1a93d788664901b986f2abc6205ac6e2ae/index.html#L413"
+        },
+        {
+          "kind": "license",
+          "label": "Текст лицензии Creative Commons",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
         }
       ]
     },
@@ -3032,7 +3225,7 @@
       "url": "https://www.opencart.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "В проверенной ревизии OpenCart размещён текст GPL версии 3. Сторонние расширения нужно сверять отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3040,9 +3233,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.opencart.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/opencart/opencart/blob/edca0405343832a989cb67b7a52bd4d421a5feb0/LICENSE.md"
         }
       ]
     },
@@ -3053,7 +3246,7 @@
       "url": "https://apps.apple.com/us/app/openclaw-ai-that-does-things/id6780396132",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "MIT указана для исходного кода OpenClaw. У готового приложения из App Store свои условия и правила магазина.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3061,9 +3254,19 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://apps.apple.com/us/app/openclaw-ai-that-does-things/id6780396132"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/openclaw/openclaw/blob/01c5d782a1a9641febb921fb2f1d243aa9474463/LICENSE"
+        },
+        {
+          "kind": "source",
+          "label": "Источник сведений",
+          "url": "https://github.com/openclaw/openclaw/blob/01c5d782a1a9641febb921fb2f1d243aa9474463/apps/ios/README.md"
+        },
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
         }
       ]
     },
@@ -3074,7 +3277,7 @@
       "url": "https://www.paddle.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для поставщика действует договор Paddle. Сверить условия продажи продукта, права третьих лиц и ответственность за возвраты.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3082,9 +3285,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.paddle.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.paddle.com/legal/terms"
         }
       ]
     },
@@ -3095,7 +3298,7 @@
       "url": "https://payloadcms.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Корневой код Payload под MIT. Проверить зависимости и сторонние материалы конкретного шаблона.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3103,9 +3306,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://payloadcms.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/payloadcms/payload/blob/c3bb921197a77055b2870b1f63206c935adb3893/LICENSE.md"
         }
       ]
     },
@@ -3116,7 +3319,7 @@
       "url": "https://play-cs.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "По оферте PLAY-CS покупатель не вправе передавать приобретённые электронные товары третьим лицам, публично распространять их или копировать для дальнейшей раздачи.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3124,9 +3327,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://play-cs.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://play-cs.com/ru/terms"
         }
       ]
     },
@@ -3137,7 +3340,7 @@
       "url": "https://prestashop.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "У PrestaShop Core лицензия OSL-3.0, у модулей проекта AFL-3.0. Для сторонних модулей и тем проверять собственные условия.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3145,9 +3348,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://prestashop.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/PrestaShop/PrestaShop/blob/cb64d4b3436b31dbbdc342f7dff362eb87e59d02/LICENSE.md"
         }
       ]
     },
@@ -3179,7 +3382,7 @@
       "url": "https://qclawsg.qq.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Tencent разрешает личное использование QClaw в пределах доступной территории. Лицензия ограничена, отзывна, не допускает передачу и сублицензирование.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3187,9 +3390,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://qclawsg.qq.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://qclawsg.qq.com/terms.html"
         }
       ]
     },
@@ -3200,7 +3403,7 @@
       "url": "https://railway.app",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Хостинг Railway регулируется пользовательским договором. Перед переносом приложения проверить тариф и требования к размещению данных.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3208,9 +3411,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://railway.app"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://railway.com/legal/terms"
         }
       ]
     },
@@ -3242,7 +3445,7 @@
       "url": "https://reflowhq.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "На использование Reflow распространяются условия сервиса. До подключения магазина сверить условия обработки заказов и выбранную подписку.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3250,9 +3453,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://reflowhq.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://reflowhq.com/terms"
         }
       ]
     },
@@ -3263,7 +3466,7 @@
       "url": "https://revpdf.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для RevPDF заявлено ограниченное непередаваемое право личного и профессионального использования. Это не основание распространять редактор в составе своего продукта.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3271,9 +3474,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://revpdf.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://revpdf.com/terms"
         }
       ]
     },
@@ -3305,7 +3508,7 @@
       "url": "https://saleor.io",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код Saleor Core под BSD-3-Clause. Облачные услуги и расширения проверять отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3313,9 +3516,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://saleor.io"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/saleor/saleor/blob/30e96205b5ec2045a8f298aea62f831a296eecfe/LICENSE"
         }
       ]
     },
@@ -3347,7 +3550,7 @@
       "url": "https://www.sanity.io",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "На Sanity распространяются условия подписки. Для конкретного проекта проверить права пользователей и хранение материалов.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3355,9 +3558,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.sanity.io"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.sanity.io/legal/tos"
         }
       ]
     },
@@ -3410,7 +3613,7 @@
       "url": "https://f-droid.org/ru/packages/net.typeblog.shelter/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для приложения Shelter в F-Droid указана GNU GPL v3.0 only.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3418,8 +3621,8 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
+          "kind": "source",
+          "label": "Источник сведений",
           "url": "https://f-droid.org/ru/packages/net.typeblog.shelter/"
         }
       ]
@@ -3431,7 +3634,7 @@
       "url": "https://www.shopify.com/buy-button",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Кнопка покупки работает в рамках сервиса Shopify. Порядок использования зависит от магазина и подключённых функций.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3439,9 +3642,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.shopify.com/buy-button"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.shopify.com/legal/terms"
         }
       ]
     },
@@ -3452,7 +3655,7 @@
       "url": "https://simplelogin.io/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Размещённый SimpleLogin регулируется пользовательскими условиями. Лицензия самостоятельной установки и политика обработки писем проверяются отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3460,9 +3663,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://simplelogin.io/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://simplelogin.io/terms/"
         }
       ]
     },
@@ -3473,7 +3676,7 @@
       "url": "https://snipcart.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для встраивания Snipcart применимы условия сервиса. Проверить условия магазина, тарифа и обработки данных покупателей.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3481,9 +3684,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://snipcart.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://snipcart.com/terms-of-service"
         }
       ]
     },
@@ -3494,7 +3697,7 @@
       "url": "https://spreecommerce.org",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Базовый код Spree под BSD-3-Clause. Сверить лицензии используемых дополнений и платные условия.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3502,9 +3705,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://spreecommerce.org"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/spree/spree/blob/a5d1874b046a4a658c4ee0ab5ff82c7631b1dc08/LICENSE"
         }
       ]
     },
@@ -3515,7 +3718,7 @@
       "url": "https://squareup.com/online-store",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Проверены общие правила Square для США. Для другой страны нужен применимый договор и подтверждение доступности.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3523,9 +3726,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://squareup.com/online-store"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://squareup.com/us/en/legal/general/ua"
         }
       ]
     },
@@ -3536,7 +3739,7 @@
       "url": "https://www.stackai.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для Stack AI применяются условия сервиса. Для использования внутренней базы знаний дополнительно уточнить договор обработки данных.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3544,9 +3747,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.stackai.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.stack-ai.com/terms-of-service"
         }
       ]
     },
@@ -3557,7 +3760,7 @@
       "url": "https://strapi.io",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Стандартная часть Strapi Community Edition под MIT. Содержимое каталогов ee и функции Enterprise Edition под отдельными условиями.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3565,9 +3768,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://strapi.io"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/strapi/strapi/blob/7e5b6ac8b3c1f835d63aec1e935b19ab56f21590/LICENSE"
         }
       ]
     },
@@ -3578,7 +3781,7 @@
       "url": "https://stripe.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "У Stripe действует соглашение об услугах с региональными и продуктовыми условиями. Подключение конкретного аккаунта не проверялось.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3586,9 +3789,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://stripe.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://stripe.com/legal/ssa"
         }
       ]
     },
@@ -3599,7 +3802,7 @@
       "url": "https://supabase.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Размещённый Supabase регулируется условиями сервиса. Для собственных сборок проверить лицензии компонентов по отдельности.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3607,9 +3810,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://supabase.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://supabase.com/terms"
         }
       ]
     },
@@ -3620,7 +3823,7 @@
       "url": "https://www.swell.is",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Для продавца действуют Merchant Terms of Service Swell. Применимые к магазину условия сторонних платёжных систем нужно проверить отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3628,9 +3831,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.swell.is"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://www.swell.is/terms"
         }
       ]
     },
@@ -3641,7 +3844,7 @@
       "url": "https://sylius.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Базовый код Sylius под MIT. Лицензии расширений и коммерческих модулей отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3649,9 +3852,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://sylius.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/Sylius/Sylius/blob/f7e0884f1bb149ea4e3a84097ec377acbb4bad22/LICENSE"
         }
       ]
     },
@@ -3662,7 +3865,7 @@
       "url": "https://tactiq.io/translate/russian-translate",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Проверять условия Tactiq и права на запись и перевод конкретной встречи. Согласие участников не следует из условий сервиса.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3670,9 +3873,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://tactiq.io/translate/russian-translate"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://tactiq.io/terms"
         }
       ]
     },
@@ -3683,7 +3886,7 @@
       "url": "https://tailwindcss.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код Tailwind CSS под MIT. Лицензия на отдельные платные наборы компонентов и шаблоны проверяется самостоятельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3691,9 +3894,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://tailwindcss.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/LICENSE"
         }
       ]
     },
@@ -3719,13 +3922,13 @@
       ]
     },
     {
-      "id": "tilda-tilda-cc",
-      "title": "Tilda",
-      "type": "shop",
-      "url": "https://tilda.cc",
+      "id": "thesvg-github-com",
+      "title": "thesvg",
+      "type": "agent",
+      "url": "https://github.com/glincker/thesvg",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Библиотека и инструменты под MIT, иконки интерфейса под CC BY 4.0. Для сайта действует thesvg Site License. У логотипов и иконок AWS отдельные условия.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3733,9 +3936,50 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://tilda.cc"
+          "kind": "license",
+          "label": "MIT license",
+          "url": "https://api.github.com/repos/glincker/thesvg/license"
+        },
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/LICENSE"
+        },
+        {
+          "kind": "license",
+          "label": "Заявление в README",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/README.md#L401-L409"
+        },
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/licenses/thesvg-ui-icons-license.md#L1-L24"
+        },
+        {
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/glincker/thesvg/blob/066b478145f23b4ebc4993865dcb5fb3b2920b48/licenses/thesvg-site-license.md#L58-L70"
+        }
+      ]
+    },
+    {
+      "id": "tilda-tilda-cc",
+      "title": "Tilda",
+      "type": "shop",
+      "url": "https://tilda.cc",
+      "decision": "reference",
+      "riskLevel": "medium",
+      "currentLicense": "На Tilda распространяются условия платформы. Для экспорта сайтов и использования шрифтов нужно проверить тариф и права на контент.",
+      "reviewStatus": "inferred",
+      "bucket": "service-terms",
+      "priority": "P2",
+      "reason": "A service page is not a license grant; current Terms, Privacy/DPA and pricing conditions control use.",
+      "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
+      "evidence": [
+        {
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://tilda.cc/terms/"
         }
       ]
     },
@@ -3746,7 +3990,7 @@
       "url": "https://www.untitledui.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "У лицензии Untitled UI есть ограничения на передачу, перепродажу и публикацию исходных ресурсов. Проверить купленный пакет и число пользователей.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3754,9 +3998,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.untitledui.com"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://www.untitledui.com/license"
         }
       ]
     },
@@ -3767,7 +4011,7 @@
       "url": "https://www.vendure.io",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Vendure Community Edition доступна под GPLv3 с оговорками проекта. Альтернативный коммерческий договор нужно подтверждать отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3775,9 +4019,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://www.vendure.io"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://github.com/vendurehq/vendure/blob/master/LICENSE.md"
         }
       ]
     },
@@ -3788,7 +4032,7 @@
       "url": "https://vercel.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Действуют условия Vercel. До размещения коммерческого сайта сверить назначение и ограничения конкретного тарифа.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3796,9 +4040,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://vercel.com"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://vercel.com/legal/terms"
         }
       ]
     },
@@ -3830,7 +4074,7 @@
       "url": "https://wen-ware.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "WenWare запрещает копировать, клонировать, продавать, зеркалировать и коммерчески использовать игру без разрешения.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3838,9 +4082,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://wen-ware.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://wen-ware.com/terms"
         }
       ]
     },
@@ -3872,7 +4116,7 @@
       "url": "https://wispbyte.com/",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Wispbyte запрещает размещать и передавать контент, нарушающий чужие права. Для хостинга Discord по умолчанию разрешён один бот на сервер, если тариф не допускает больше.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3880,9 +4124,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://wispbyte.com/"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://wispbyte.com/terms"
         }
       ]
     },
@@ -3893,7 +4137,7 @@
       "url": "https://woocommerce.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Корневой файл лицензии WooCommerce содержит условия GNU GPL. Темы, плагины и размещённые услуги требуют отдельной проверки.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3901,9 +4145,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://woocommerce.com"
+          "kind": "license",
+          "label": "Лицензия на сайте источника",
+          "url": "https://github.com/woocommerce/woocommerce/blob/trunk/license.txt"
         }
       ]
     },
@@ -3914,7 +4158,7 @@
       "url": "https://yournextstore.com",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Код Your Next Store в проверенной ревизии под MIT. Внешние интеграции и размещение проверять отдельно.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3922,9 +4166,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://yournextstore.com"
+          "kind": "license",
+          "label": "Файл лицензии в проверенной версии",
+          "url": "https://github.com/yournextstore/yournextstore/blob/830dbbdce31ff6807a5fe0d90d4b0e0e40938b04/LICENSE.md"
         }
       ]
     },
@@ -3935,7 +4179,7 @@
       "url": "https://zcode.z.ai/en",
       "decision": "reference",
       "riskLevel": "medium",
-      "currentLicense": "Нужно проверить в официальном источнике",
+      "currentLicense": "Без отдельного соглашения или оплаченной подходящей подписки ZCode и результаты генерации разрешены только для личных некоммерческих исследований и учёбы.",
       "reviewStatus": "inferred",
       "bucket": "service-terms",
       "priority": "P2",
@@ -3943,9 +4187,9 @@
       "nextStep": "Capture direct Terms and Privacy URLs, retention/subprocessor terms and the exact plan used by Eclipse.",
       "evidence": [
         {
-          "kind": "official-source",
-          "label": "Официальный источник; точные условия ещё нужно сверить",
-          "url": "https://zcode.z.ai/en"
+          "kind": "terms",
+          "label": "Условия использования",
+          "url": "https://zcode.z.ai/en/terms"
         }
       ]
     },

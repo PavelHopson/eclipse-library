@@ -6,10 +6,16 @@ import vm from 'node:vm';
 import { validateManifest, spriteCell, reactExample } from '../web/mascots/koboyo/gallery.mjs';
 const root = new URL('../web/mascots/koboyo/', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('manifest.json', root)));
-test('complete collection: 58 variants, 116 original WebP, sizes and SHA match', () => {
+test('public collection: 57 variants, 114 original WebP, sizes and SHA match', () => {
   validateManifest(data);
-  assert.equal(data.totalVariants, 58); assert.equal(data.totalFiles, 116);
-  assert.equal(readdirSync(new URL('assets/', root)).filter(p => p.endsWith('.webp')).length, 116);
+  assert.equal(data.totalVariants, 57); assert.equal(data.totalFiles, 114);
+  assert.equal(readdirSync(new URL('assets/', root)).filter(p => p.endsWith('.webp')).length, 114);
+  assert.equal(data.baseCharacters, 52);
+  assert(!data.items.some(item => item.id === 'kamran'));
+  assert(!readdirSync(new URL('assets/', root)).some(name => /^kamran-/i.test(name)));
+  const archive = readFileSync(new URL(data.archivePath, root));
+  assert(!archive.includes(Buffer.from('kamran-')));
+  assert(archive.includes(Buffer.from('LICENSE.txt')));
   let total = 0;
   for (const item of data.items) for (const file of item.files) {
     const bytes = readFileSync(new URL(file.path, root));
@@ -22,6 +28,26 @@ test('complete collection: 58 variants, 116 original WebP, sizes and SHA match',
   }
   assert.equal(total, data.totalBytes);
   assert.match(readFileSync(new URL('LICENSE.txt', root), 'utf8'), /Copyright \(c\) 2026 Kamran Ahmed/);
+});
+test('pinned source matches the distributed sheets and all four reference files', () => {
+  const source = JSON.parse(readFileSync(new URL('SOURCE.json', root)));
+  assert.equal(source.upstreamCommit, data.upstreamCommit);
+  const known = new Map(data.items.flatMap(item => item.files.map(f => [f.path, f.sha256])));
+  const refs = new Set(['LICENSE.txt', 'upstream/README.md', 'upstream/mascot.tsx', 'upstream/prompts.md']);
+  assert.equal(source.files.length, known.size + refs.size);
+  for (const row of source.files) {
+    if (known.has(row.path)) {
+      assert.equal(known.get(row.path), row.sha256);
+      known.delete(row.path);
+      continue;
+    }
+    assert(refs.delete(row.path), 'unexpected or repeated file');
+    const bytes = readFileSync(new URL(row.path, root));
+    assert.equal(bytes.length, row.bytes, row.path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.sha256, row.path);
+    assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), row.gitBlobSha);
+  }
+  assert.equal(refs.size + known.size, 0);
 });
 test('manifest rejects traversal, missing/duplicate items and inconsistent counts', () => {
   const bad = change => { const c = structuredClone(data); change(c); assert.throws(() => validateManifest(c)); };
@@ -52,6 +78,9 @@ test('guide allowlist preserves only the five explicit local Koboyo paths', () =
     assert.equal(context.absUrl(url), url);
     assert.equal(context.inlineG(`[Открыть](${url})`), `<a href="${url}">Открыть</a>`);
   }
+  assert.equal(context.inlineG('[Курс](/courses/undo-delete-row.json)'), '<a download href="/courses/undo-delete-row.json">Курс</a>');
+  assert.doesNotMatch(context.inlineG('[Чужой](/courses/other.json)'), /download/);
+  assert.equal(context.inlineG('[Упражнение](/lab.html#model)'), '<a href="/lab.html#model">Упражнение</a>');
   assert.match(context.absUrl('/mascots/koboyo/other.html'), /^https:\/\/github.com\//);
   assert.match(context.inlineG('[Назад](README.md)'), /href="#top"/);
   assert.match(context.inlineG('[Гайд](guides/other-guide.md)'), /href="#guide\/other-guide"/);

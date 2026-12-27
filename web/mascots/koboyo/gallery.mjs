@@ -52,7 +52,7 @@ async function init() {
       img.src = url;
     });
     cache.set(path, pending);
-    // Keep at most two full character pairs decoded, never all 116 sheets.
+    // Keep at most two full character pairs decoded, never all 114 sheets.
     if (cache.size > 4) cache.delete(cache.keys().next().value);
     pending.catch(() => { if (cache.get(path) === pending) cache.delete(path); });
     return pending;

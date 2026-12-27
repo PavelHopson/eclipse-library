@@ -12,12 +12,17 @@ assert.ok(start >= 0 && end > start);
 function fixture(responses) {
   const nodes = Object.fromEntries(['guideView', 'guideBody', 'guideTitle', 'guideToc', 'guideGh'].map(id => [id, {}]));
   const urls = [];
-  nodes.guideBody.querySelector = () => ({ addEventListener(event, retry) { nodes.retry = retry; } });
+  nodes.guideBody.querySelector = selector => selector === '.guide-movie video' ? null : ({ addEventListener(event, retry) { nodes.retry = retry; } });
   nodes.guideGh.removeAttribute = () => {};
+  nodes.guideBack = { focus() {nodes.focused = 'back';} };
+  nodes.guideBody.append = link => {nodes.alternative = link.textContent;};
   const context = {
     AbortController, setTimeout, clearTimeout, guideRequestToken: 0, guideTocObs: null,
     $: selector => nodes[selector.slice(1)],
     closeItem() {}, closeCompare() {}, buildGuideToc() {},
+    guideOffset: null, location: { hash: '' }, studyGuides: new Map(),
+    practiceLink(name) { nodes.practiceFor = name; },
+    el(tag, cls, textContent) { return {tag,cls,textContent}; },
     document: { body: { classList: { add() {}, remove() {} } } },
     REPO_URL: 'https://github.com/example/library', REPO: 'example/library',
     mdToHtml: text => `rendered:${text}`,
@@ -29,7 +34,8 @@ function fixture(responses) {
     },
   };
   vm.createContext(context);
-  vm.runInContext(helper + source.slice(start, end), context);
+  const stopMovie = source.slice(source.indexOf('  function stopGuideMovie('), source.indexOf('  function practiceLink('));
+  vm.runInContext(helper + stopMovie + source.slice(start, end), context);
   return { nodes, urls, context };
 }
 
@@ -43,6 +49,8 @@ test('local guide is rendered without external fallback', async () => {
   const { nodes, urls } = await load([{ ok: true, text: '# Local guide' }]);
   assert.equal(urls.length, 1);
   assert.equal(nodes.guideBody.innerHTML, 'rendered:# Local guide');
+  assert.equal(nodes.practiceFor, 'rea-owned-application-analysis');
+  assert.equal(nodes.focused, 'back');
 });
 test('missing local guide uses successful upstream response', async () => {
   const { nodes, urls } = await load([{ ok: false }, { ok: true, text: '# Published guide' }]);
@@ -53,6 +61,7 @@ test('upstream 404 is an error, never rendered as guide content', async () => {
   const { nodes } = await load([{ ok: false }, { ok: false, text: '404: Not Found' }]);
   assert.match(nodes.guideBody.innerHTML, /Гайд не найден/);
   assert.doesNotMatch(nodes.guideBody.innerHTML, /404/);
+  assert.equal(nodes.alternative,'Открыть доступные примеры');
 });
 
 test('late response cannot replace a newer guide or trigger fallback after close', async () => {

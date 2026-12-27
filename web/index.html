@@ -9,15 +9,19 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Eclipse Library — кураторская библиотека инструментов и знаний" />
   <meta property="og:description" content="Навигируемый каталог AI/dev-инструментов, скиллов, моделей и промптов. Поиск, фильтры по типам, описания с провенансом." />
+  <link rel="canonical" href="https://library.eclipse-forge.ru/" />
   <meta property="og:url" content="https://library.eclipse-forge.ru" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/eclipse-library-favicon.svg" />
+  <link rel="preload" href="catalog-summary.json?v=1" as="fetch" crossorigin />
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=32" />
   <link rel="stylesheet" href="navigator.css?v=5" />
   <link rel="stylesheet" href="review.css?v=3" />
   <link rel="stylesheet" href="library-v2.css?v=10" />
+  <link rel="stylesheet" href="study.css?v=2" />
+  <link rel="stylesheet" href="library-paths.css?v=4" />
 </head>
 <body data-visual-profile="knowledge-bento">
   <a class="skip" href="#results">Перейти к каталогу</a>
@@ -42,6 +46,9 @@
         <a href="#projects" data-view-link="projects">Проекты</a>
         <a href="candidate-review.html">Проверить кандидат</a>
         <a class="animation-nav-link" href="animations.html">Анимации</a>
+        <a href="exhibits.html">Галерея</a>
+        <a href="workshop.html">Мастерская</a>
+        <a href="lab.html">Практикум</a>
         <a href="images.html">Изображения</a>
       </nav>
       <div class="search-wrap">
@@ -68,6 +75,9 @@
         <a href="#projects" data-view-link="projects">Проекты</a>
         <a href="candidate-review.html">Проверить кандидат</a>
         <a class="animation-nav-link" href="animations.html">Анимации</a>
+        <a href="exhibits.html">Галерея</a>
+        <a href="workshop.html">Мастерская</a>
+        <a href="lab.html">Практикум</a>
         <a href="images.html">Изображения</a>
       </nav>
       <div class="side-tools">
@@ -85,11 +95,11 @@
           <div class="hero-copy">
             <div class="eyebrow">Eclipse Library</div>
             <h1 id="hero-h1">Найдите решение <span>для своей задачи</span></h1>
-            <p class="hero-sub">Опишите, что хотите сделать. Библиотека покажет подходящие инструменты и гайды — вместе с ценой, ограничениями и рисками.</p>
+            <p class="hero-sub">Найдите инструмент по задаче, откройте гайд или попробуйте пример прямо в браузере.</p>
             <form id="heroCommand" class="hero-command" role="search">
               <label for="heroSearch">Поиск по библиотеке</label>
               <div class="hero-command-field">
-                <input id="heroSearch" type="search" placeholder="Например: сделать видео, запустить AI локально или проверить сайт" autocomplete="off" spellcheck="false" />
+                <input id="heroSearch" type="search" placeholder="Например, первый экран" autocomplete="off" spellcheck="false" />
                 <button type="submit">Показать решения</button>
               </div>
             </form>
@@ -100,15 +110,71 @@
               <button type="button" data-hero-task="security">Безопасность</button>
             </div>
           </div>
-          <aside class="hero-signal" aria-label="Состояние библиотеки">
-            <div class="hero-signal-head"><span>Библиотека сейчас</span><b>Обновляется редакцией</b></div>
-            <div id="stats" class="stats"></div>
-            <div id="healthSummary" class="health-summary health-summary-loading" aria-live="polite">
-              <span class="health-summary-dot" aria-hidden="true"></span>
-              <span>Загружаю последнюю автоматическую проверку ссылок...</span>
+          <aside class="sample-stage" aria-label="Пример из галереи">
+            <a href="exhibits.html?example=black-hole" class="sample-launch">
+              <svg viewBox="0 0 480 296" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="diskLight">
+                    <stop stop-color="#fffadf"/><stop offset=".31" stop-color="#ffdd70"/><stop offset=".56" stop-color="#ff8f2f" stop-opacity=".64"/><stop offset="1" stop-color="#d44623" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="ringLight" x2="0.68" y2="1">
+                    <stop stop-color="#5a2712"/><stop offset=".27" stop-color="#f0a143"/><stop offset=".49" stop-color="#fff3cd"/><stop offset=".7" stop-color="#ffa22d"/><stop offset="1" stop-color="#792c0b"/>
+                  </linearGradient>
+                  <filter id="diskBlur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+                  <pattern id="starscape" width="147" height="89" patternUnits="userSpaceOnUse">
+                    <path d="M23 15h1 M53 73h1 M104 56h1 M87 21h1" stroke="#fff1d2" stroke-opacity=".7"/>
+                    <path d="M43 32h1 M117 5h1 M7 54h1 M76 48h1 M122 76h2 M134 26h1 M94 81h1 M66 7h1 M31 82h1" stroke="#fdd7a0" stroke-opacity=".35"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="296" fill="url(#starscape)"/>
+                <g transform="translate(240 147) rotate(-17)">
+                  <g class="ring-drift">
+                    <ellipse rx="216" ry="78" fill="url(#diskLight)" opacity=".6" filter="url(#diskBlur)"/>
+                    <circle r="114" fill="url(#diskLight)" opacity=".42"/>
+                    <g stroke="url(#ringLight)" fill="none">
+                      <circle r="79" opacity=".55" stroke-dasharray="255 90 6 8 42 100"/>
+                      <circle r="92" stroke-dasharray="1 7" opacity=".54"/>
+                      <ellipse rx="216" ry="36" opacity=".6"/>
+                      <ellipse rx="182" ry="25" stroke-width="2"/>
+                      <ellipse rx="149" ry="19" stroke-width="6"/>
+                      <circle r="67" stroke-width="11" filter="url(#diskBlur)"/>
+                      <circle r="63" stroke-width="5"/>
+                      <circle r="69" stroke-width="1.5"/>
+                    </g>
+                    <circle r="61" fill="#100c0b" stroke="#fffae5" stroke-width="2"/>
+                    <circle r="58" fill="#070607" stroke="#552508" stroke-width="4"/>
+                    <path d="M-199 3 Q0 37 199 3 Q0 85 -199 3" fill="url(#diskLight)" filter="url(#diskBlur)"/>
+                    <path d="M-189 5 Q0 30 189 5 Q0 54 -189 5" fill="#ffe1a3"/>
+                    <path d="M-197 4 Q0 73 197 4 M-170 12 Q0 87 170 12" stroke="url(#ringLight)" stroke-width="1.6" fill="none"/>
+                    <circle cx="181" cy="19" r="3" fill="#fff3cd"/>
+                    <circle cx="-128" cy="-29" r="2" fill="#fff3cd"/>
+                  </g>
+                </g>
+              </svg>
+              <span class="sample-caption"><b>Чёрная дыра</b><span>Запустить сцену ↗</span></span>
+            </a>
+            <div class="sample-sections">
+              <a class="gallery-all" href="exhibits.html">Галерея</a>
+              <a class="gallery-all" href="workshop.html">Мастерская</a>
+              <a class="gallery-all" href="lab.html">Практикум</a>
             </div>
           </aside>
         </div>
+        <div class="home-shortcuts">
+          <a href="#guide/ai-landing-sprint"><small>Гайд</small><b>Как собрать лендинг</b></a>
+          <a id="lessonStart" href="#learn/first-screen-start/booking"><small>Практика</small><b>Создать первый экран</b></a>
+          <a href="#learn/courses"><small>Мои курсы</small><b>Открыть учебник</b></a>
+        </div>
+        <details class="hero-health">
+          <summary>Состав библиотеки и проверка ссылок</summary>
+          <div class="hero-signal">
+            <div id="stats" class="stats"></div>
+            <div id="healthSummary" class="health-summary health-summary-loading" aria-live="polite">
+              <span class="health-summary-dot" aria-hidden="true"></span>
+              <span>Загружаю последнюю проверку ссылок…</span>
+            </div>
+          </div>
+        </details>
         <div class="task-launcher-head">
           <div><span>Быстрый выбор</span><h2>Что вы хотите сделать?</h2></div>
           <button type="button" data-library-guide-open>Не знаете, с чего начать?</button>
@@ -185,6 +251,11 @@
           </div>
           <span id="resultcount" class="result-count" aria-live="polite"></span>
         </div>
+        <div class="search-resets">
+          <button id="queryClear" class="filter-reset" type="button" hidden>Очистить поиск</button>
+          <button id="filterReset" class="filter-reset" type="button" hidden>Сбросить фильтры</button>
+        </div>
+        <div class="learning-matches" id="learningMatches" hidden aria-label="Гайды и примеры по запросу"></div>
         <section class="task-picker" aria-labelledby="taskPickerTitle">
           <div>
             <b id="taskPickerTitle">Какую задачу хотите решить?</b>
@@ -207,7 +278,7 @@
               <option value="title">По названию</option>
             </select>
           </label>
-          <button id="shareFilters" class="share-filters" type="button" disabled>Скопировать подборку</button>
+          <button id="shareFilters" class="share-filters" type="button" disabled>Скопировать ссылку с фильтрами</button>
         </div>
         <div id="searchExpansion" class="search-expansion" hidden aria-live="polite"><b>Ищу также:</b><span></span></div>
         <div id="catalogContext" class="catalog-context" hidden aria-live="polite"></div>
@@ -277,7 +348,6 @@
               <option value="">Любое состояние</option>
             </select>
           </label>
-          <button id="filterReset" class="filter-reset" type="button" hidden>Сбросить всё</button>
           </div>
           <button id="filterSheetApply" class="filter-sheet-apply" type="button">Показать <span id="filterSheetResult">материалы</span></button>
         </details>
@@ -295,7 +365,10 @@
       </div>
       <div id="empty" class="empty" hidden>
         <p id="emptyMessage">Ничего не найдено.</p>
-        <button id="emptyClear" class="btn" type="button">Сбросить фильтры</button>
+        <div class="empty-actions">
+          <button id="emptyClear" class="btn" type="button" hidden>Сбросить фильтры</button>
+          <button id="emptyClearSearch" class="btn" type="button" hidden>Очистить поиск</button>
+        </div>
       </div>
         </div>
         <aside id="catalogInspector" class="catalog-inspector" aria-live="polite" aria-labelledby="inspectorTitle">
@@ -380,24 +453,26 @@
     <a href="https://eclipse-forge.ru/" target="_blank" rel="noopener">Eclipse Forge</a> · обновляется по мере находок · данные из <a href="https://github.com/PavelHopson/eclipse-library/blob/master/catalog/resources.json" target="_blank" rel="noopener">structured catalog</a>
   </footer>
 
-  <script src="catalog-runtime.js?v=1"></script>
+  <script src="catalog-runtime.js?v=2"></script>
   <script src="catalog-workflow.js?v=1"></script>
   <script src="catalog-card.js?v=7"></script>
   <script src="catalog-editorial.js?v=2"></script>
   <script src="catalog-progressive.js?v=1"></script>
   <script src="catalog-inspector.js?v=6"></script>
   <script src="catalog-review.js?v=2"></script>
-  <script src="catalog-search.js?v=1"></script>
+  <script src="catalog-search.js?v=3"></script>
   <script src="cursor-light.js?v=1"></script>
-  <script src="learning-content.js?v=1"></script>
-  <script src="learning-runtime.js?v=2"></script>
-  <script src="learning-view.js?v=4"></script>
+  <script src="learning-content.js?v=2"></script>
+  <script src="learning-runtime.js?v=3"></script>
+  <script src="learning-view.js?v=5"></script>
   <script src="learning-games.js?v=2"></script>
   <script src="learning-game-progress.js?v=1"></script>
   <script src="learning-game-view.js?v=2"></script>
-  <script src="learning-course-runtime.js?v=2"></script>
-  <script src="learning-course-view.js?v=2"></script>
-  <script src="app.js?v=60"></script>
+  <script src="learning-course-runtime.js?v=3"></script>
+  <script src="learning-course-view.js?v=3"></script>
+  <script src="exhibit-list.js?v=4"></script>
+  <script src="workshop-lessons.js?v=1"></script>
+  <script src="app.js?v=64"></script>
   <script src="library-shell.js?v=1"></script>
   <script type="module" src="library-mascot.mjs?v=1"></script>
 </body>

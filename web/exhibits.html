@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; frame-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>Анимации и примеры · Eclipse Library</title>
+ <meta name="description" content="Интерактивная галерея Библиотеки. Попробуйте интерфейсы, эффекты и трёхмерные сцены.">
+ <link rel="icon" href="assets/brand/eclipse-library-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="original-motion.css?v=d2a69f30d5e195ee"><link rel="stylesheet" href="library-shell.css?v=2">
+ <link rel="stylesheet" href="exhibits.css?v=2">
+ <link rel="stylesheet" href="experiment-log.css?v=1">
+</head>
+<body class="exhibiting">
+ <a class="skip-link" href="#exhibits">К примерам</a>
+ <header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span><strong>Eclipse Library</strong><small>Галерея</small></span></a>
+  <nav class="library-context-nav" aria-label="Основная навигация"><a href="index.html">Каталог</a><a href="index.html#guidesFeat">Гайды</a><a href="index.html#learn">Практика</a><a href="index.html#projects">Проекты</a><a href="candidate-review.html">Проверить кандидат</a><a href="animations.html">Анимации</a><a href="exhibits.html" aria-current="page">Галерея</a><a href="workshop.html">Мастерская</a><a href="images.html">Изображения</a></nav>
+  <a class="back-link" href="index.html">← В библиотеку</a>
+ </header>
+ <main id="exhibits" hidden tabindex="-1">
+  <div class="ex-head">
+   <h1>Анимации и примеры <sup id="ex-count"></sup></h1>
+   <label class="ex-search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="ex-query" type="search" autocomplete="off" placeholder="Поиск по названию или действию" aria-label="Поиск по названию или действию"></label>
+  </div>
+  <div class="ex-categories" role="group" aria-label="Коллекции" id="ex-filters"></div>
+  <div role="status" class="sr-only" id="ex-status"></div>
+  <div id="ex-grid"></div>
+  <div id="ex-empty" hidden><h2>Примеров не нашлось</h2><button type="button" id="ex-reset">Сбросить поиск и фильтр</button></div>
+ </main>
+ <dialog id="ex-player" aria-labelledby="ex-title" aria-describedby="ex-hint">
+  <div class="ex-tools">
+   <h2 id="ex-title"></h2>
+   <button id="ex-version" type="button" hidden>Другая версия</button>
+   <button id="ex-still" type="button">Остановить</button>
+   <div role="group" class="ex-sizes" aria-label="Ширина просмотра">
+    <button type="button" data-width="full" aria-pressed="true">Вся ширина</button>
+    <button type="button" data-width="tablet" aria-pressed="false">768 px</button>
+    <button type="button" data-width="phone" aria-pressed="false">390 px</button>
+   </div>
+   <button id="ex-close" type="button" aria-label="Закрыть просмотр" autofocus>×</button>
+  </div>
+  <div class="ex-screen" data-size="full">
+   <div class="ex-frame"></div>
+   <div id="ex-veil" hidden><p id="ex-load" role="status"></p><button id="ex-retry" type="button">Повторить загрузку</button><button id="ex-network" type="button" hidden>Загрузить 3D из сети</button></div>
+  </div>
+  <div class="ex-foot">
+   <button type="button" id="ex-replay"><span aria-hidden="true">↻</span> Повторить</button>
+   <div class="ex-tip"><p id="ex-hint"></p><button id="ex-explain" type="button" aria-haspopup="dialog">Разбор</button></div>
+   <button type="button" id="ex-prev" aria-label="Предыдущий пример">←</button><span id="ex-index"></span><button type="button" id="ex-next" aria-label="Следующий пример">→</button>
+  </div>
+ </dialog>
+ <dialog id="ex-lesson" aria-labelledby="ex-question">
+  <h2 id="ex-question">Что проверить</h2>
+  <p id="ex-task"></p>
+  <h3>Ожидаемый результат</h3><p id="ex-result"></p>
+  <h3>Как повторить</h3><p id="ex-repeat">«Остановить» покажет обложку. «Повторить» откроет начальное состояние. В широкой области можно проверить вид на телефоне.</p>
+  <h3>Границы примера</h3><p id="ex-limit"></p>
+  <p id="ex-relay" hidden>
+    <a href="experiments/signal-relay/README.md" target="_blank" rel="noopener">Инструкция</a> ·
+    <a href="experiments/signal-relay/LICENSE.txt" target="_blank" rel="noopener">Условия использования</a> ·
+    <a href="experiments/signal-relay/downloads/signal-relay.zip" download>Скачать исходники ZIP</a>
+  </p>
+  <div id="ex-log"></div>
+  <button id="ex-return" type="button" autofocus>Вернуться к примеру</button>
+ </dialog>
+ <noscript>Для запуска примеров включите JavaScript. <a href="index.html">В каталог</a></noscript>
+ <script src="experiment-log.js?v=1"></script>
+ <script src="exhibit-list.js?v=3"></script><script src="exhibits.js?v=5"></script>
+</body>
+</html>

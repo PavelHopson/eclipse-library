@@ -8,6 +8,14 @@ const [catalog, detailsText, indexHtml] = await Promise.all([
 
 const details = JSON.parse(detailsText);
 const errors = [];
+
+// Nested source fields are also published in the index, detail shards and catalog API.
+for (const [index, item] of (catalog.items || []).entries()) {
+  if (Object.hasOwn(item, 'ownerImageDirectory') ||
+      /codex:\/\/threads\/|[a-z]:[\\/]+(?:Users|ADMIN_[^\\/"\s]+_PC)[\\/]+/i.test(JSON.stringify(item))) {
+    errors.push('Catalog entry ' + (index + 1) + ' contains a private workspace reference.');
+  }
+}
 const requiredStrings = [
   'id',
   'url',
