@@ -50,7 +50,7 @@
  }
  function select(item,updateHash=true){
   const scroll={top:list.scrollTop,left:list.scrollLeft,stage:$('#preview').scrollTop,page:scrollY};active=item;
-  $('#item-title').textContent=item.title;$('#item-category').textContent=item.category;$('#file-name').textContent=item.path.replace('original-motion/','');$('#interaction-label').textContent=labels[item.action];$('#source-folder').textContent=item.sourceFolder;
+  $('#item-title').textContent=item.title;$('#item-category').textContent=item.category;$('#file-name').textContent=item.path.replace('original-motion/','');$('#interaction-label').textContent=item.hint||labels[item.action];$('#source-folder').textContent=item.sourceFolder;
   $('#open-demo').href='animation-original.html#'+item.id;for(const [id,button]of buttons)button.setAttribute('aria-current',String(id===item.id));
   filter();if(updateHash)history.replaceState(null,'','#'+item.id);load();list.scrollTop=scroll.top;list.scrollLeft=scroll.left;$('#preview').scrollTop=scroll.stage;
  }

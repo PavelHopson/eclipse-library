@@ -1,12 +1,76 @@
+<!doctype html>
 <html lang="ru">
     <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' http://127.0.0.1:4186 https://library.eclipse-forge.ru; style-src 'unsafe-inline' 'self' http://127.0.0.1:4186 https://library.eclipse-forge.ru; img-src 'self' data: blob: http://127.0.0.1:4186 https://library.eclipse-forge.ru; font-src 'self' data: http://127.0.0.1:4186 https://library.eclipse-forge.ru; media-src 'self' blob: http://127.0.0.1:4186 https://library.eclipse-forge.ru; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
         <title>Тень по силуэту</title>
-        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css?v=2">
     </head>
 
     <body>
-        <div class="box1">
-            <img src="./img.png" class="image1">
-        </div>
+        <main tabindex="0" aria-label="Двигайте свет курсором, пальцем по фигурке или стрелками. Home возвращает свет в центр.">
+            <div class="box1">
+                <img src="./img.png" class="image1" alt="Фигурка с тенью по контуру" draggable="false">
+            </div>
+        </main>
+        <script>
+            const stage = document.querySelector('main');
+            const clamp = value => Math.max(-1, Math.min(1, value));
+            let x = 0, y = 0, timer;
+
+            function light(left, top) {
+                clearTimeout(timer);
+                x = clamp(left);
+                y = clamp(top);
+                stage.classList.add('tracking');
+                stage.style.setProperty('--x', x);
+                stage.style.setProperty('--y', y);
+            }
+
+            function reset() {
+                clearTimeout(timer);
+                x = y = 0;
+                stage.classList.remove('tracking');
+                stage.style.removeProperty('--x');
+                stage.style.removeProperty('--y');
+            }
+
+            function follow(event) {
+                if (!event.isPrimary) return;
+                // Use the scene's own viewport, including when its parent scales the iframe.
+                light(2 * event.clientX / innerWidth - 1, 2 * event.clientY / innerHeight - 1);
+                // Crossing a sandbox boundary can skip pointerleave. Let idle light settle too.
+                if (event.pointerType !== 'touch') settle();
+            }
+
+            function settle() {
+                clearTimeout(timer);
+                timer = setTimeout(reset, 1100);
+            }
+
+            stage.addEventListener('pointerdown', follow);
+            stage.addEventListener('pointermove', follow);
+            stage.addEventListener('pointerleave', event => {
+                if (event.isPrimary && event.pointerType !== 'touch') reset();
+            });
+            stage.addEventListener('pointerup', event => {
+                // Keep a tap visible after the finger clears the screen.
+                if (event.isPrimary) settle();
+            });
+            stage.addEventListener('pointercancel', reset);
+            window.addEventListener('blur', reset);
+            stage.addEventListener('blur', reset);
+            stage.addEventListener('keydown', event => {
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
+                switch (event.key) {
+                    case 'ArrowLeft': light(x - .25, y); break;
+                    case 'ArrowRight': light(x + .25, y); break;
+                    case 'ArrowUp': light(x, y - .25); break;
+                    case 'ArrowDown': light(x, y + .25); break;
+                    case 'Home': reset(); break;
+                    default: return;
+                }
+                event.preventDefault();
+            });
+        </script>
     </body>
 </html>

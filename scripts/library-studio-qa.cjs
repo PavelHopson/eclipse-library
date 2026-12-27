@@ -2,6 +2,42 @@
 'use strict';
 const assert = require('node:assert/strict');
 
+// Exercise the rendered CSS filter, not just pointer event delivery.
+async function checkShadow(page, selector) {
+  const frame = page.locator(selector);
+  await frame.waitFor();
+  await frame.scrollIntoViewIfNeeded();
+  const stage = page.frameLocator(selector).locator('main');
+  await stage.locator('img').evaluate(img => img.decode());
+  const box = await stage.boundingBox();
+  const x = t => box.x + box.width * t;
+  const y = box.y + box.height / 2;
+  const shadow = () => stage.locator('.box1').evaluate(async el => {
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    await Promise.all(el.getAnimations().map(anim => anim.finished));
+    const filter = getComputedStyle(el).filter;
+    return filter.startsWith('drop-shadow(') ? parseFloat(filter.match(/-?[\d.]+px/)[0]) : NaN;
+  });
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) {
+    await page.touchscreen.tap(x(.25), y);
+    assert(await shadow() > 0, 'Tap left should cast a shadow to the right');
+    await page.touchscreen.tap(x(.75), y);
+    assert(await shadow() < 0, 'Tap right should cast a shadow to the left');
+  } else {
+    await page.mouse.move(x(.25), y);
+    assert(await shadow() > 0);
+    await page.mouse.move(x(.75), y);
+    assert(await shadow() < 0);
+    await page.mouse.move(1, 1);
+    await page.frameLocator(selector).locator('main:not(.tracking)').waitFor({timeout:3000});
+    assert.equal(await shadow(), 0);
+    await stage.press('ArrowLeft');
+    assert(await shadow() > 0);
+    await stage.press('Home');
+    assert.equal(await shadow(), 0);
+  }
+}
+
 async function checkStudio(page, url) {
   const {origin, hostname, protocol} = new URL(url);
   assert(protocol === 'http:' && hostname === '127.0.0.1', 'A loopback preview is required');
@@ -136,6 +172,9 @@ async function checkStudio(page, url) {
   await click('#ex-still');
   assert.equal(await page.locator('iframe').count(),0);
   await click('#ex-close');
+  await click('.ex-card[data-id="shadow-comparison"]');
+  await checkShadow(page, 'iframe.ex-ready');
+  await click('#ex-close');
   await page.goto(origin+'/exhibits.html?example=scene-artefakt');
   await wait('#ex-network');
   assert.equal(await page.locator('iframe').count(),0);
@@ -167,6 +206,7 @@ async function checkStudio(page, url) {
   }
 }
 module.exports = checkStudio;
+module.exports.checkShadow = checkShadow;
 
 if (require.main === module) {
   (async () => {

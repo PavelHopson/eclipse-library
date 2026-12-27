@@ -1,4 +1,4 @@
-window.ORIGINAL_MOTION_VERSION = "a1a7e39ab4a11d36";
+window.ORIGINAL_MOTION_VERSION = "e84083d9d8f5643d";
 window.ORIGINAL_MOTION_ITEMS = [
   {
     "id": "active-navbar",
@@ -386,7 +386,8 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "9282bfc158abddc4c1a22b0d7b24e55171f158e824cf1043746e8388415b251b"
+    "renderSha256": "4c2c365870a7e938d0ad17f6e1da7b05b90229e54d77c2fcf3d33e8b96545beb",
+    "hint": "Двигайте свет курсором, пальцем по фигурке или стрелками"
   },
   {
     "id": "card-hover",

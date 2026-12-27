@@ -16,7 +16,7 @@ function add(id,file,title,group,category,hint,keywords=''){
 }
 const family={files:'Файлы',feedback:'Эффекты',auth:'Авторизация',navigation:'Навигация',commerce:'Коммерция',payment:'Оплата'};
 const actions={click:'Нажмите на элемент внутри сцены',pointer:'Ведите курсор по сцене',auto:'Анимация запускается сама',input:'Используйте вымышленные данные',scroll:'Прокрутите внутри сцены'};
-for(const m of originals) if(!m.missing?.length) add(m.id,m.path,m.title,'Оригиналы',m.category,actions[m.action]||actions.click,m.sourceFolder.split('/').pop());
+for(const m of originals) if(!m.missing?.length) add(m.id,m.path,m.title,'Оригиналы',m.category,m.hint||actions[m.action]||actions.click,m.sourceFolder.split('/').pop());
 const data=read('animation-demos.js');
 const labs=JSON.parse(data.slice(data.indexOf('['),data.lastIndexOf(']')+1));
 for(const m of labs) add('lab-'+m.id,m.file,m.label,'Интерфейсы',family[m.category],m.description,[m.title,...m.tags].join(' '));
