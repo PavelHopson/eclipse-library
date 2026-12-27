@@ -55,6 +55,18 @@ async function checkTouchCards(page, origin) {
     await target.press('Escape');
     assert.equal(await target.getAttribute('aria-pressed'), 'false', id);
   }
+
+  await page.goto(origin+'/animations.html#runaway-button');
+  const scene = page.frameLocator('.is-ready #demo-frame');
+  assert.equal(await page.locator('#demo-frame').getAttribute('sandbox'), 'allow-scripts');
+  await scene.locator('#email').fill('test@example.org');
+  await scene.locator('#password').fill('demo-only');
+  await scene.locator('#submitBtn.locked').tap();
+  await scene.getByText('Готово', {exact:true}).and(scene.locator('.btn-text')).waitFor();
+  await scene.locator('#password').fill('demo-only-2');
+  await scene.locator('#submitBtn:not(.success)').waitFor();
+  await scene.locator('#password').press('Enter');
+  await scene.locator('#submitBtn.success').waitFor();
 }
 
 async function checkStudio(page, url) {

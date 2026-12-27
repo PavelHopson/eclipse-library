@@ -1,4 +1,4 @@
-window.ORIGINAL_MOTION_VERSION = "3d39369f2936ddf5";
+window.ORIGINAL_MOTION_VERSION = "1a03162a47e4acde";
 window.ORIGINAL_MOTION_ITEMS = [
   {
     "id": "active-navbar",
@@ -283,7 +283,7 @@ window.ORIGINAL_MOTION_ITEMS = [
     "missing": [],
     "missingReason": null,
     "repairs": null,
-    "renderSha256": "8cc1b59069b62bafe67412ab1d15f3de34fa68c9ea4794de059dc798a4f44eed",
+    "renderSha256": "326c01559111d71dde432ecd7902f4724746838422951a6a775fcbefdc6a84e3",
     "hint": "Подведите курсор или коснитесь «Войти» в пустой форме. Заполните оба поля вымышленными данными."
   },
   {

@@ -24,6 +24,7 @@ let lastBtnX = 0;
 let lastTime = 0;
 let keyboardHold = false;
 let completed = false;
+let doneTimer;
 let lastInteraction = 'pointer';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -170,6 +171,7 @@ function animate(time) {
 
 reduceMotion.addEventListener('change', updateAll);
 function updateAll() {
+  if (completed) return;
   updateFieldStates();
   updateCopy();
   computeTarget();
@@ -186,6 +188,14 @@ function focusButtonForKeyboard() {
   targetX = 18;
   btn.focus({ preventScroll: true });
 }
+
+form.addEventListener('input', () => {
+  if (!completed) return;
+  clearTimeout(doneTimer);
+  completed = false;
+  btn.classList.remove('success');
+  btn.querySelector('.btn-text').textContent = 'Войти';
+}, true);
 
 ['input', 'change', 'blur'].forEach(evt => {
   email.addEventListener(evt, updateAll);
@@ -211,7 +221,7 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Tab') {
     keyboardHold = true;
   }
-  if (e.key === 'Enter' && document.activeElement !== btn) {
+  if (e.key === 'Enter' && (e.target === email || e.target === password)) {
     e.preventDefault();
     if (filledCount() >= 2 && form.reportValidity()) {
       handleSubmit();
@@ -265,11 +275,13 @@ function handleSubmit() {
   leadCopy.textContent = 'Форма принята. В этой демо данные никуда не отправляются.';
   showToast('Успешный вход. Демо-форма принята.');
 
-  setTimeout(() => {
+  doneTimer = setTimeout(() => {
     btn.querySelector('.btn-text').textContent = 'Готово';
   }, 700);
 }
 
+// A sandboxed frame cannot submit forms. Complete this demo locally.
+btn.addEventListener('click', handleSubmit);
 form.addEventListener('submit', e => {
   e.preventDefault();
   handleSubmit();
