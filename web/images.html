@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="library-shell.css?v=3">
   <link rel="stylesheet" href="image-prompts.css?v=9">
   <script type="module" src="image-prompts.mjs?v=11"></script>
+  <link rel="stylesheet" href="library-studio.css?v=1">
 </head>
-<body class="image-codebook" data-visual-profile="knowledge-bento">
+<body class="library-room image-codebook" data-visual-profile="knowledge-bento">
   <a class="skip" href="#codebook">Перейти к справочнику</a>
   <header class="topbar">
     <div class="topbar-inner">
@@ -35,11 +36,19 @@
   <main class="image-main">
     <div class="library-page-rail" aria-label="Контекст раздела"><span>Раздел библиотеки · изображения</span><a href="index.html">← Вернуться в каталог</a></div>
     <header class="image-intro">
-      <p class="eyebrow">Изображения / Генерация изображений</p>
-      <h1>Скажите точнее,<br>какой кадр нужен.</h1>
-      <p class="image-lead">100 визуальных приёмов: выберите ракурс, свет и композицию. У каждого — объяснение на русском и пример для вашего промпта.</p>
-      <p class="image-notice"><strong>Это не команды генераторов.</strong> Обозначения со слешем — обычные творческие подсказки, а не программный код, официальные slash-команды или скрытые функции ChatGPT / Gemini. Их можно заменить понятными словами. Генерация изображений здесь не запускается.</p>
-      <nav class="image-jumps" aria-label="На этой странице"><a href="#codebook">Открыть справочник</a><a href="#how">Как составить промпт</a><a href="#recipes">Пять рецептов</a><a href="#project-examples">Примеры проектов</a><a href="#sources">Источник и ограничения</a></nav>
+      <div class="image-preface">
+        <p class="eyebrow">Кадр и свет</p>
+      <h1>Как описать<br><em>свой кадр</em></h1>
+      <p class="image-lead">100 визуальных приёмов с примерами промптов. Выберите кадр, чтобы узнать, как получить похожий свет или ракурс.</p>
+        <a class="open-reference" href="#codebook">Все приёмы ↓</a>
+      </div>
+      <nav class="shot-strip" aria-label="Три примера освещения и съёмки">
+        <a href="images.html?q=%2F35mm#codebook" aria-label="Посмотреть пример для объектива 35 мм"><img src="assets/image-codes/35mm-480.webp" alt=""><span>35 мм</span></a>
+        <a href="images.html?q=%2Fbacklight#codebook" aria-label="Посмотреть пример контрового света"><img src="assets/image-codes/backlight-480.webp" alt=""><span>Контровой свет</span></a>
+        <a href="images.html?q=%2Fanamorphic#codebook" aria-label="Посмотреть пример анаморфной оптики"><img src="assets/image-codes/anamorphic-480.webp" alt=""><span>Блики</span></a>
+      </nav>
+      <p class="image-notice"><strong>Это не команды генераторов.</strong> Обозначения со слешем помогают описать кадр. Их можно заменить своими словами. Библиотека не запускает генерацию изображений.</p>
+      <nav class="image-jumps" aria-label="На этой странице"><a href="#how">Как составить промпт</a><a href="#recipes">Пять рецептов</a><a href="#project-examples">Примеры проектов</a><a href="#sources">Источник и ограничения</a></nav>
     </header>
     <section id="how" class="image-method" aria-labelledby="how-title">
       <h2 id="how-title">От сцены к промпту</h2>

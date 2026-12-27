@@ -12,7 +12,7 @@ const css = read('web/library-v2.css');
 
 assert.match(html, /library-v2\.css\?v=10/);
 assert.match(html, /library-shell\.js\?v=1/);
-assert.ok(html.indexOf('app.js?v=64') >= 0 && html.indexOf('app.js?v=64') < html.indexOf('library-shell.js?v=1'));
+assert.ok(html.indexOf('app.js?v=65') >= 0 && html.indexOf('app.js?v=65') < html.indexOf('library-shell.js?v=1'));
 assert.ok(html.includes('workshop-lessons.js?v=1') && html.includes('class="sample-sections"'));
 assert.doesNotMatch(html, /class="view-switcher"/);
 assert.match(html, /id="orientationPanel"/);

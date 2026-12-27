@@ -8,8 +8,9 @@
  <link rel="icon" href="assets/brand/eclipse-library-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="original-motion.css?v=d2a69f30d5e195ee"><link rel="stylesheet" href="library-shell.css?v=2">
  <link rel="stylesheet" href="exhibits.css?v=2">
  <link rel="stylesheet" href="experiment-log.css?v=1">
+ <link rel="stylesheet" href="motion-viewer.css?v=1">
 </head>
-<body class="exhibiting">
+<body class="exhibiting motion-suite">
  <a class="skip-link" href="#exhibits">К примерам</a>
  <header class="topbar">
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span><strong>Eclipse Library</strong><small>Галерея</small></span></a>
@@ -18,10 +19,12 @@
  </header>
  <main id="exhibits" hidden tabindex="-1">
   <div class="ex-head">
-   <h1>Анимации и примеры <sup id="ex-count"></sup></h1>
-   <label class="ex-search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="ex-query" type="search" autocomplete="off" placeholder="Поиск по названию или действию" aria-label="Поиск по названию или действию"></label>
+   <h1>Галерея <em>движения</em> <sup id="ex-count"></sup></h1>
+   <label class="ex-search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="ex-query" type="search" autocomplete="off" placeholder="Найти пример или действие" aria-label="Поиск по названию или действию"></label>
   </div>
-  <div class="ex-categories" role="group" aria-label="Коллекции" id="ex-filters"></div>
+  <div class="ex-filter-line"><div class="ex-categories" role="group" aria-label="Коллекции" id="ex-filters"></div>
+   <button id="ex-hover" type="button" aria-pressed="false" title="Запуск одной сцены при наведении или фокусе">Живые обложки</button>
+  </div>
   <div role="status" class="sr-only" id="ex-status"></div>
   <div id="ex-grid"></div>
   <div id="ex-empty" hidden><h2>Примеров не нашлось</h2><button type="button" id="ex-reset">Сбросить поиск и фильтр</button></div>
@@ -36,6 +39,7 @@
     <button type="button" data-width="tablet" aria-pressed="false">768 px</button>
     <button type="button" data-width="phone" aria-pressed="false">390 px</button>
    </div>
+   <button type="button" id="ex-wide" aria-pressed="false" aria-label="Развернуть сцену" title="Развернуть сцену"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
    <button id="ex-close" type="button" aria-label="Закрыть просмотр" autofocus>×</button>
   </div>
   <div class="ex-screen" data-size="full">
@@ -64,6 +68,7 @@
  </dialog>
  <noscript>Для запуска примеров включите JavaScript. <a href="index.html">В каталог</a></noscript>
  <script src="experiment-log.js?v=1"></script>
- <script src="exhibit-list.js?v=3"></script><script src="exhibits.js?v=5"></script>
+ <script src="exhibit-list.js?v=4"></script><script src="exhibits.js?v=6"></script>
+ <script src="motion-fit.js?v=1"></script>
 </body>
 </html>

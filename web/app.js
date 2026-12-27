@@ -1008,6 +1008,8 @@
     });
   }
 
+  const materialForms = new Intl.PluralRules('ru');
+  const materialLabel = n => ({ one:'материал', few:'материала' }[materialForms.select(n)] || 'материалов');
   const plural = (n) => (n % 10 === 1 && n % 100 !== 11) ? 'находка' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'находки' : 'находок';
   const stat = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
 
@@ -1135,7 +1137,7 @@
         chip.dataset.contextValue = part.value;
         return chip;
       }),
-      el('span', 'catalog-context-count', `${matched} ${matched === 1 ? 'материал' : 'материалов'}`),
+      el('span', 'catalog-context-count', `${matched} ${materialLabel(matched)}`),
     );
     box.querySelectorAll('[data-context-value]').forEach((chip) => {
       const clearPart = () => {
@@ -1431,7 +1433,7 @@
     if (!list.hidden && list.dataset.catalogCount === '0') {
       // A late guide manifest may turn a miss into a usable lesson.
       const total = list.childElementCount;
-      const label = total + (total === 1 ? ' материал' : ' материала');
+      const label = total + ' ' + materialLabel(total);
       $('#resultcount').textContent = label;
       const heading = $('#filters .filter-head b');
       if (heading) heading.textContent = 'Для изучения';
@@ -1551,7 +1553,12 @@
     sortedResults.hidden = !sortedMode;
     const matched = matching.length;
     const heading = $('#filters .filter-head b');
-    if (heading) heading.textContent = q ? 'В каталоге' : 'Что вы ищете?';
+    if (heading) heading.textContent = q ? '«' + query.trim() + '»' : 'Что вы ищете?';
+    const refine = $('#catalogRefine');
+    if (refine && refine.dataset.queryMode !== String(Boolean(q))) {
+      refine.dataset.queryMode = String(Boolean(q));
+      refine.open = !q;
+    }
     const visibleSubs = new Set(visibleCards.map((card) => card.sub.node));
     const visibleCats = new Set(visibleCards.map((card) => card.cat));
     document.querySelectorAll('.sub').forEach((sub) => { sub.hidden = !visibleSubs.has(sub); });
@@ -1560,6 +1567,8 @@
     const hasFilters = !!(activeTask || activeType || activeCost || activeSignup || activeRuntime || activePlatform || activeLicense || activeTrust || activeProject || activeFreshness || activeRepositoryState || activeTopic || activeFavorites || activeWorkflowStatus);
     const filtering = !!q || hasFilters;
     $('#hero').classList.toggle('dim', filtering);
+    // Category badges are totals for the whole library, not the current query.
+    $('#results').classList.toggle('is-filtered', filtering);
     const orientationPanel = $('#orientationPanel');
     if (orientationPanel) orientationPanel.hidden = filtering || currentView !== 'catalog';
     const guideDirectory = $('#guidesFeat');
@@ -1567,7 +1576,7 @@
     const recentEditorial = $('#recentEditorial');
     if (recentEditorial) recentEditorial.hidden = filtering || currentView !== 'catalog';
     const shown = Math.min(matched, visibleLimit);
-    $('#resultcount').textContent = shown < matched ? `${shown} из ${matched}` : `${matched} ${matched === 1 ? 'материал' : 'материалов'}`;
+    $('#resultcount').textContent = shown < matched ? `${shown} из ${matched}` : `${matched} ${materialLabel(matched)}`;
     updateCatalogContext(matched);
     const expansion = $('#searchExpansion');
     if (expansion) {
@@ -1588,6 +1597,7 @@
     renderLearningMatches(queryPlan,hasFilters);
     const advancedCount = [activeCost, activeSignup, activeRuntime, activePlatform, activeLicense, activeTrust, activeProject, activeFreshness, activeRepositoryState].filter(Boolean).length;
     const advancedLabel = $('#advancedFilterCount');
+    if (advancedLabel) advancedLabel.toggleAttribute('data-active', advancedCount > 0);
     if (advancedLabel) advancedLabel.textContent = advancedCount ? `выбрано: ${advancedCount}` : 'стоимость, регистрация, место запуска и проверка';
     const advanced = $('#advancedFilters');
     if (advanced && advancedCount && !window.matchMedia('(max-width: 620px)').matches) advanced.open = true;
@@ -1601,13 +1611,14 @@
       const reason = q || TASK_ROUTES[activeTask]?.label || TOPIC_ROUTES[activeTopic]?.title || (activeWorkflowStatus ? workflowStatusLabel(activeWorkflowStatus) : '') || costReason || (SIGNUP[activeSignup] || '') || runtimeReason || activeProject || activePlatform || (LICENSE_GROUPS[activeLicense] || '') || (FRESHNESS[activeFreshness] || '') || (REPOSITORY_STATE[activeRepositoryState] || '') || (TRUST[activeTrust] || '') || (TYPE_GROUPS[activeType]?.label || '');
       $('#emptyMessage').textContent = activeFavorites && visibleFavoriteCount() === 0
         ? 'В избранном пока пусто. Сохраните нужный материал кнопкой-закладкой на карточке.'
-        : `По выбранным условиям ничего не найдено${reason ? `: ${reason}` : '.'}`;
+        : q ? 'Ничего не нашлось. Сократите запрос или попробуйте другое название.'
+        : reason ? 'Нет материалов по условию «' + reason + '».' : 'Нет материалов с такими фильтрами.';
     }
     syncFilterUrl();
     const share = $('#shareFilters');
     if (share) share.disabled = !(activeSort !== 'catalog' || activeTask || activeType || activeCost || activeSignup || activeRuntime || activePlatform || activeLicense || activeTrust || activeProject || activeFreshness || activeRepositoryState || activeTopic);
     const sheetResult = $('#filterSheetResult');
-    if (sheetResult) sheetResult.textContent = `${matched} ${matched === 1 ? 'материал' : 'материалов'}`;
+    if (sheetResult) sheetResult.textContent = `${matched} ${materialLabel(matched)}`;
     ensureInspectorSelection(visibleCards);
     entryReveal();
     // Read-only local mascot preview: publish the computed result, never the query.
@@ -1681,7 +1692,7 @@
     const narrow = narrowSearchQuery.matches;
     search.placeholder = currentView === 'projects'
       ? (narrow ? 'Найти проект…' : 'Найти проект по задаче или технологии…')
-      : (narrow ? 'Найти в библиотеке…' : 'Найти инструмент, модель, skill или гайд…');
+      : (narrow ? 'Найти в библиотеке…' : 'Поиск по библиотеке');
   }
   function setView(view) {
     const nextView = view === 'projects' ? 'projects' : 'catalog';
@@ -2580,6 +2591,10 @@
   const heroSearch = $('#heroSearch');
   const heroCommand = $('#heroCommand');
   const navSearch = $('#navSearch');
+  if (heroSearch && heroCommand) window.LibraryFinder?.(heroCommand, heroSearch, searchRuntime, () => ({
+    cards, guides:guideChoices, exhibits:window.ECLIPSE_EXHIBITS || [],
+    available:currentView === 'catalog' && !document.body.classList.contains('learning-mode')
+  }));
   let timer;
   function runSearch(value) {
     if (document.body.classList.contains('learning-mode')) {
@@ -2611,7 +2626,11 @@
     event.preventDefault();
     clearTimeout(timer);
     runSearch(heroSearch.value);
-    $('#filters').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const resultsStart = $('#catalogStart');
+    const target = resultsStart && !resultsStart.hidden ? resultsStart : $('#filters');
+    target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
   document.querySelectorAll('[data-hero-task]').forEach((button) => button.addEventListener('click', () => {
     const task = button.dataset.heroTask;
@@ -2630,6 +2649,15 @@
     });
   }
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && document.body.classList.contains('filter-sheet-open')) {
+      const first = $('#filterSheetClose'), last = $('#filterSheetApply');
+      if (!advancedFilters.contains(document.activeElement) ||
+          document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+      return;
+    }
     if (e.key === 'Escape' && document.body.classList.contains('filter-sheet-open')) {
       $('#advancedFilters').open = false;
       $('#advancedFilters summary').focus();
@@ -2746,13 +2774,19 @@
   const advancedFilters = $('#advancedFilters');
   const syncFilterSheetState = () => {
     const mobileOpen = advancedFilters.open && window.matchMedia('(max-width: 620px)').matches;
+    const wasOpen = document.body.classList.contains('filter-sheet-open');
     document.body.classList.toggle('filter-sheet-open', mobileOpen);
+    if (mobileOpen && !wasOpen) $('#filterSheetClose').focus({preventScroll:true});
   };
   advancedFilters.addEventListener('toggle', () => {
     syncFilterSheetState();
   });
   $('#filterSheetClose').addEventListener('click', () => { advancedFilters.open = false; advancedFilters.querySelector('summary').focus(); });
-  $('#filterSheetApply').addEventListener('click', () => { advancedFilters.open = false; $('#filters').scrollIntoView({ block: 'start' }); });
+  $('#filterSheetApply').addEventListener('click', () => {
+    advancedFilters.open = false;
+    advancedFilters.querySelector('summary').focus({preventScroll:true});
+    $('#filters').scrollIntoView({ block: 'start' });
+  });
   window.addEventListener('resize', syncFilterSheetState, { passive: true });
   $('#loadMore').addEventListener('click', () => { visibleLimit += PAGE_SIZE; applyFilters(false); });
   window.addEventListener('resize', () => syncActiveNavRail($('#nav a.active')), { passive: true });
